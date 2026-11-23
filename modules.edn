@@ -2,7 +2,7 @@
                                       :git/sha "0e568358efdb8b2cc2b684cade70e77f91aa5af2"}
                               :desc  "Agent runtime — LLM dispatch, sessions, tools, bridge, and extension berths."}
  :isaac.dream                {:coord {:git/url "https://github.com/slagyr/isaac-dream.git"
-                                      :git/sha "98b671f672b28cc58ba705d92643855c59566f74"}
+                                      :git/sha "59aebd0295ff6b1f95b9ef0bea924ae09a27c05e"}
                               :desc  "Crew-private habits, proposals, operator approval, and active system lessons."}
  :isaac.contacts             {:coord {:git/url "https://github.com/slagyr/isaac-contacts.git"
                                       :git/sha "af6194451859845af44bf44873721b4960e1ea83"}
