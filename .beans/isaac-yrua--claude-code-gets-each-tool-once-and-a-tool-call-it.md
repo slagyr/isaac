@@ -1,11 +1,11 @@
 ---
 # isaac-yrua
 title: Claude Code gets each tool once, and a tool call it rejects is logged
-status: in-progress
+status: completed
 type: bug
 priority: high
 created_at: 2026-12-01T18:24:22Z
-updated_at: 2026-12-01T18:28:22Z
+updated_at: 2026-12-01T18:39:51Z
 ---
 
 Micah, 2026-12-01: "They should only be listed once each." Remove the duplicate tool list from the Claude Code system prompt, and log every tool call Claude Code rejects before it reaches Isaac.
