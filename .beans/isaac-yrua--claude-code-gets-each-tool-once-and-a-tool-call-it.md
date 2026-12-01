@@ -1,7 +1,7 @@
 ---
 # isaac-yrua
 title: Claude Code gets each tool once, and a tool call it rejects is logged
-status: draft
+status: todo
 type: bug
 priority: high
 created_at: 2026-12-01T18:24:22Z
@@ -44,3 +44,6 @@ The duplicate list is NOT proven to be the cause: 12 test runs (Sonnet, 92 stub 
 - `bb ci` in isaac-claude-code passes; the bean's four scenarios no longer carry `@wip`.
 - A unit spec proves that the `--system-prompt` argument contains no tool definition when the request has tools, and that a rejection's log entry holds no argument or error text.
 - The handbook chapter covers `:claude/tool-call-rejected`.
+
+feature-baseline: isaac-claude-code a2976e261a4e65e1451e083be4471e1280481baf
+feature-blob: isaac-claude-code features/llm/api/claude_driver.feature 66bf195447b1d06c7adf6bac406ad0511b698e27 865,875,887,899
