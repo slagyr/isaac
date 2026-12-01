@@ -25,7 +25,7 @@ All 21 existing scenarios now use `:when` and are `@wip`. isaac-cron has no runn
 
 ## Deploy (planner, after landing; not part of the gate)
 
-Rewrite zanebot's cron files in the same breath as the restart (corrected migrations in isaac-e0qe decision 9). List yopp's jobs and migrate them when yopp next upgrades.
+Rewrite zanebot's cron files in the same breath as the restart (corrected migrations in isaac-e0qe decision 9). List skiff's jobs and migrate them when skiff next upgrades.
 
 ## Acceptance
 

@@ -99,7 +99,7 @@ Handbook: isaac-cron chapter (`:when` / `:at` / `:dtstart`, subset, unset-on-exh
 6. **Finite-job removal keeps a record.** When a one-shot or COUNT/UNTIL job is removed (mutate path), its last definition and last outcome stay in `<root>/cron.edn` history. Note: if a host's config dir is under git, the removal is an uncommitted change.
 7. **Late one-shots have a window.** A missed `:at` fires late on return only within `:late-window` (default 12 h); past it, it is skipped, removed, and logged (`:cron/one-shot-expired`).
 8. **`isaac cron list`** shows each job's rule (or `:at`) and its next fire time — the way to check a rule says what you meant.
-9. **Cutover runs with the restart.** `:expr` hard-rejects, so each host's cron files are rewritten in the same breath as the restart that loads the new code (as with config-key renames). zanebot at deploy; yopp whenever it next upgrades (list its jobs in the cron bean). Corrected migrations:
+9. **Cutover runs with the restart.** `:expr` hard-rejects, so each host's cron files are rewritten in the same breath as the restart that loads the new code (as with config-key renames). zanebot at deploy; skiff whenever it next upgrades (list its jobs in the cron bean). Corrected migrations:
    - `0 9 * * *` → `FREQ=DAILY;BYHOUR=9;BYMINUTE=0`
    - weekdays at 9 → `FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=9;BYMINUTE=0`
    - `0 7-21 * * *` → `FREQ=DAILY;BYHOUR=7,8,9,10,11,12,13,14,15,16,17,18,19,20,21;BYMINUTE=0`

@@ -27,7 +27,7 @@ The same suite passed on zanebot (macOS) for the worker and the verifier. The
 previous main commit (`c0c8e3b`, isaac-xhb9) was green in CI.
 
 So on Linux, in the paths where the turn is not streaming text when the Stop
-arrives, the turn waits instead of returning at once. yopp runs Linux, so
+arrives, the turn waits instead of returning at once. skiff runs Linux, so
 this is a product question first and a test question second.
 
 ## To find

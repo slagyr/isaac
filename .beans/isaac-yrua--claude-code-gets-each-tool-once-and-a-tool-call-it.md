@@ -5,7 +5,7 @@ status: completed
 type: bug
 priority: high
 created_at: 2026-12-01T18:24:22Z
-updated_at: 2026-12-01T18:39:51Z
+updated_at: 2026-12-01T20:14:25Z
 ---
 
 Micah, 2026-12-01: "They should only be listed once each." Remove the duplicate tool list from the Claude Code system prompt, and log every tool call Claude Code rejects before it reaches Isaac.
@@ -16,7 +16,7 @@ Micah, 2026-12-01: "They should only be listed once each." Remove the duplicate 
 - over MCP, from the turn's listener. Claude Code registers each as `mcp__isaac__<name>`; that is the only callable name. The prefix is Claude Code's and cannot be turned off (checked with a stub server on 2.1.333, including `CLAUDE_AGENT_SDK_MCP_NO_PREFIX=1`).
 - in the system prompt, as JSON under `## Tools` with bare names (`tool-defs-text` in `src/isaac/provider/claude_code/api/claude_cli.clj`, present since 597c818). With 92 tools this is a large block repeated on every request.
 
-**Lost calls (cause unknown).** On skiff, 2026-12-01, in a group-chat session: 92 tools listed and connected, the model made 1 tool call, Isaac executed 0, and the model told the space "my shell tool isn't available this turn". Nothing records what was called or why it failed. `:turn/model-response-summary` shows `tool-calls-count` != `executed-tools-count` on:
+**Lost calls (cause unknown).** On skiff, 2026-12-01, in a group-chat session: 92 tools listed and connected, the model made 1 tool call, Isaac executed 0, and the model told the user it had no shell tool. Nothing records what was called or why it failed. `:turn/model-response-summary` shows `tool-calls-count` != `executed-tools-count` on:
 - skiff (836ee0d): 32 of 123 claude-code turns that made calls since 2026-11-01
 - zanebot (cc2e5c4, 0.3.0): 105 of 604 since 2026-11-17
 
@@ -55,3 +55,7 @@ Removed tool definitions from the system prompt; MCP tools/list remains unchange
 ## Landed on main (2026-12-01)
 
 main-sha: isaac-claude-code 71c09cf28b7d1128a8bf56a70f895747665bc211
+
+## Note (2026-12-01, Micah approved)
+
+The scenario "the system prompt does not repeat the tools that MCP lists" and its unit spec were removed from isaac-claude-code after landing: they tested for the lack of something. The first half of the unit-spec Acceptance line was a one-time check and passed at 71c09cf. The three rejection-log scenarios stay.

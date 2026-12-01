@@ -8,7 +8,7 @@ created_at: 2026-11-17T00:21:47Z
 updated_at: 2026-11-17T00:21:47Z
 ---
 
-Seen 2026-11-17 00:15–00:18Z. From Micah's Mac, `isaac remote yopp -- dream run --crew yopp` ran 3m40s, printed nothing, and exited 1. yopp's server log: `:cli/command-finished :argv ["dream" "run" "--crew" "yopp"] :code 0 :duration-ms 218820`. The run had succeeded (diary written, digest delivered).
+Seen 2026-11-17 00:15–00:18Z. From Micah's Mac, `isaac remote skiff -- dream run --crew isaac` ran 3m40s, printed nothing, and exited 1. skiff's server log: `:cli/command-finished :argv ["dream" "run" "--crew" "isaac"] :code 0 :duration-ms 218820`. The run had succeeded (diary written, digest delivered).
 
 So the client's exit code doesn't match the server's `exit` frame. Suspects, in order:
 - the client returns 1 when the socket closes before (or instead of) it reads the `exit` frame, e.g. the server closes right after sending it;

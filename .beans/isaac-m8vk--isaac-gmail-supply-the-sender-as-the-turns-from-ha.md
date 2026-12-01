@@ -9,7 +9,7 @@ updated_at: 2026-11-17T01:30:20Z
 parent: isaac-zt1x
 ---
 
-Part of the contacts epic (isaac-zt1x), the Gmail counterpart of isaac-dlw5. Micah, 2026-11-16: install contacts on yopp and set the Gmail sender handle.
+Part of the contacts epic (isaac-zt1x), the Gmail counterpart of isaac-dlw5. Micah, 2026-11-16: install contacts on skiff and set the Gmail sender handle.
 
 Today a Gmail-originated turn records no sender handle, so isaac-contacts can't name who wrote. Supply `:from` on the submitted turn: `{:kind :handle :comm :gmail :id <from address> :email <from address> :authenticated false}`, plus `:name` when the From header carries a display name. The address is the bare, lower-cased address from the From header. `:authenticated` is false: anyone can write a From header (SPF/DKIM verification is a later question).
 

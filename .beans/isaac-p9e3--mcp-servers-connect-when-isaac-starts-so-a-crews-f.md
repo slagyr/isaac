@@ -13,8 +13,8 @@ Repo: **isaac-mcp** (`src/isaac/tool/mcp/runtime.clj`, `resources/isaac-manifest
 ## What is wrong
 
 A crew's first turn after a server restart gets none of its MCP tools.
-On yopp, 2026-11-19: the host rebooted at 09:12 UTC. The 06:00 morning
-update (12:00 UTC) was crew yopp's first turn since. It resolved its tools
+On skiff, 2026-11-19: the host rebooted at 09:12 UTC. The 06:00 morning
+update (12:00 UTC) was the crew's first turn since. It resolved its tools
 at 12:00:14, which started the Linear connect in the background. Linear
 connected at 12:00:24, but the turn had no `linear__*` tools, so the
 report went out without its Linear sections. 11-17's "Linear data was

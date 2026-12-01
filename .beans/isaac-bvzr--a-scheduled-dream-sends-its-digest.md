@@ -16,7 +16,7 @@ A dream started by hand (`isaac dream run`) sends the operator a digest:
 the new proposals with their `dream approve` commands, or a failure
 notice. The nightly scheduled dream sends nothing. `schedule!`'s handler
 calls `run!` with no `:notify!`; only the CLI passes `digest!`. So on
-yopp, three habits sat proposed with no message to Micah, and on zanebot
+skiff, three habits sat proposed with no message to Micah, and on zanebot
 two failed nights went unreported.
 
 ## Fix

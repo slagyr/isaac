@@ -36,7 +36,7 @@ background keeps running after the tool returns "timeout exceeded".
 
 - Every `exec__run` command runs in a process group of its own, so its pgid
   is never the server's. No `setsid` on macOS; the same code must work on
-  macOS (zanebot) and Linux (yopp), under bb and under the JVM. A
+  macOS (zanebot) and Linux (skiff), under bb and under the JVM. A
   `perl -e 'setpgrp(0,0); exec @ARGV'` launcher is one way; pick what is
   smallest and has no new dependency a stock macOS or Debian lacks.
 - Timeout and cancel signal the command's whole group (TERM, then KILL after

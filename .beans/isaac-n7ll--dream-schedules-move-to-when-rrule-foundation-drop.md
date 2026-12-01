@@ -27,7 +27,7 @@ Micah, 2026-11-16: "one strategy is better than multiple strategies." After cron
 
 ## Deploy (planner)
 
-Rewrite each crew's `:dream :schedule` to `:when` in the same breath as the restart (zanebot: zane `0 3 * * *` → `FREQ=DAILY;BYHOUR=3;BYMINUTE=0`; check every crew file and yopp).
+Rewrite each crew's `:dream :schedule` to `:when` in the same breath as the restart (zanebot: zane `0 3 * * *` → `FREQ=DAILY;BYHOUR=3;BYMINUTE=0`; check every crew file and skiff).
 
 ## Acceptance
 

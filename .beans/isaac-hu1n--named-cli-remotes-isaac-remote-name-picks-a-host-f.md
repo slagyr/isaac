@@ -14,7 +14,7 @@ Repo: **isaac-cli-proxy** only. No foundation change: per Micah's 2026-09-30 rul
 
 ## Why (Micah, 2026-11-16)
 
-Micah keeps hand-written per-host wrappers in `~/.local/bin`: `zane-isaac` / `yopp-isaac` export `ISAAC_REMOTE_TOKEN` from the macOS keychain and exec `isaac remote wss://<host>/cli -- "$@"`; `zane` / `yopp` wrap those for Toad. The hard part is the url + secure token lookup; that moves into Isaac. The wrappers stay as one-liners Micah names himself (`exec isaac remote zane -- "$@"`, `exec toad acp "isaac remote zane -- acp --crew zane" "$@"`).
+Micah keeps hand-written per-host wrappers in `~/.local/bin`: `zane-isaac` / `skiff-isaac` export `ISAAC_REMOTE_TOKEN` from the macOS keychain and exec `isaac remote wss://<host>/cli -- "$@"`; `zane` / `skiff` wrap those for Toad. The hard part is the url + secure token lookup; that moves into Isaac. The wrappers stay as one-liners Micah names himself (`exec isaac remote zane -- "$@"`, `exec toad acp "isaac remote zane -- acp --crew zane" "$@"`).
 
 ## Design (approved 2026-11-16)
 
@@ -23,8 +23,8 @@ Micah keeps hand-written per-host wrappers in `~/.local/bin`: `zane-isaac` / `yo
 {:root "/Users/micahmartin/.isaac"
  :cli  {:remotes {:zane {:url   "wss://zanebot.example/cli"
                          :token {:command "security find-generic-password -a $USER -s zanebot-cli-token -w"}}
-                  :yopp {:url   "wss://yopp.example/cli"
-                         :token "${YOPP_TOKEN}"}}}}
+                  :skiff {:url   "wss://skiff.example/cli"
+                          :token "${SKIFF_TOKEN}"}}}}
 ```
 
 - `isaac remote <name> -- <command…>` — an argument with `://` is a url (today's form, unchanged); otherwise it is a remote name. Unknown name ⇒ `unknown remote: <name> (configured: …)`, exit 1, no connection.
