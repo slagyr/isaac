@@ -47,3 +47,11 @@ The duplicate list is NOT proven to be the cause: 12 test runs (Sonnet, 92 stub 
 
 feature-baseline: isaac-claude-code a2976e261a4e65e1451e083be4471e1280481baf
 feature-blob: isaac-claude-code features/llm/api/claude_driver.feature 66bf195447b1d06c7adf6bac406ad0511b698e27 865,875,887,899
+
+## Implementation notes (2026-12-01)
+
+Removed tool definitions from the system prompt; MCP tools/list remains unchanged. The per-turn MCP route records calls by Claude tool-use id (and name for older clients); rejected error results are logged at warn without arguments or error text. Fake CLI supports rejected_tool_use and the handbook documents all three classifications. `bb ci` in isaac-claude-code: 122 specs (3 opt-in real pending), 80 features, zero failures. `bb bean-gate verify isaac-yrua --dir isaac-claude-code=../isaac-claude-code-yrua-land`: PASS on the squash commit.
+
+## Landed on main (2026-12-01)
+
+main-sha: isaac-claude-code 71c09cf28b7d1128a8bf56a70f895747665bc211
