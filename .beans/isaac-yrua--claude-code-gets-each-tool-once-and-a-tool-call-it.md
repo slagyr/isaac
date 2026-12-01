@@ -16,8 +16,8 @@ Micah, 2026-12-01: "They should only be listed once each." Remove the duplicate 
 - over MCP, from the turn's listener. Claude Code registers each as `mcp__isaac__<name>`; that is the only callable name. The prefix is Claude Code's and cannot be turned off (checked with a stub server on 2.1.333, including `CLAUDE_AGENT_SDK_MCP_NO_PREFIX=1`).
 - in the system prompt, as JSON under `## Tools` with bare names (`tool-defs-text` in `src/isaac/provider/claude_code/api/claude_cli.clj`, present since 597c818). With 92 tools this is a large block repeated on every request.
 
-**Lost calls (cause unknown).** On Yopp, 2026-12-01 16:40:36Z, session `gchat-tonotop-general`: 92 tools listed and connected, the model made 1 tool call, Isaac executed 0, and the model told the space "my shell tool isn't available this turn". Nothing records what was called or why it failed. `:turn/model-response-summary` shows `tool-calls-count` != `executed-tools-count` on:
-- Yopp (836ee0d): 32 of 123 claude-code turns that made calls since 2026-11-01
+**Lost calls (cause unknown).** On skiff, 2026-12-01, in a group-chat session: 92 tools listed and connected, the model made 1 tool call, Isaac executed 0, and the model told the space "my shell tool isn't available this turn". Nothing records what was called or why it failed. `:turn/model-response-summary` shows `tool-calls-count` != `executed-tools-count` on:
+- skiff (836ee0d): 32 of 123 claude-code turns that made calls since 2026-11-01
 - zanebot (cc2e5c4, 0.3.0): 105 of 604 since 2026-11-17
 
 The duplicate list is NOT proven to be the cause: 12 test runs (Sonnet, 92 stub tools, with and without the list) produced no wrong names. Other candidates: bad arguments rejected by Claude Code's schema check; a wrong name; or the two counts not measuring the same thing. The logging is what will tell us.
@@ -29,8 +29,8 @@ The duplicate list is NOT proven to be the cause: 12 test runs (Sonnet, 92 stub 
    - `:provider "claude"`
    - `:tool`: the name exactly as the model sent it. Do NOT strip `mcp__isaac__`; whether the prefix was there is the question.
    - `:reason`: `:unknown-tool` ("No such tool available"), `:invalid-input` ("InputValidationError"), else `:other`
-   Never log the arguments, the result text or the CLI's error text (they can carry message content; Yopp's logs must hold none).
-   A call that reached Isaac and failed there is not a rejection and logs nothing new. Claude Code sends the `tool_use` id in `params._meta["claudecode/toolUseId"]` on `tools/call`; that is one way to tell the two apart. Do not rely on it alone, since the older CLI on Yopp (2.1.284) was not checked for it.
+   Never log the arguments, the result text or the CLI's error text (they can carry message content, which must not be in logs).
+   A call that reached Isaac and failed there is not a rejection and logs nothing new. Claude Code sends the `tool_use` id in `params._meta["claudecode/toolUseId"]` on `tools/call`; that is one way to tell the two apart. Do not rely on it alone, since the older CLI 2.1.284 was not checked for it.
 3. The fake Claude Code needs a `rejected_tool_use` script kind: an assistant `tool_use` plus a `tool_result` with `is_error`, not dispatched to the tool fn.
 4. Update the handbook chapter (`resources/isaac/provider/claude_code/handbook.md`): a troubleshooting entry for `:claude/tool-call-rejected` and what each reason means.
 
