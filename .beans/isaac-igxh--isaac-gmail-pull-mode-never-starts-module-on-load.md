@@ -1,13 +1,13 @@
 ---
 # isaac-igxh
 title: 'isaac-gmail: the pull task belongs to the comm slot — start at boot, follow gmail/mode changes, stop at shutdown'
-status: todo
+status: in-progress
 type: bug
 priority: high
 tags:
     - gmail
 created_at: 2026-12-03T17:44:14Z
-updated_at: 2026-12-03T18:03:39Z
+updated_at: 2026-12-03T18:09:52Z
 ---
 
 ## Symptom (zanebot, 2026-12-03)
