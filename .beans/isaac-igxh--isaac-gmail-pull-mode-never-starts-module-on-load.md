@@ -37,5 +37,9 @@ The foundation side (git-coord modules never get on-load at boot) is filed separ
 
 Related: isaac-u80t (pull mode, completed), isaac-iiga (lifecycle split epic), isaac-cgpt (Reconfigurable snapshot).
 
+## Work checkpoint (2026-12-03)
+
+Done: removed @wip, implemented Reconfigurable GmailComm registration and server-owned component; replaced Then scheduler steps with pure reads; added scenario boot/reload fixtures. Last run `bb features features/comm/gmail/pull.feature` red: 3 failures (push→pull reload has no task; pull→push reload leaves task; missing-scheduler warn absent). Recent fixture fix to preserve pre-reload config not yet tested. Next: rerun focused feature, fix reload and warning, update handbook, run bb ci and gate. Resume at `src/isaac/comm/gmail/pull.clj:102` and `feature-steps/isaac/comm/gmail/gmail_steps.clj:543`.
+
 feature-baseline: isaac-gmail 97d772c9fca21a0745f70858d5bca9a296d54a79
 feature-blob: isaac-gmail features/comm/gmail/pull.feature 85f96617848de5b3838128224bda3a0f66466982
