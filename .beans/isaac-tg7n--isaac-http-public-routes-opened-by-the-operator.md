@@ -39,5 +39,9 @@ Decision (2026-12-05, Micah): public routes with operator opt-in. A route is pub
 - [ ] `bb ci` green on isaac-http.
 - [ ] The isaac-http handbook chapter documents public routes as described above.
 
+## Work checkpoint (2026-12-05)
+
+Done: route registry preserves public eligibility; auth skips credentials on the two-key match; request logging annotates public traffic; manifest schema/check and reload observer drafted; all six @wip tags removed. Latest `bb features features/server/public_routes.feature` is RED at SCI analysis: `crew-schema-error?` referenced before declaration in `spec/isaac/http/server_steps.clj:188`. Earlier run had 3 failures (reload rejected for `defaults.frequencies.crew`, config validate stderr assertion, reload log). Next: declare/move `crew-schema-error?` before line 188, rerun focused feature, diagnose validator stderr and observer, add handbook and specs, run bb ci and gate. No green commit yet.
+
 feature-baseline: isaac-http bb94962714119ace00729c206dc6b7ad70aeec2d
 feature-blob: isaac-http features/server/public_routes.feature a045e10d3cf7fcfbaeca313fa8999bb14ca486c8
