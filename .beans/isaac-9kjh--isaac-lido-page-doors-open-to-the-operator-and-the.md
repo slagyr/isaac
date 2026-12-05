@@ -52,3 +52,9 @@ feature-blob: isaac-lido features/doors.feature a0ffb515c183c20129bfc3ea41f995d5
 Escalated to human by **scrapper**@bean-isaac-9kjh. Blocking: GitHub account `slagyr-assistant` cannot push to `slagyr/isaac-lido` (SSH and HTTPS both return permission denied/403). Please grant repository write access or provide a credential authorized for this repository. Resume only after access is fixed.
 
 Implementation is committed locally on `bean/isaac-9kjh` at `e5e7a52`; `bb ci` passed (40 specs, 7 features, 29 browser examples), and `bb bean-gate verify isaac-9kjh` passed at HEAD `e5e7a52`. No module branch could be pushed, so no landing or completion occurred.
+
+## Landed on main (2026-12-05)
+
+Push access restored. Rebased onto isaac-lido main, `bb ci` passed (40 specs, 7 features, 29 browser examples), and `bb bean-gate verify isaac-9kjh` passed on the squash commit. The earlier Held note is resolved.
+
+main-sha: isaac-lido 619af61be6fe0d483eebd2ad52a8bea21f1e2ec6
