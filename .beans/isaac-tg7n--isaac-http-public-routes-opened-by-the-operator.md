@@ -41,7 +41,7 @@ Decision (2026-12-05, Micah): public routes with operator opt-in. A route is pub
 
 ## Work checkpoint (2026-12-05)
 
-Done: route registry preserves public eligibility; auth skips credentials on the two-key match; request logging annotates public traffic; manifest schema/check and reload observer drafted; all six @wip tags removed. Latest `bb features features/server/public_routes.feature` is RED at SCI analysis: `crew-schema-error?` referenced before declaration in `spec/isaac/http/server_steps.clj:188`. Earlier run had 3 failures (reload rejected for `defaults.frequencies.crew`, config validate stderr assertion, reload log). Next: declare/move `crew-schema-error?` before line 188, rerun focused feature, diagnose validator stderr and observer, add handbook and specs, run bb ci and gate. No green commit yet.
+Done: six public-route scenarios pass in isolation (14 assertions), route/schema/validator/reload observer and handbook implemented; focused routes and HTTP specs green; branch checkpoints pushed. Latest `bb features` is RED: 126 examples, 1 failure, first public-route scenario gets 401 instead of 200 when run after other features; boot config has no `http.public` despite feature setup, likely cross-scenario state/root leakage. Resume `spec/isaac/http/server_steps.clj:557` (before-scenario/root setup) and `:569` (server-running config load); diagnose first-scenario config location, fix harness isolation, run bb ci then bean-gate and land. No claim of full green yet.
 
 feature-baseline: isaac-http bb94962714119ace00729c206dc6b7ad70aeec2d
 feature-blob: isaac-http features/server/public_routes.feature a045e10d3cf7fcfbaeca313fa8999bb14ca486c8
