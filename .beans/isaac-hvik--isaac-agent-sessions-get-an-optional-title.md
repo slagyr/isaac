@@ -33,3 +33,11 @@ Decision (2026-12-05, Micah): the title lives on the session, not in a module's 
 
 feature-baseline: isaac-agent ad8435e4684fabf0a89e28cb0de8f0137de00fe7
 feature-blob: isaac-agent features/session/title.feature 53f2b2378499d208c380c7557762fb11edbb971a
+
+## Implementation (2026-12-05)
+
+Session schema retains optional operator-mutable :title. File and memory stores accept it at open, retain updates and preserve it on reload. CLI show (text/JSON) and list (last TITLE column, blank when unset) expose it; set/unset use the existing schema walker. Specs cover both stores, schema, CLI and API. `bb ci` green: 2125 specs, 987 features, zero failures (one pre-existing pending mid-turn compaction scenario). Bean gate PASS on branch and squash commit.
+
+## Landed on main (2026-12-05)
+
+main-sha: isaac-agent 43e5f95590d37557deffaca32393a0d323b88298
