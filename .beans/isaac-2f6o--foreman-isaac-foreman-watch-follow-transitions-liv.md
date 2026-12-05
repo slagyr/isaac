@@ -1,13 +1,13 @@
 ---
 # isaac-2f6o
 title: 'Foreman: isaac foreman watch — follow transitions live from the CLI, plus a Watching handbook section'
-status: in-progress
+status: completed
 type: feature
 priority: high
 tags:
     - foreman
 created_at: 2026-12-05T21:23:52Z
-updated_at: 2026-12-05T21:32:33Z
+updated_at: 2026-12-05T22:04:36Z
 ---
 
 Repo: **isaac-foreman** (CLI, handbook). Spec: `features/foreman/watch.feature` (9 `@wip` scenarios, on main).
@@ -51,4 +51,9 @@ feature-blob: isaac-foreman features/foreman/watch.feature e6a46627cf71c52128fe4
 ## Work checkpoint (2026-12-05)
 
 Done: CLI watch, nine scenarios, handbook and focused specs green, Foreman branch pushed (50b9738). Foundation background harness fix/specs pushed (af30781); full foundation features green (377 examples), full foreman specs green (111), full foreman features green (80) using foundation test-support branch via local override. Gate PASS on foreman bean branch.
-Next: stock foreman `bb ci` red on two watch scenarios because pinned foundation test-support has pre-existing background thunk invocation bug; land foundation first, repin foreman to foundation main sha, rerun `bb ci` and gate. Foundation `bb ci` red on pre-existing process_memo_spec.clj:29 (expected one config load, got two), reproduced on pristine foundation main; focused test green. Resume at `isaac-foundation-isaac-2f6o/spec/isaac/foundation/config/process_memo_spec.clj:29` to get suite green or document baseline failure, then upstream landing. Do not edit frozen feature contract.
+Final: fixed the unrelated asynchronous spec interference; foundation `bb ci` green (1367 specs, 377 features); foreman `bb ci` green (111 specs, 80 features) after repinning only foundation test-support. Gate PASS on squashed Foreman commit. Both repos landed; no outstanding work.
+
+## Landed on main (2026-12-05)
+
+main-sha: isaac-foundation 223c477d92518f2d1ef9de1b635cdcc58110813c
+main-sha: isaac-foreman f7a4e7bfde07605a0802cd320cf4aad25150e899
