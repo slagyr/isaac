@@ -47,3 +47,8 @@ So agents fall back to polling `foreman status` once a minute.
 
 feature-baseline: isaac-foreman 560ee69a0b979345fddc6c4753c09ef254529c90
 feature-blob: isaac-foreman features/foreman/watch.feature e6a46627cf71c52128fe4f7ff7b64f88a235bbbd
+
+## Work checkpoint (2026-12-05)
+
+Done: claimed; foundation background future/output isolation committed and pushed (57bafa3); foreman CLI watch implementation, unit specs, step and @wip removal committed and pushed (88d05b1). Focused CLI spec and help scenario green.
+Next: full watch.feature is red (9 failures when run with an ad hoc :watch-local override; likely classpath/source precedence issue). Run `bb features features/foreman/watch.feature` and inspect failures individually; resume at `src/isaac/foreman/cli.clj:142` and `feature-steps/isaac/foreman_steps.clj:46`. Add handbook, run foundation/foreman suites, gate, land. Foundation `bb ci` red on existing process_memo_spec.clj:29 (expected one config load, got two); assess on rebased main.
