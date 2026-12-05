@@ -1,13 +1,13 @@
 ---
 # isaac-hvik
 title: 'isaac-agent: sessions get an optional title'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - sessions
 created_at: 2026-12-05T23:31:10Z
-updated_at: 2026-12-05T23:31:10Z
+updated_at: 2026-12-05T23:32:28Z
 ---
 
 ## Why
