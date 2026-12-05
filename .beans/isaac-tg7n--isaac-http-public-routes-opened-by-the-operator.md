@@ -1,13 +1,13 @@
 ---
 # isaac-tg7n
 title: 'isaac-http: public routes, opened by the operator'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - http
 created_at: 2026-12-05T20:43:02Z
-updated_at: 2026-12-05T20:44:11Z
+updated_at: 2026-12-05T21:09:39Z
 ---
 
 ## Why
