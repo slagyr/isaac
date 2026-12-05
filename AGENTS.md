@@ -114,8 +114,8 @@ with `isaac foreman status isaac-bean-work <id>`, not by polling the bean. A
 gated bean goes `working` → `landed`; an ungated one goes `working` →
 `verifying` → `landed`. A worker that ends with `conflict`, or whose turn ends
 without an event, fails, or dies, moves the instance to `stalled` (or
-`verify-stalled`) and Foreman runs the `:alert` turn in the planner session
-named by `data.alert.session`. Read the bean's note, fix what blocked it, then
+`verify-stalled`) and Foreman runs the `:alert` turn in the fixed
+`zane/foreman-watch` session, which posts the stall to Discord #isaac. Read the bean's note, fix what blocked it, then
 re-run with `isaac foreman signal isaac-bean-work <id> dispatch`. Give up with
 `… <id> abandon`. A *gated* bean that ends with `event: unverified` took the
 wrong close; the verify turn should send it back with `event: repair`. Nothing
@@ -194,12 +194,13 @@ the baseline commit is pushed:
 ```sh
 bb bean-gate ready <id>                      # must exit 0
 isaac foreman start isaac-bean-work <id> \
-  --data '{:title "<bean title>" :alert {:session "<planner session>"}}'
+  --data '{:title "<bean title>"}'
 isaac foreman signal isaac-bean-work <id> dispatch
 ```
 
-`:alert {:session …}` is where a stall is reported; leave it out and stalls
-have nowhere to go. An ungated bean (see `## Ungated` above) skips
+Stalls are reported by the machine's own `:alert` action (crew zane, session
+`foreman-watch`, to Discord #isaac), whoever dispatched the bean; there is no
+per-run alert target. An ungated bean (see `## Ungated` above) skips
 `bean-gate ready` and is dispatched the same way. A planning crew that receives
 a bean by hail baselines it and dispatches it here; it does not forward the
 hail.
