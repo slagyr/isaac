@@ -7,7 +7,7 @@ priority: normal
 tags:
     - lido
 created_at: 2026-12-05T21:36:26Z
-updated_at: 2026-12-05T22:19:05Z
+updated_at: 2026-12-05T22:20:11Z
 blocked_by:
     - isaac-9kjh
 ---
@@ -52,3 +52,10 @@ feature-blob: isaac-lido features/chats.feature 846e3af3df3fffb91f7caf91379407de
 ## Work checkpoint (2026-12-05)
 
 Done: server chats/routes, feature step, actions/views, handbook; bb spec (51/0) and bb features (13/0) green before browser harness refactor. Next: browser harness event sequencing in spec-browser/isaac/lido/browser_harness.cljs:78; bb browser-spec currently red (run never finishes after replacing fixed timers with requestAnimationFrame, likely virtual-time-budget suppresses animation frames). Restore deterministic callbacks or use task queues; then bb ci and bean gate. No green checkpoint commit yet because latest browser run is red.
+
+
+## Landed on main (2026-12-05)
+
+main-sha: isaac-lido 4103c42ef75ce7b59d10a2e2c33336c2e2836061
+
+Verification: bb ci green (51 specs, 13 features, 37 browser specs); bb bean-gate verify PASS on main.
