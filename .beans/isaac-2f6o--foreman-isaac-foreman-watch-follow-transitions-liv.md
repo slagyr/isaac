@@ -1,13 +1,13 @@
 ---
 # isaac-2f6o
 title: 'Foreman: isaac foreman watch — follow transitions live from the CLI, plus a Watching handbook section'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
     - foreman
 created_at: 2026-12-05T21:23:52Z
-updated_at: 2026-12-05T21:23:52Z
+updated_at: 2026-12-05T21:32:33Z
 ---
 
 Repo: **isaac-foreman** (CLI, handbook). Spec: `features/foreman/watch.feature` (9 `@wip` scenarios, on main).
