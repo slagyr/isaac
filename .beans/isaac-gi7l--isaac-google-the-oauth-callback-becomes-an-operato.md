@@ -1,13 +1,13 @@
 ---
 # isaac-gi7l
 title: 'isaac-google: the OAuth callback becomes an operator-opened public route'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - google
 created_at: 2026-12-05T20:49:44Z
-updated_at: 2026-12-05T21:10:36Z
+updated_at: 2026-12-05T21:13:09Z
 blocked_by:
     - isaac-tg7n
 ---
@@ -37,3 +37,9 @@ A host that finishes logins at its own callback (`oauth.redirect-base` set) must
 
 feature-baseline: isaac-google b692260bd0c7e27c867971347bd90bfea2cf90e6
 feature-blob: isaac-google features/oauth_callback.feature fd8331457454a6cb48d6b2f8d4ed32387fc0806b
+
+## Landed on main (2026-12-05)
+
+main-sha: isaac-google 62d9fbc4caca03c717f66744968c7f66dc5339f8
+
+Acceptance: `bb ci` green (264 specs, 46 features); `features/oauth_callback.feature` 4 examples, 28 assertions; `bb bean-gate verify isaac-gi7l` PASS on landed main; no callback verifier or registrar remains in src/spec. Handbook documents `http.public` and 401 troubleshooting.
