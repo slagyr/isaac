@@ -1,7 +1,7 @@
 ---
 # isaac-2f6o
 title: 'Foreman: isaac foreman watch — follow transitions live from the CLI, plus a Watching handbook section'
-status: draft
+status: todo
 type: feature
 priority: high
 tags:
@@ -44,3 +44,6 @@ So agents fall back to polling `foreman status` once a minute.
 ## Acceptance
 
 `watch.feature` green with `@wip` removed; `bb spec` and full `bb features` green in isaac-foreman; `isaac foreman --help` lists `watch`; handbook has the `## Watching` section covering both the CLI and the HTTP stream. Review: `watch` subscribes via `bus/subscribe!` and does not poll or re-read history after the snapshot.
+
+feature-baseline: isaac-foreman 560ee69a0b979345fddc6c4753c09ef254529c90
+feature-blob: isaac-foreman features/foreman/watch.feature e6a46627cf71c52128fe4f7ff7b64f88a235bbbd
