@@ -1,13 +1,13 @@
 ---
 # isaac-9m36
 title: 'isaac-lido: list, start and open chats'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - lido
 created_at: 2026-12-05T21:36:26Z
-updated_at: 2026-12-05T21:36:26Z
+updated_at: 2026-12-05T22:11:50Z
 blocked_by:
     - isaac-9kjh
 ---
