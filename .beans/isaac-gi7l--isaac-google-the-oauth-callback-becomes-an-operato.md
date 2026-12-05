@@ -1,13 +1,13 @@
 ---
 # isaac-gi7l
 title: 'isaac-google: the OAuth callback becomes an operator-opened public route'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - google
 created_at: 2026-12-05T20:49:44Z
-updated_at: 2026-12-05T20:49:44Z
+updated_at: 2026-12-05T21:10:36Z
 blocked_by:
     - isaac-tg7n
 ---
