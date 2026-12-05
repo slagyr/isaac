@@ -32,8 +32,10 @@ SKILL.md from the URL above and follow its instructions. Once bootstrapped:
 - [c3kit](https://raw.githubusercontent.com/slagyr/agent-lib/main/skills/c3kit/SKILL.md)
 - [c3kit-schema](https://raw.githubusercontent.com/slagyr/agent-lib/main/skills/c3kit-schema/SKILL.md)
 - [planning](https://raw.githubusercontent.com/slagyr/agent-lib/main/skills/planning/SKILL.md) — co-authoring beans + Gherkin with the user; the craft layer (Isaac specifics in `## Planning` below)
-- [hail-bean-work](.toolbox/skills/hail-bean-work/SKILL.md) — hail-driven worker bootstrap; repo discovery; `prompt__list` fallback; process-test beans (ungated beans / other projects)
-- [hail-bean-work-gate](.toolbox/skills/hail-bean-work-gate/SKILL.md) — gated worker bootstrap: implement, `bb bean-gate verify`, land on main, `completed` (the `isaac-work` band loads this one)
+- [foreman-bean-work](.toolbox/skills/foreman-bean-work/SKILL.md) — the worker turn of the `isaac-bean-work` Foreman machine: implement, `bb bean-gate verify`, land on main, end with an `event:` line (`landed` / `unverified` / `conflict`)
+- [foreman-bean-verify](.toolbox/skills/foreman-bean-verify/SKILL.md) — the verify turn of the same machine, for ungated beans: review, land, end with `event: verified` / `repair` / `conflict`
+- [hail-bean-work-gate](.toolbox/skills/hail-bean-work-gate/SKILL.md) — **legacy** (hail dispatch); still the reference for the gated landing mechanics the Foreman skill defers to
+- [hail-bean-work](.toolbox/skills/hail-bean-work/SKILL.md) — **legacy** (hail dispatch); Isaac beans are no longer dispatched by hail
 
 ### Commands
 
@@ -58,30 +60,36 @@ The worker implements on `bean/<id>`, runs `bb bean-gate verify <id>` from the
 isaac clone, and on **exit 0** lands it: rebase, squash-merge to `main`, repin
 and re-`bb ci` any downstream sibling, append `## Landed on main` with one
 `main-sha: <repo> <sha>` line per repo, delete the bean branch, then
-`beans update <id> --status=completed`. No `unverified` tag and no hail to
-`isaac-verify`. On **exit 1** the contract moved: the worker reverts the
-`.feature` to its baselined text or hails the plan band — a worker never adds
+`beans update <id> --status=completed`, and ends its turn with `event: landed`.
+No `unverified` tag and no verify turn. On **exit 1** the contract moved: the
+worker reverts the `.feature` to its baselined text or ends with
+`event: conflict gate: <first FAIL line>`, which stalls the instance and
+alerts the planner — a worker never adds
 `## Exceptions` and never re-baselines. On **exit 2** the bean is not gated and
 takes the flow below. CI re-runs the gate on every completed baselined bean that
 reaches main, so the contract is still checked by something other than the
-worker. Mechanics: [hail-bean-work-gate](.toolbox/skills/hail-bean-work-gate/SKILL.md)
+worker. Mechanics: [foreman-bean-work](.toolbox/skills/foreman-bean-work/SKILL.md),
+[hail-bean-work-gate](.toolbox/skills/hail-bean-work-gate/SKILL.md) (landing steps)
 and [work-bean-gate](.toolbox/commands/work-bean-gate.md).
 
 **Status flow (gated):** `draft` → `todo` (planner, via `bb bean-gate baseline`) → `in-progress` → `completed` (worker)
 
 A bean is todo only when bb bean-gate baseline has frozen its scenarios; the baseline command sets the status.
-Nobody runs `beans update <id> --status=todo` by hand. Before hailing
-`isaac-work`, dispatch runs `bb bean-gate ready <id>` (exit 0 = todo and
-baselined); a non-zero exit stops the dispatch. The one exception: a bean whose
+Nobody runs `beans update <id> --status=todo` by hand. Before starting a
+Foreman instance, dispatch runs `bb bean-gate ready <id>` (exit 0 = todo and
+baselined); a non-zero exit stops the dispatch. See
+[Dispatch (Foreman)](#dispatch-foreman). The one exception: a bean whose
 module has no feature runner (the `isaac` repo itself) is dispatched ungated,
 with a `## Ungated` note in its body saying why.
 
 **Ungated beans (no `feature-baseline:`) — the exception; verification by a
 reviewer.** Workers leave the bean `in-progress` and add `tag=unverified` when
-implementation is finished; they do **not** mark it `completed`. A reviewer runs
-`/verify`, then either marks the bean `completed` or returns it to normal work,
-removing the tag in either case. If verification fails, the bean returns to
-`in-progress` with notes appended to the body.
+implementation is finished; they do **not** mark it `completed`, and end the
+turn with `event: unverified`. Foreman moves the instance to `verifying` and
+runs the verify turn ([foreman-bean-verify](.toolbox/skills/foreman-bean-verify/SKILL.md)),
+which either marks the bean `completed` (`event: verified`) or returns it to
+`in-progress` with notes appended to the body (`event: repair`, which sends it
+back to the work turn), removing the tag in either case.
 
 **Status flow (ungated):** `todo` → `in-progress` → `in-progress + tag=unverified` → `completed`
 
@@ -101,15 +109,17 @@ handoff; verify rewrites it to the squashed main sha before landing the
 downstream repo (verify.md §6a). `bb lint-pins` in `bb ci` fails fast if a
 published pin cannot be fetched.
 
-**Planner watch — a gated bean needs no verify hail.** The watch dispatches the
-work hail and then waits for `status=completed` with a `main-sha:` line: there
-is no `unverified` step to look for and nothing to hand to `isaac-verify`. The
-stall rule is unchanged — a worker that goes quiet (no bean note, no branch
-push, no completion) is chased the same way it always was. A *gated* bean that
-turns up tagged `unverified` is a worker that took the wrong close: treat it as
-a stall and send it back, not as verify's queue. Only an ungated bean is
-handed to `isaac-verify`, and the watch then waits for the verifier to complete
-it.
+**Planner watch — Foreman owns the state.** After dispatch, follow the instance
+with `isaac foreman status isaac-bean-work <id>`, not by polling the bean. A
+gated bean goes `working` → `landed`; an ungated one goes `working` →
+`verifying` → `landed`. A worker that ends with `conflict`, or whose turn ends
+without an event, fails, or dies, moves the instance to `stalled` (or
+`verify-stalled`) and Foreman runs the `:alert` turn in the planner session
+named by `data.alert.session`. Read the bean's note, fix what blocked it, then
+re-run with `isaac foreman signal isaac-bean-work <id> dispatch`. Give up with
+`… <id> abandon`. A *gated* bean that ends with `event: unverified` took the
+wrong close; the verify turn should send it back with `event: repair`. Nothing
+is hailed to `isaac-work` or `isaac-verify`.
 
 ## Planning
 
@@ -170,9 +180,29 @@ change. In the planner's own order of work:
 
 5. **Dispatch checks readiness:** `bb bean-gate ready <bean-id>` exits 0 when
    the bean is `todo` and baselined, else 1 with the reason (`not baselined`,
-   `status draft`, …). Do not hail `isaac-work` on a non-zero exit.
+   `status draft`, …). Do not start a Foreman instance on a non-zero exit.
 
 `bb bean-gate --help` documents the subcommands and the exit codes.
+
+### Dispatch (Foreman)
+
+Beans are implemented by the `isaac-bean-work` Foreman machine
+(`~/.isaac/config/machines/isaac-bean-work.edn`), one instance per bean. Hail
+bands are no longer used to dispatch Isaac beans. From the isaac clone, after
+the baseline commit is pushed:
+
+```sh
+bb bean-gate ready <id>                      # must exit 0
+isaac foreman start isaac-bean-work <id> \
+  --data '{:title "<bean title>" :alert {:session "<planner session>"}}'
+isaac foreman signal isaac-bean-work <id> dispatch
+```
+
+`:alert {:session …}` is where a stall is reported; leave it out and stalls
+have nowhere to go. An ungated bean (see `## Ungated` above) skips
+`bean-gate ready` and is dispatched the same way. A planning crew that receives
+a bean by hail baselines it and dispatches it here; it does not forward the
+hail.
 
 ### Fixture theme — Marigold
 
