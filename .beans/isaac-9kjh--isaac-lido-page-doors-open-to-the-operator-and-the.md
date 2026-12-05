@@ -1,13 +1,13 @@
 ---
 # isaac-9kjh
 title: 'isaac-lido: page doors open to the operator, and the page signs in with a token'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - lido
 created_at: 2026-12-05T21:01:38Z
-updated_at: 2026-12-05T21:01:38Z
+updated_at: 2026-12-05T21:10:55Z
 blocked_by:
     - isaac-tg7n
 ---
