@@ -41,7 +41,11 @@ Decision (2026-12-05, Micah): public routes with operator opt-in. A route is pub
 
 ## Work checkpoint (2026-12-05)
 
-Done: six public-route scenarios pass in isolation (14 assertions), route/schema/validator/reload observer and handbook implemented; focused routes and HTTP specs green; branch checkpoints pushed. Latest `bb features` is RED: 126 examples, 1 failure, first public-route scenario gets 401 instead of 200 when run after other features; boot config has no `http.public` despite feature setup, likely cross-scenario state/root leakage. Resume `spec/isaac/http/server_steps.clj:557` (before-scenario/root setup) and `:569` (server-running config load); diagnose first-scenario config location, fix harness isolation, run bb ci then bean-gate and land. No claim of full green yet.
+Done: public route matching, operator opt-in, request/visibility logs, reload handling, config validation, fixture coverage, and handbook. Harness now isolates inherited in-memory filesystem before writing config. `bb ci` green after rebase: 201 specs, 126 features, zero failures. `bb bean-gate verify isaac-tg7n` PASS on squash commit.
+
+## Landed on main (2026-12-05)
+
+main-sha: isaac-http e4b652a0df2d6e7c6bbc810fc22f29f8c651cf38
 
 feature-baseline: isaac-http bb94962714119ace00729c206dc6b7ad70aeec2d
 feature-blob: isaac-http features/server/public_routes.feature a045e10d3cf7fcfbaeca313fa8999bb14ca486c8
