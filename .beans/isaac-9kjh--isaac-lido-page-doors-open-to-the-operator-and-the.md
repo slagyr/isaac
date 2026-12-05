@@ -46,3 +46,9 @@ Decision (2026-12-05, Micah): sign-in by pasting a token minted with the `:lido`
 
 feature-baseline: isaac-lido a5b806a4458bc1113232735fce588ae1042bc561
 feature-blob: isaac-lido features/doors.feature a0ffb515c183c20129bfc3ea41f995d54a309085
+
+## Held (awaiting human, 2026-12-05)
+
+Escalated to human by **scrapper**@bean-isaac-9kjh. Blocking: GitHub account `slagyr-assistant` cannot push to `slagyr/isaac-lido` (SSH and HTTPS both return permission denied/403). Please grant repository write access or provide a credential authorized for this repository. Resume only after access is fixed.
+
+Implementation is committed locally on `bean/isaac-9kjh` at `e5e7a52`; `bb ci` passed (40 specs, 7 features, 29 browser examples), and `bb bean-gate verify isaac-9kjh` passed at HEAD `e5e7a52`. No module branch could be pushed, so no landing or completion occurred.
