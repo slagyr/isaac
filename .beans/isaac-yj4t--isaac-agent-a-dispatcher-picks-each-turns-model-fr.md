@@ -7,7 +7,7 @@ priority: normal
 tags:
     - dispatch
 created_at: 2026-12-06T04:16:07Z
-updated_at: 2026-12-06T04:28:02Z
+updated_at: 2026-12-06T04:35:41Z
 parent: isaac-yet0
 ---
 
@@ -48,3 +48,9 @@ Decisions (2026-12-05, Micah): dispatch every turn; the dispatcher chooses the m
 
 feature-baseline: isaac-agent f8fbabd3a4362e67bae4398b754f19d7a4bc65c7
 feature-blob: isaac-agent features/bridge/dispatch.feature c46ec90bc226e4fd7809fde80765fc0c7f97c372
+
+
+## Progress (2026-12-06)
+
+Done: claimed; branch bean/isaac-yj4t @ 45e4a12 pushed. All five baselined dispatch scenarios now pass (14 assertions), including Grover timeout. The memory comm discrepancy was in its test step: channel-send-opts pinned the crew model/provider before charge/build, bypassing the session /model; removed those stale test options.
+Next: expand isolated specs for skips/fallbacks and config validation, write handbook Dispatch section, run bb ci and gate. Resume at spec/isaac/agent/bridge/dispatch_spec.clj:1 and src/isaac/agent/bridge/dispatch.clj:64.
