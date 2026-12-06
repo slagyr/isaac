@@ -1,14 +1,13 @@
 ---
 # isaac-grog
 title: 'isaac-agent: the dispatcher''s call finds OAuth logins'
-status: in-progress
+status: completed
 type: bug
 priority: high
 tags:
     - dispatch
-    - unverified
 created_at: 2026-12-06T22:05:21Z
-updated_at: 2026-12-06T22:13:27Z
+updated_at: 2026-12-06T22:22:48Z
 parent: isaac-yet0
 ---
 
@@ -43,3 +42,11 @@ New specs only. No existing feature scenario may change. Adding new scenarios or
 - New dispatcher specs verify saved OAuth tokens with a stubbed SSE response, routing and ack-only provider config. No feature files changed.
 - `bb spec spec/isaac/agent/bridge/dispatch_spec.clj`: 24 examples, 0 failures. `bb ci` on isaac-agent: 2158 specs / 996 features, 0 failures (1 pre-existing pending).
 - `bb bean-gate verify isaac-grog --dir isaac-agent=../isaac-agent-isaac-grog`: exit 2, no feature-baseline; verification required.
+
+
+
+## Landed on main (2026-12-06)
+
+main-sha: isaac-agent 714bfb2318acbd04198c2c578262ae1eead1dd7f
+
+Verification: clean branch tree, stubbed OAuth SSE login and routing/ack runtime-context specs; targeted specs 24/0; bb ci 2158 specs/0 and 996 features/0 (1 pre-existing pending). No feature edits. Foundation pin edc1848 reachable on origin/main. Existing Thread/sleep in dispatch_spec.clj:68 predates this change; historical test smell for follow-up.
