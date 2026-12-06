@@ -7,7 +7,7 @@ priority: normal
 tags:
     - lido
 created_at: 2026-12-06T04:45:38Z
-updated_at: 2026-12-06T04:57:00Z
+updated_at: 2026-12-06T04:58:07Z
 ---
 
 ## Why
@@ -77,3 +77,8 @@ feature-blob: isaac-lido features/messages.feature a3d8020e2e04453109763fb75f2cf
 
 Done: tool summaries/results and transcript pairing; composer/crew picker, cards, day/night CSS, empty deck, placeholder removal, handbook; @wip removed. Green: bb spec, bb browser-spec, bb features features/messages.feature. Branch bean/isaac-zbhm pushed at 8a9f808.
 Next: tighten browser coverage for create-with-chosen-crew and error card; run bb ci and gate, land if green. Resume spec-browser/isaac/lido/ui/app_spec.cljs:101 and src/isaac/lido/ui/app.cljs:148.
+
+
+## Held (awaiting planner, 2026-12-06)
+
+Escalated by **scrapper**@bean-isaac-zbhm. Blocking: acceptance requires both removing the built-in About Lido script/manifest entry and keeping the other feature scenarios green, but features/lido.feature:24-30 and features/doors.feature:15-25 still require GET /lido/widget/lido/about to return 200. The implementation correctly removes the script and answers 404; `bb ci` has 2 failures, each expecting 200 and getting 404 in those scenarios. `bb features features/messages.feature`, `bb browser-spec`, and `bb spec` pass; `bb bean-gate verify isaac-zbhm` passes (contract only covers messages.feature). Cannot edit other .feature files under worker gate rules; planner must reconcile these legacy scenarios with the removal decision (and rebaseline as needed) before acceptance can be met. Implementation checkpoint is bean/isaac-zbhm at 8a9f808. Resume features/lido.feature:24 and features/doors.feature:15 once contract is corrected.
