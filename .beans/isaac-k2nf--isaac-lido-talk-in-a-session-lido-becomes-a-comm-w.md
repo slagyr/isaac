@@ -1,13 +1,13 @@
 ---
 # isaac-k2nf
 title: 'isaac-lido: talk in a session — Lido becomes a comm with a live event stream'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - lido
 created_at: 2026-12-05T23:35:58Z
-updated_at: 2026-12-05T23:35:58Z
+updated_at: 2026-12-06T00:09:27Z
 blocked_by:
     - isaac-hl3e
 ---
