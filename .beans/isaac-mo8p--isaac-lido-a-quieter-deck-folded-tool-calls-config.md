@@ -1,6 +1,6 @@
 ---
 # isaac-mo8p
-title: 'isaac-lido: a quieter deck: folded tool calls, configurable text, lighter theme, growing composer'
+title: 'isaac-lido: a quieter deck: folded tool calls, configurable text, lighter theme'
 status: draft
 type: feature
 tags:
@@ -16,7 +16,6 @@ Micah, 2026-12-06, after using the Lido deck (isaac-zbhm, 0.1.2): it looks good,
 Observations:
 1. The deck theme is overdone: greeting, ship, rail line, towel lines, deck-chair footer all at once.
 2. Each tool call gets its own full card, which crowds out the conversation. Tool calls are background information. OpenCode hides them until you expand them. Grok doesn't show them at all. Micah likes seeing what agents do, but most people don't.
-3. The composer doesn't grow: a long pasted message is mostly hidden.
 
 ## Proposed decisions (picks, pending Micah)
 
@@ -29,8 +28,7 @@ Observations:
    - Remove the deck-chair footer.
    *Why:* one or two nautical touches carry the theme, and ten of them make it a costume.
 4. **Configurable text through Lido's module config.** The keys are `:lido/text`: `:title`, `:greeting` (a format with the time of day, default "Good {morning}"), `:empty-line` (with `{crew}`), `:placeholder`, `:starters` (vector), `:thinking` (vector, with `{crew}`). Each key has a default in code, and the page reads the values from a new `GET /lido/api/settings` that returns them along with the crews. *Why:* the host can rename the flavor text without a fork, and it's text only, so it doesn't open up a theming system.
-5. **The composer grows with its content.** It grows up to about 40% of the viewport height, then scrolls inside. It shrinks back after you send. Pasting multi-line text shows all of it up to that cap. *Why:* this is what every chat client does, and the bug is that it doesn't.
-6. **The conversation follows new content.** When you send, the view scrolls to your message. While a turn streams (text, tool lines, the thinking indicator), the view stays pinned to the bottom, but only if you were already within about 80 px of it. If you've scrolled up to read, it leaves you there and shows a small "↓ New messages" button that jumps back down. Opening a session starts at the bottom. *Why:* today nothing scrolls (no scroll handling in the page at all), so your message drops off the bottom and new replies show up out of sight. Following blindly would yank you away while you read back, so it only follows when you're already at the bottom.
+Items 5 and 6 (growing composer, auto-scroll) moved to their own bean: see Related.
 
 ## Acceptance (draft)
 
@@ -38,8 +36,6 @@ Observations:
 - [ ] An error inside a group opens the group and marks the failed call.
 - [ ] The tool display setting (hidden/collapsed/expanded) persists across reloads, and its default is collapsed.
 - [ ] `:lido/text` overrides each listed string, and missing keys fall back to defaults. Covered by a scenario through `GET /lido/api/settings`.
-- [ ] The composer grows on input or paste up to the cap, then scrolls, and resets after send (browser-spec).
-- [ ] Sending scrolls to the new message; streaming keeps the view pinned to the bottom when it was at the bottom; scrolled up, it stays put and shows "↓ New messages", which jumps to the bottom; opening a session lands at the bottom (browser-spec).
 - [ ] Deck-chair footer removed, thinking lines reduced to neutral defaults.
 - [ ] Handbook updated: tool display setting, `:lido/text` keys.
 - [ ] `bb ci` green on isaac-lido.
@@ -47,4 +43,8 @@ Observations:
 ## Open questions
 
 - Should "hidden" still show a tiny "used 4 tools" hint, or nothing at all, like Grok? Pick: show the hint, so the user knows work happened.
-- Should the composer-growth and auto-scroll bugs (items 5 and 6) be split out and shipped now, ahead of the design work? Pick: yes, one small bean for both. Micah is hitting both today and neither needs a design decision.
+
+## Related
+
+- isaac-sefp: growing composer and auto-scroll (split out)
+- isaac-2k7h: color in replies
