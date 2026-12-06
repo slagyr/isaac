@@ -1,0 +1,73 @@
+---
+# isaac-zbhm
+title: 'isaac-lido: the Lido deck: Return to send, a remembered crew, color, tool cards, fun'
+status: todo
+type: feature
+priority: normal
+tags:
+    - lido
+created_at: 2026-12-06T04:45:38Z
+updated_at: 2026-12-06T04:45:38Z
+---
+
+## Why
+
+Micah's feedback after the first real use: Lido works but feels static. "This is the Lido deck: I should feel relaxed, with fun around every corner." He approved a mockup (2026-12-05) of the look below: a day deck, a night cruise, and the phone view.
+
+Decisions (2026-12-05, Micah):
+1. Return sends, like the terminal agents. No Send button on desktop.
+2. Talk to a default crew without picking one each time: the default is chosen in the page and remembered by the browser, not hard-coded.
+3. Color and spinners while a crew works.
+4. No placeholder widget.
+5. Better tool-call UX: cards with a summary, a live status and a result you can open.
+6. More fun, but relaxed: nothing loud.
+
+## Design
+
+### Server: tool calls (the scenario)
+
+- `tool-call` events gain `"id"` (the call id, to pair with its result) and `"summary"`: one human line for what the call does. Known tools get a formatter: `fs__grep` → `grep "<pattern>" in <path>` (path defaults to `.`), `fs__glob` → `glob <pattern>`, `fs__read` → `read <path>`, `fs__edit`/`fs__write` → `edit <path>`/`write <path>`, `exec__run` → the command (first line, cut to 80 characters with "…"), web fetch/search tools → the URL or query. Any other tool: its name and its first string argument. A summary is at most 100 characters.
+- `tool-result` events gain `"id"`, `"status"` (`"ok"` or `"error"`) and `"result"`: the start of the tool's output, at most 20 lines and 2,000 characters, with a `"…"` line when cut.
+- Opening a session (`GET /lido/api/sessions/:id`) includes its tool calls in `messages`, in order, as `{"role": "tool", "tool", "summary", "status", "result"}` (pair each call with its result from the transcript; a call with no result yet has no status).
+
+### Page
+
+**Composer**
+- Return sends; Shift+Return adds a new line; ↑ in an empty composer recalls the last message sent. No Send button on desktop; on a narrow (phone) screen a round send button is shown, since phones lack an easy Return.
+- The composer is always enabled and focused on load, after sending, and after opening a session. With no session open, sending creates a session with the chosen crew and sends into it: no "New chat" step first.
+- A crew pill in the composer, "to <Crew> ▾", opens a picker listing the host's crews, each with its color and initial. The chosen crew is remembered in the browser (localStorage) and used for new sessions; until one is chosen, the host default (`/lido/api/crews` `default`) is used. The picker has a "Make my pick the default on this device" checkbox (checked by default). Inside an existing session, the pill shows that session's crew and is read-only.
+- The new-session form and its crew `<select>` are removed.
+
+**Waiting and color**
+- Each crew has a stable color derived from its name (a hash into a fixed palette of about 8 friendly hues that pass contrast on both themes). The color marks the crew's dot in the list, its avatar (a circle with its initial), its pill and its thinking indicator.
+- While a turn runs: a three-dot wave in the crew's color with a rotating playful line ("Cordelia is fetching fresh towels…", "…mixing something with an umbrella in it", "…checking the horizon", about ten, using the crew's name); streaming text shows a blinking caret; the session's row in the list shows a small spinner; the tab title is prefixed with "● ".
+
+**Tool cards** (replacing the tool chips)
+- One card per tool call: an icon for the kind of tool (search, file, shell, web, other), the summary in monospace, a status at the right: a spinner with elapsed seconds while running, then ✓ (`ok`) or ✗ (`error`). Clicking the card toggles the result (monospace, scrollable), closed by default; an error card opens by default.
+
+**Look: the Lido deck**
+- Fonts: Fredoka (headings) and Nunito (body) from Google Fonts, JetBrains Mono for tool cards and code. (Load the fonts with a `<link>` in `index.html`; the page stays usable if they fail.)
+- Day (light) theme: sand ground `#FBF4E8`, sidebar `#F4E8D3`, cards `#FFFDF8`, pool blue `#1E8FA8` (text-safe `#146C80`), coral accent `#E0663F`, ink `#1F2A30`, muted `#6B5A43`. User messages are pool-blue bubbles with white text; rounded cards (14–22 px radius).
+- Night (dark, `prefers-color-scheme: dark`): navy ground `#0E1A2B`, sidebar `#13233A`, pool `#5CC8DD`, coral `#FF9B7F`, ink `#EAF2F7`, muted `#9FB3C8`, with a few softly twinkling stars behind the empty state.
+- A header greeting by local time: "Morning / Afternoon / Evening on the Lido deck", with a small sun or moon icon (inline SVG, never emoji).
+- Empty state (no session open): a small bobbing ship illustration, the greeting, a line in the default crew's voice ("Cordelia is at the rail, watching the wake. What's on your mind?"), the composer, and three starter chips that fill and send a prompt: "What did the crew get done today?", "Anything waiting on me?", "Surprise me".
+- Friendly empty texts elsewhere (e.g. a list footer "Deck chairs stay where you leave them.").
+- Nothing loud: no sound; every animation stops under `prefers-reduced-motion: reduce`. Text meets 4.5:1 contrast on both themes.
+- Phone (narrow): the session list becomes a menu behind a button in the header; the conversation and composer fill the screen.
+
+**Widgets:** remove the built-in "About Lido" placeholder widget (its manifest entry and script; keep a widget fixture for the specs). The widget panel shows only when at least one widget is configured.
+
+**Handbook:** update the page section: Return to send, the crew pill and remembered default, tool cards, themes.
+
+## Acceptance
+
+- [ ] `isaac-lido` `features/messages.feature`: all scenarios pass with `@wip` removed. The other features stay green.
+- [ ] Specs cover the summary formatter for each listed tool and the fallback, the 100-character cap, the result excerpt cut (20 lines / 2,000 characters), and pairing calls with results when a session is opened.
+- [ ] `bb browser-spec` covers: Return sends and Shift+Return doesn't; ↑ recalls the last message; sending with no session open creates one with the chosen crew; the crew pill remembers its pick across reloads and falls back to the host default; a running tool card shows a spinner and settles to ✓/✗, and clicking it toggles the result; the thinking indicator shows while a turn runs and clears at turn end; starter chips send their prompt; crew colors are stable for a name.
+- [ ] The "About Lido" widget no longer ships, and no widget panel shows when none are configured (checked once here, not as a scenario).
+- [ ] The page has no Send button on a desktop-width screen (checked once here).
+- [ ] The handbook's page section is updated.
+- [ ] `bb ci` green on isaac-lido.
+
+feature-baseline: isaac-lido 1f04dc13a53370ccc629fe98d60bc944e50ab86d
+feature-blob: isaac-lido features/messages.feature a3d8020e2e04453109763fb75f2cfbf414327bcc
