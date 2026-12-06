@@ -1,13 +1,13 @@
 ---
 # isaac-cetc
 title: 'isaac-lido: Graphite & Sage, as a swappable skin'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - lido
 created_at: 2026-12-06T22:55:07Z
-updated_at: 2026-12-06T23:08:34Z
+updated_at: 2026-12-06T23:14:04Z
 ---
 
 ## Why
@@ -64,3 +64,11 @@ Three isaac-lido beans run at once (isaac-mo8p, isaac-sefp, isaac-cetc) and all 
 
 feature-baseline: isaac-lido e2c1b4f41f4e5939691aad6468bfd6cd7931f469
 feature-blob: isaac-lido features/skin.feature 7c7106bb649d7d4f221259471c32e068e091edd8
+
+## Landed on main (2026-12-06)
+
+main-sha: isaac-lido 2d480f960df1b113cb7fcfd0b8e3d3f8e8ce9aaf
+
+Graphite & Sage light/dark skin, CSS-only color tokens, crew-name variables,
+contrast and literal-color specs, scenario steps, and handbook guidance.
+`bb ci` passed (96 specs, 39 features, 76 browser examples); `bb bean-gate verify isaac-cetc` passed on the squash commit.
