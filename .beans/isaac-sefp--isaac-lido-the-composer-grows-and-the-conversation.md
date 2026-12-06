@@ -1,13 +1,13 @@
 ---
 # isaac-sefp
 title: 'isaac-lido: the composer grows and the conversation follows new messages'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
     - lido
 created_at: 2026-12-06T22:36:33Z
-updated_at: 2026-12-06T22:44:43Z
+updated_at: 2026-12-06T23:14:32Z
 ---
 
 ## Why
@@ -39,3 +39,7 @@ feature-blob: isaac-lido features/following.feature 053f992feb7440bac76746bba431
 Done: `isaac-lido` `bean/isaac-sefp` @ c3ea8de is committed and pushed; `bb ci` green (61 browser examples / 153 assertions; following.feature 9 examples / 13 assertions). `bb bean-gate verify isaac-sefp` exited 0 before the rebase. No work is uncommitted.
 
 Next: coordinate the overlapping page-step seam with newly landed isaac-2k7h (`a45ce23`) before landing. Resume at `isaac-lido/feature-steps/isaac/lido/page_steps.clj:1`: `git rebase origin/main` conflicts add/add there. Rebase was aborted, branch retained. The gated landing protocol requires a planner conflict return rather than blind rebase resolution; re-run `bb ci` and `bb bean-gate verify isaac-sefp` after the coordinated change, then land.
+
+## Landed on main (2026-12-06)
+
+main-sha: isaac-lido 572ce055d2bc4adbf6420879e3220eb339a09c93
