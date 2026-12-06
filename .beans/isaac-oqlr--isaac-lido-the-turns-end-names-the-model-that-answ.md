@@ -1,14 +1,14 @@
 ---
 # isaac-oqlr
 title: 'isaac-lido: the turn''s end names the model that answered'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - lido
     - dispatch
 created_at: 2026-12-06T23:01:00Z
-updated_at: 2026-12-06T23:01:42Z
+updated_at: 2026-12-06T23:07:27Z
 parent: isaac-yet0
 ---
 
@@ -37,3 +37,9 @@ Micah, 2026-12-06: "Having visibility on which agent or which model handled the 
 
 feature-baseline: isaac-lido 609340d362e881ac078afe3ca7e5e73b6b00a6fc
 feature-blob: isaac-lido features/messages.feature 72c0ae88a9a1094c55fb8ab9118e81e799e4496c
+
+## Landed on main (2026-12-06)
+
+main-sha: isaac-lido e8caa99cc333b6d7fa761d7dc8f86a3a046356ea
+
+Turn-end publishes model and dispatch outcome; the page retains the latest model and gives the settled reply a tooltip. `bb ci` green: 93 specs, 30 feature examples, 76 browser specs; gate PASS on the squashed main commit.
