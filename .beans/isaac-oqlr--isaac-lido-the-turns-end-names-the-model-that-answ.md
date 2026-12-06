@@ -1,14 +1,14 @@
 ---
 # isaac-oqlr
 title: 'isaac-lido: the turn''s end names the model that answered'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - lido
     - dispatch
 created_at: 2026-12-06T23:01:00Z
-updated_at: 2026-12-06T23:01:00Z
+updated_at: 2026-12-06T23:01:42Z
 parent: isaac-yet0
 ---
 
