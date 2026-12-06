@@ -49,7 +49,7 @@ Decisions (2026-12-05, Micah): Lido is a comm (not an ACP client); one event str
 
 ## Work note (2026-12-05)
 
-Done: implemented/pushed comm, routes, page stream/composer, event assertions. `bb spec` green (59 examples); `bb browser-spec` green (40 examples), but logs expected 404 for unmocked message POST. Next: repair red `bb features features/messages.feature` (3 failures: turns return `build-prompt` Api nil due missing fixture model/provider in server config); resume at `feature-steps/isaac/lido/events_steps.clj:15` and `src/isaac/lido/http.clj:100`. Then add browser reconnect test, finish handbook, run `bb ci` and gate.
+Done: comm, routes, stream, composer, browser coverage pushed. `bb features features/messages.feature` green (4 scenarios), `bb spec` green (59), `bb browser-spec` green (41). Next: finish handbook Talking section at `resources/isaac/lido/handbook.md:5`; improve browser reconnect assertion, run `bb ci`, gate and land. The feature step harness uses a socket reader with daemon thread to avoid blocking the test JVM at shutdown.
 
 feature-baseline: isaac-lido 979e81f23e43c90c0840ea3e82bb67b0e25aff4a
 feature-blob: isaac-lido features/messages.feature 97daca626bfb1297ef4c42fd35660e1b4f02eaee
