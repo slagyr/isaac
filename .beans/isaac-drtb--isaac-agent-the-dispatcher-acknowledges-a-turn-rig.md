@@ -1,13 +1,13 @@
 ---
 # isaac-drtb
 title: 'isaac-agent: the dispatcher acknowledges a turn right away'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - dispatch
 created_at: 2026-12-06T04:16:07Z
-updated_at: 2026-12-06T04:16:07Z
+updated_at: 2026-12-06T05:13:35Z
 parent: isaac-yet0
 blocked_by:
     - isaac-yj4t
