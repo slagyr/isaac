@@ -34,6 +34,8 @@ Split from isaac-mo8p (Micah, 2026-12-06: "They can be separate beans"). Two bug
 feature-baseline: isaac-lido 2129cd719be2943b81f95ed2c9bf765164fed57f
 feature-blob: isaac-lido features/following.feature 053f992feb7440bac76746bba4316ccbff68f35b
 
-## Landing conflict (2026-12-06)
+## Work checkpoint / landing conflict (2026-12-06)
 
-Implementation pushed as `isaac-lido` branch `bean/isaac-sefp` @ c3ea8de. `bb ci` green (61 browser examples, 0 failures, 153 assertions; following.feature 9 examples, 0 failures, 13 assertions); `bb bean-gate verify isaac-sefp` exited 0 before rebase. Landing stopped: `git rebase origin/main` conflicts add/add in `feature-steps/isaac/lido/page_steps.clj` with newly landed isaac-2k7h (`a45ce23`). Rebase aborted, branch retained. Planner must coordinate the overlapping page steps before landing; no conflict resolution attempted.
+Done: `isaac-lido` `bean/isaac-sefp` @ c3ea8de is committed and pushed; `bb ci` green (61 browser examples / 153 assertions; following.feature 9 examples / 13 assertions). `bb bean-gate verify isaac-sefp` exited 0 before the rebase. No work is uncommitted.
+
+Next: coordinate the overlapping page-step seam with newly landed isaac-2k7h (`a45ce23`) before landing. Resume at `isaac-lido/feature-steps/isaac/lido/page_steps.clj:1`: `git rebase origin/main` conflicts add/add there. Rebase was aborted, branch retained. The gated landing protocol requires a planner conflict return rather than blind rebase resolution; re-run `bb ci` and `bb bean-gate verify isaac-sefp` after the coordinated change, then land.
