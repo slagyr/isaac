@@ -1,13 +1,13 @@
 ---
 # isaac-grog
 title: 'isaac-agent: the dispatcher''s call finds OAuth logins'
-status: todo
+status: in-progress
 type: bug
 priority: high
 tags:
     - dispatch
 created_at: 2026-12-06T22:05:21Z
-updated_at: 2026-12-06T22:05:21Z
+updated_at: 2026-12-06T22:06:01Z
 parent: isaac-yet0
 ---
 
