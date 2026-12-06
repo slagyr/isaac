@@ -1,12 +1,13 @@
 ---
 # isaac-cetc
 title: 'isaac-lido: Graphite & Sage, as a swappable skin'
-status: todo
+status: in-progress
 type: feature
+priority: normal
 tags:
     - lido
 created_at: 2026-12-06T22:55:07Z
-updated_at: 2026-12-06T22:55:07Z
+updated_at: 2026-12-06T23:08:34Z
 ---
 
 ## Why
