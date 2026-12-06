@@ -1,13 +1,13 @@
 ---
 # isaac-zbhm
 title: 'isaac-lido: the Lido deck: Return to send, a remembered crew, color, tool cards, fun'
-status: in-progress
+status: todo
 type: feature
 priority: normal
 tags:
     - lido
 created_at: 2026-12-06T04:45:38Z
-updated_at: 2026-12-06T04:58:07Z
+updated_at: 2026-12-06T05:00:31Z
 ---
 
 ## Why
@@ -82,3 +82,12 @@ Next: tighten browser coverage for create-with-chosen-crew and error card; run b
 ## Held (awaiting planner, 2026-12-06)
 
 Escalated by **scrapper**@bean-isaac-zbhm. Blocking: acceptance requires both removing the built-in About Lido script/manifest entry and keeping the other feature scenarios green, but features/lido.feature:24-30 and features/doors.feature:15-25 still require GET /lido/widget/lido/about to return 200. The implementation correctly removes the script and answers 404; `bb ci` has 2 failures, each expecting 200 and getting 404 in those scenarios. `bb features features/messages.feature`, `bb browser-spec`, and `bb spec` pass; `bb bean-gate verify isaac-zbhm` passes (contract only covers messages.feature). Cannot edit other .feature files under worker gate rules; planner must reconcile these legacy scenarios with the removal decision (and rebaseline as needed) before acceptance can be met. Implementation checkpoint is bean/isaac-zbhm at 8a9f808. Resume features/lido.feature:24 and features/doors.feature:15 once contract is corrected.
+
+feature-baseline: isaac-lido a5b4b61f1e3a52766b8fdabd237f8f1f654a4e1f
+feature-blob: isaac-lido features/messages.feature a3d8020e2e04453109763fb75f2cfbf414327bcc
+feature-blob: isaac-lido features/lido.feature fe5c82a109f07fcdfda31657edadc51e7146af8c
+feature-blob: isaac-lido features/doors.feature ca68af6d6eb7ebebac67485d7209e12e543bc9f1
+
+## Planner note (2026-12-05)
+
+Held because `features/lido.feature` and `features/doors.feature` fetched the About Lido widget's script, which this bean removes. Both scenarios are rewritten on isaac-lido main (a5b4b61) without it: the widget list scenario only checks the JSON list, and the doors scenario checks the widget door with a widget that isn't there (404, not 401). Re-baselined over all three features; carry on from the bean branch.
