@@ -1,12 +1,13 @@
 ---
 # isaac-sefp
 title: 'isaac-lido: the composer grows and the conversation follows new messages'
-status: todo
+status: in-progress
 type: bug
+priority: normal
 tags:
     - lido
 created_at: 2026-12-06T22:36:33Z
-updated_at: 2026-12-06T22:36:33Z
+updated_at: 2026-12-06T22:44:43Z
 ---
 
 ## Why
