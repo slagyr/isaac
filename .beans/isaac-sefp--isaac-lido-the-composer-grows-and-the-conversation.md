@@ -1,7 +1,7 @@
 ---
 # isaac-sefp
 title: 'isaac-lido: the composer grows and the conversation follows new messages'
-status: draft
+status: todo
 type: bug
 tags:
     - lido
@@ -17,15 +17,18 @@ Split from isaac-mo8p (Micah, 2026-12-06: "They can be separate beans"). Two bug
 
 ## Design
 
-1. **The composer grows with its content.** It grows up to about 40% of the viewport height, then scrolls inside. It shrinks back after you send. Pasting multi-line text shows all of it up to that cap. *Why:* this is what every chat client does, and the bug is that it doesn't.
+1. **The composer grows with its content.** The textarea's `rows` follows the draft's line count, from 1 up to 12, then it scrolls inside. It shrinks back after you send. Pasting multi-line text shows all of it up to that cap. *Why:* this is what every chat client does, and the bug is that it doesn't.
 2. **The conversation follows new content.** When you send, the view scrolls to your message. While a turn streams (text, tool lines, the thinking indicator), the view stays pinned to the bottom, but only if you were already within about 80 px of it. If you've scrolled up to read, it leaves you there and shows a small "↓ New messages" button that jumps back down. Opening a session starts at the bottom. *Why:* today nothing scrolls (no scroll handling in the page at all), so your message drops off the bottom and new replies show up out of sight. Following blindly would yank you away while you read back, so it only follows when you're already at the bottom.
 
-## Ungated (proposed, pending Micah's OK)
+## Scenarios
 
-Both behaviors live only in the browser. isaac-lido's .feature files test the server over HTTP, so no scenario could exercise this honestly. Coverage is bb browser-spec; a reviewer verifies.
+`isaac-lido` `features/following.feature` (all `@wip`). Page scenarios use a new step seam that drives Lido's page code directly: build page state, apply actions through `isaac.lido.ui.actions/apply-action`, render with `isaac.lido.ui.views`, and match elements in the hiccup by tag and classes (`span.tok-string`) and their full text. The worker writes these steps in `feature-steps/isaac/lido/page_steps.clj`; they must be boring wrappers over the real page functions. Scroll position reaches page state as an action carrying the distance from the bottom; "pinned" means within 80 px. The DOM side (reading scroll position, scrolling, the textarea resizing) is covered by browser-spec.
 
 ## Acceptance
 
-- [ ] The composer grows on input or paste up to about 40% of the viewport height, then scrolls inside, and resets after send (browser-spec).
-- [ ] Sending scrolls to the new message; streaming keeps the view pinned to the bottom when it was within ~80 px; scrolled up, it stays put and shows "↓ New messages", which jumps to the bottom; opening a session lands at the bottom (browser-spec).
+- [ ] `features/following.feature`: all scenarios pass with `@wip` removed; the other features stay green.
+- [ ] browser-spec: pasting multi-line text grows the composer to the cap; streaming while pinned scrolls the real transcript element; the "↓ New messages" button scrolls it to the bottom.
 - [ ] bb ci green on isaac-lido.
+
+feature-baseline: isaac-lido 2129cd719be2943b81f95ed2c9bf765164fed57f
+feature-blob: isaac-lido features/following.feature 053f992feb7440bac76746bba4316ccbff68f35b
