@@ -63,13 +63,15 @@ Code validates the answer. The target must be eligible under the rules, not wall
 
 **Visibility.** Log `:dispatch/routed` (target, use, reason, latency) and send a `:dispatch/routed` bulletin so comms can show "→ gpt-terra · work · coding" or "→ crew atticus".
 
-## Child beans (to plan with scenarios, in order)
+## Child beans (in order; reordered 2026-12-05, Micah: routing first)
 
-1. Model and provider metadata (`:use`, `:tags`, `:description`), plus the quota-and-walls snapshot refresher.
-2. Instant ack: a fast dispatcher model writes the ack; the bulletin and its delay; Discord and Lido render it.
-3. Dispatch stage: availability rules, dispatcher picks the provider and model every turn, validation and fallback, continuity and stateful-provider rule.
+1. **isaac-yj4t** Routing: a crew's dispatcher picks each turn's model from its candidates; validation, fallback, timeout (`features/bridge/dispatch.feature`).
+2. **isaac-drtb** Instant ack: the dispatcher's ack goes to the comm as a `dispatch/ack` bulletin, kept out of the transcript (`features/bridge/dispatch_ack.feature`).
+3. Availability rules (`:use` work/personal, contexts), the quota-and-walls snapshot refresher, continuity and the stateful-provider rule.
 4. Delegation to another crew, with the brief and the answer back into the driven session.
-5. Routing shown in comms.
+5. Routing and ack shown in comms (Discord, Lido).
+
+Answer format (Micah, 2026-12-05): plain JSON text, parsed leniently, for every provider; structured output may come later where a provider has it.
 
 ## Out of scope
 
