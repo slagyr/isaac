@@ -1,13 +1,13 @@
 ---
 # isaac-gp10
 title: 'isaac-lido: Lido''s own session list, search, untitled sessions'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - lido
 created_at: 2026-12-06T04:07:11Z
-updated_at: 2026-12-06T04:07:11Z
+updated_at: 2026-12-06T04:08:11Z
 ---
 
 ## Why
