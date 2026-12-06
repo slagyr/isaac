@@ -7,7 +7,7 @@ priority: normal
 tags:
     - lido
 created_at: 2026-12-06T04:45:38Z
-updated_at: 2026-12-06T05:01:18Z
+updated_at: 2026-12-06T05:05:55Z
 ---
 
 ## Why
@@ -91,3 +91,10 @@ feature-blob: isaac-lido features/doors.feature ca68af6d6eb7ebebac67485d7209e12e
 ## Planner note (2026-12-05)
 
 Held because `features/lido.feature` and `features/doors.feature` fetched the About Lido widget's script, which this bean removes. Both scenarios are rewritten on isaac-lido main (a5b4b61) without it: the widget list scenario only checks the JSON list, and the doors scenario checks the widget door with a widget that isn't there (404, not 401). Re-baselined over all three features; carry on from the bean branch.
+
+
+## Landed on main (2026-12-05)
+
+main-sha: isaac-lido e79374d30c8f28a03fc1791e984c006606a28db6
+
+Validated `bb ci` (72 specs, 19 features, 55 browser specs; all green), and `bb bean-gate verify isaac-zbhm` passed on the squash commit. The planner-rebaselined widget scenarios are active. Browser coverage now checks the chosen crew in the creation request, starter prompt in the message request, and success/error card interactions.
