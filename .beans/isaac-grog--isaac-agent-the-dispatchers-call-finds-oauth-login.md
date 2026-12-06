@@ -6,8 +6,9 @@ type: bug
 priority: high
 tags:
     - dispatch
+    - unverified
 created_at: 2026-12-06T22:05:21Z
-updated_at: 2026-12-06T22:06:01Z
+updated_at: 2026-12-06T22:13:27Z
 parent: isaac-yet0
 ---
 
@@ -34,3 +35,11 @@ Decision (2026-12-06, Micah): fix it now; meanwhile the host's dispatcher runs o
 ## Exceptions
 
 New specs only. No existing feature scenario may change. Adding new scenarios or steps is allowed if the worker finds a way to cover the OAuth path in a feature.
+
+
+## Implementation (2026-12-06)
+
+- `isaac-agent` branch `bean/isaac-grog`, commit `c97a2e495f3e9a90bf6d47eeb34b2fc2ff3360d3`: select-model augments the dispatcher provider with the turn root, session key, context window, and model overrides.
+- New dispatcher specs verify saved OAuth tokens with a stubbed SSE response, routing and ack-only provider config. No feature files changed.
+- `bb spec spec/isaac/agent/bridge/dispatch_spec.clj`: 24 examples, 0 failures. `bb ci` on isaac-agent: 2158 specs / 996 features, 0 failures (1 pre-existing pending).
+- `bb bean-gate verify isaac-grog --dir isaac-agent=../isaac-agent-isaac-grog`: exit 2, no feature-baseline; verification required.
