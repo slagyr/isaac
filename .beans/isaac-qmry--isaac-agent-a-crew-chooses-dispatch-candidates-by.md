@@ -1,13 +1,13 @@
 ---
 # isaac-qmry
 title: 'isaac-agent: a crew chooses dispatch candidates by tag, or offers every model'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - dispatch
 created_at: 2026-12-06T21:04:47Z
-updated_at: 2026-12-06T21:12:05Z
+updated_at: 2026-12-06T21:12:50Z
 parent: isaac-yet0
 ---
 
