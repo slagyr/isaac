@@ -1,7 +1,7 @@
 ---
 # isaac-yj4t
 title: 'isaac-agent: a dispatcher picks each turn''s model from the crew''s candidates'
-status: draft
+status: todo
 type: feature
 priority: normal
 tags:
@@ -45,3 +45,6 @@ Decisions (2026-12-05, Micah): dispatch every turn; the dispatcher chooses the m
 - [ ] A crew without `:dispatch` makes no dispatcher call (checked once here, not as a scenario).
 - [ ] The handbook has the Dispatch section.
 - [ ] `bb ci` green on isaac-agent.
+
+feature-baseline: isaac-agent f8fbabd3a4362e67bae4398b754f19d7a4bc65c7
+feature-blob: isaac-agent features/bridge/dispatch.feature c46ec90bc226e4fd7809fde80765fc0c7f97c372

@@ -1,7 +1,7 @@
 ---
 # isaac-drtb
 title: 'isaac-agent: the dispatcher acknowledges a turn right away'
-status: draft
+status: todo
 type: feature
 priority: normal
 tags:
@@ -39,3 +39,6 @@ Decisions (2026-12-05, Micah): the ack comes from the dispatcher's answer; it is
 - [ ] Specs cover: the delay (a reply that beats `:ack-delay-ms` sends no ack, checked once here, not as a scenario); ack without routing; an answer with no ack sends nothing.
 - [ ] The handbook's Dispatch section covers the ack.
 - [ ] `bb ci` green on isaac-agent.
+
+feature-baseline: isaac-agent f8fbabd3a4362e67bae4398b754f19d7a4bc65c7
+feature-blob: isaac-agent features/bridge/dispatch_ack.feature 02215700e7ff6c474ba5fdfaea1b42a305115e65
