@@ -1,13 +1,13 @@
 ---
 # isaac-zbhm
 title: 'isaac-lido: the Lido deck: Return to send, a remembered crew, color, tool cards, fun'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - lido
 created_at: 2026-12-06T04:45:38Z
-updated_at: 2026-12-06T04:45:38Z
+updated_at: 2026-12-06T04:46:40Z
 ---
 
 ## Why
