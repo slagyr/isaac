@@ -1,14 +1,14 @@
 ---
 # isaac-vsq4
 title: 'isaac-lido: the dispatcher''s ack shows on the page'
-status: in-progress
+status: completed
 type: feature
 priority: high
 tags:
     - lido
     - dispatch
 created_at: 2026-12-06T22:36:40Z
-updated_at: 2026-12-06T22:37:22Z
+updated_at: 2026-12-06T22:40:29Z
 parent: isaac-yet0
 ---
 
@@ -41,3 +41,11 @@ Dispatch (isaac-yet0) can acknowledge a turn right away: the dispatcher's one-li
 
 feature-baseline: isaac-lido f432e416aaf43156d31bfb3bd4506642cc1de255
 feature-blob: isaac-lido features/messages.feature 4e17824759e1beab2afe91f647e881896c9b5d1d
+
+## Landed on main (2026-12-06)
+
+main-sha: isaac-lido b56ae6069982193b4520729e05d7df415e2f7e57
+
+## Implementation notes
+
+Lido streams text and textless bulletins with plain kinds; only dispatch/ack and compaction start/failure appear on the page. Acknowledgements stay in page state but not the chronicle. Pinned isaac-agent and isaac-agent-spec to c097082. `bb ci` and `bb bean-gate verify isaac-vsq4` passed on the landed commit.
