@@ -49,7 +49,7 @@ Decisions (2026-12-05, Micah): Lido is a comm (not an ACP client); one event str
 
 ## Work note (2026-12-05)
 
-Done: claimed; removed only @wip from messages.feature; added Lido comm/event mapping, HTTP message/stream handlers and initial feature steps/specs. Next: fix red tests and complete browser page. Latest `bb spec spec/isaac/lido/ui/actions_spec.cljc` RED (message/send missing, expected "Ahoy" got nil); `bb features features/messages.feature` RED (event stream connection timeout). Resume at `src/isaac/lido/ui/actions.cljc:1` for message state, then `src/isaac/lido/http.clj:118` for stream handshake and feature steps.
+Done: implemented/pushed comm, routes, page stream/composer, event assertions. `bb spec` green (59 examples); `bb browser-spec` green (40 examples), but logs expected 404 for unmocked message POST. Next: repair red `bb features features/messages.feature` (3 failures: turns return `build-prompt` Api nil due missing fixture model/provider in server config); resume at `feature-steps/isaac/lido/events_steps.clj:15` and `src/isaac/lido/http.clj:100`. Then add browser reconnect test, finish handbook, run `bb ci` and gate.
 
 feature-baseline: isaac-lido 979e81f23e43c90c0840ea3e82bb67b0e25aff4a
 feature-blob: isaac-lido features/messages.feature 97daca626bfb1297ef4c42fd35660e1b4f02eaee
