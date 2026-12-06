@@ -1,14 +1,14 @@
 ---
 # isaac-vsq4
 title: 'isaac-lido: the dispatcher''s ack shows on the page'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
     - lido
     - dispatch
 created_at: 2026-12-06T22:36:40Z
-updated_at: 2026-12-06T22:36:40Z
+updated_at: 2026-12-06T22:37:22Z
 parent: isaac-yet0
 ---
 
