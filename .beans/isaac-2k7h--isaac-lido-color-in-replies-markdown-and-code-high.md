@@ -1,12 +1,13 @@
 ---
 # isaac-2k7h
 title: 'isaac-lido: color in replies: markdown and code highlighting'
-status: todo
+status: in-progress
 type: feature
+priority: normal
 tags:
     - lido
 created_at: 2026-12-06T22:36:33Z
-updated_at: 2026-12-06T22:36:33Z
+updated_at: 2026-12-06T22:44:41Z
 ---
 
 ## Why
