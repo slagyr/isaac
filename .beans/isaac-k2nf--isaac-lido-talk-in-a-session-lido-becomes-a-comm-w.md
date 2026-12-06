@@ -51,5 +51,11 @@ Decisions (2026-12-05, Micah): Lido is a comm (not an ACP client); one event str
 
 Done: comm, routes, stream, composer, browser coverage pushed. `bb features features/messages.feature` green (4 scenarios), `bb spec` green (59), `bb browser-spec` green (41). Next: finish handbook Talking section at `resources/isaac/lido/handbook.md:5`; improve browser reconnect assertion, run `bb ci`, gate and land. The feature step harness uses a socket reader with daemon thread to avoid blocking the test JVM at shutdown.
 
+## Landed on main (2026-12-05)
+
+main-sha: isaac-lido 2e0dd3da0400f71972be071e6d7289fd8bc72959
+
+Verified `bb ci` (59 specs, 17 features, 41 browser examples), and `bb bean-gate verify isaac-k2nf` passed on the squash commit.
+
 feature-baseline: isaac-lido 979e81f23e43c90c0840ea3e82bb67b0e25aff4a
 feature-blob: isaac-lido features/messages.feature 97daca626bfb1297ef4c42fd35660e1b4f02eaee
