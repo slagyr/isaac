@@ -1,13 +1,13 @@
 ---
 # isaac-6bq0
 title: 'isaac-agent: the turn names its model, and the ack speaks to the request'
-status: in-progress
+status: completed
 type: feature
 priority: high
 tags:
     - dispatch
 created_at: 2026-12-06T22:40:24Z
-updated_at: 2026-12-06T22:41:15Z
+updated_at: 2026-12-06T22:54:16Z
 parent: isaac-yet0
 ---
 
@@ -41,3 +41,9 @@ Decisions (2026-12-06, Micah): fix the ack's voice; put the handling model (and 
 
 feature-baseline: isaac-agent 24883ce7997882697d19367e55de268da6d5eaa5
 feature-blob: isaac-agent features/bridge/dispatch.feature 18e4b672f7ba100ea3af445b355714f3b545b17b
+
+## Landed on main (2026-12-06)
+
+The turn result reports the configured handling model id and the routing decision; the ack prompt stays in the crew's voice and prior-turn lookup resolves provider strings only when unambiguous. The handbook documents both result keys. `bb ci`: 2168 specs/0 failures/4547 assertions and 998 features/0 failures/2515 assertions (1 existing pending); `bb bean-gate verify isaac-6bq0`: PASS on the main squash.
+
+main-sha: isaac-agent 00ddd4826bcfddaf5defa3ba16c53e6056e9f803
