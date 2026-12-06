@@ -1,13 +1,13 @@
 ---
 # isaac-yj4t
 title: 'isaac-agent: a dispatcher picks each turn''s model from the crew''s candidates'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - dispatch
 created_at: 2026-12-06T04:16:07Z
-updated_at: 2026-12-06T04:16:07Z
+updated_at: 2026-12-06T04:17:55Z
 parent: isaac-yet0
 ---
 
