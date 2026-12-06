@@ -1,12 +1,13 @@
 ---
 # isaac-mo8p
 title: 'isaac-lido: a quieter deck: folded tool calls, configurable text, lighter theme'
-status: todo
+status: in-progress
 type: feature
+priority: normal
 tags:
     - lido
 created_at: 2026-12-06T21:08:26Z
-updated_at: 2026-12-06T21:08:26Z
+updated_at: 2026-12-06T22:44:50Z
 ---
 
 ## Why
