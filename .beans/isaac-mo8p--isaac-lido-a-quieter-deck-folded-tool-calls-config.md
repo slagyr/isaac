@@ -59,3 +59,10 @@ feature-blob: isaac-lido features/quiet_deck.feature ad2457e442f5e8781f40c81e715
 ## Worker checkpoint (2026-12-06)
 
 Done: quiet_deck feature passes (7 scenarios, 25 assertions), bb ci passes (75 specs, 29 features, 59 browser specs); bean gate PASS on branch db49c39, pushed as origin/bean/isaac-mo8p. Next: landing blocked by a rebase conflict with isaac-2k7h landed at origin/main a45ce23, in feature-steps/isaac/lido/page_steps.clj (add/add) and src/isaac/lido/ui/views.cljc (content). Rebase aborted; worktree clean. Per gated landing protocol, do not resolve overlapping landed work blind; planner must authorize integration. Resume from `git rebase origin/main` in `../isaac-lido-mo8p`, inspecting conflicts at `feature-steps/isaac/lido/page_steps.clj:1` and `src/isaac/lido/ui/views.cljc:1` only after authorization.
+
+
+## Landed on main (2026-12-06)
+
+Resolved authorized overlap with isaac-2k7h: preserved markdown, syntax-highlighted tool results, model attribution and the folded tool UI. `bb ci` green (93 JVM specs, 37 features, 76 browser specs); `bb bean-gate verify isaac-mo8p --dir isaac-lido=../isaac-lido` PASS on the squash commit.
+
+main-sha: isaac-lido dbd483ac2af9717034f6f47464cf07743b02c092
