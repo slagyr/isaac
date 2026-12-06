@@ -40,3 +40,11 @@ isaac-9m36 introduced "chats": Isaac sessions tagged `:lido`, with titles in Lid
 
 feature-baseline: isaac-lido 96c71d6976a75cad7779c5d22f2a86317b8d40c5
 feature-blob: isaac-lido features/sessions.feature 45ee07a92838f4449bf286eeb5f4621f1e340378
+
+## Implementation notes
+
+Lido now lists and opens all Isaac sessions; session titles are stored by isaac-agent, with no Lido title record or tag. Routes, page, browser harness, and handbook use sessions. Pinned isaac-agent to isaac-hvik main commit `43e5f95590d37557deffaca32393a0d323b88298`. `bb ci`: 52 specs, 13 feature examples (including all six sessions), 37 browser examples; all green. One-time grep found only the expected route `:scope :lido` entries and the handbook's origin `{:kind :lido}`.
+
+## Landed on main (2026-12-05)
+
+main-sha: isaac-lido 774431c80c9083f9a3adae00827d2bda1cd5d267
