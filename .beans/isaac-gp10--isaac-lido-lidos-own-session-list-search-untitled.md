@@ -1,13 +1,13 @@
 ---
 # isaac-gp10
 title: 'isaac-lido: Lido''s own session list, search, untitled sessions'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - lido
 created_at: 2026-12-06T04:07:11Z
-updated_at: 2026-12-06T04:08:11Z
+updated_at: 2026-12-06T04:17:19Z
 ---
 
 ## Why
@@ -49,3 +49,10 @@ Decisions (2026-12-05, Micah): a new session needs no title; Lido's list holds o
 
 feature-baseline: isaac-lido b6dcc1c4d3c2dce319a21f38462b2af57548397f
 feature-blob: isaac-lido features/sessions.feature 2828207f9a1e1cfaa2d09821462c3b69c065256d
+
+## Landed on main (2026-12-05)
+
+main-sha: isaac-http 709d2f7d847ce95b0355dc48b54d1e6714ca1574
+main-sha: isaac-lido 9c8a57a023fafec61c484018f951c444c0ac83c9
+
+Verified: isaac-http bb ci (126 examples); isaac-lido bb ci (63 specs, 21 features, 44 browser specs); bb bean-gate verify isaac-gp10 PASS on squash commit.
