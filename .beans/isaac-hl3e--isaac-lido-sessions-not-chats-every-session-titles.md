@@ -1,13 +1,13 @@
 ---
 # isaac-hl3e
 title: 'isaac-lido: sessions, not chats — every session, titles on the session'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - lido
 created_at: 2026-12-05T23:32:41Z
-updated_at: 2026-12-06T00:04:08Z
+updated_at: 2026-12-06T00:07:52Z
 blocked_by:
     - isaac-hvik
 ---
