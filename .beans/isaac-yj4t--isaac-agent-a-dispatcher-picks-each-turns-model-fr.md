@@ -1,13 +1,13 @@
 ---
 # isaac-yj4t
 title: 'isaac-agent: a dispatcher picks each turn''s model from the crew''s candidates'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - dispatch
 created_at: 2026-12-06T04:16:07Z
-updated_at: 2026-12-06T04:35:41Z
+updated_at: 2026-12-06T05:11:18Z
 parent: isaac-yet0
 ---
 
@@ -54,3 +54,10 @@ feature-blob: isaac-agent features/bridge/dispatch.feature c46ec90bc226e4fd7809f
 
 Done: claimed; branch bean/isaac-yj4t @ 45e4a12 pushed. All five baselined dispatch scenarios now pass (14 assertions), including Grover timeout. The memory comm discrepancy was in its test step: channel-send-opts pinned the crew model/provider before charge/build, bypassing the session /model; removed those stale test options.
 Next: expand isolated specs for skips/fallbacks and config validation, write handbook Dispatch section, run bb ci and gate. Resume at spec/isaac/agent/bridge/dispatch_spec.clj:1 and src/isaac/agent/bridge/dispatch.clj:64.
+
+
+## Landed on main (2026-12-06)
+
+main-sha: isaac-agent fc9250fa073c29a088a9210cc2ea98ebe23ef21f
+
+Verification: bb ci green (2141 specs, 992 features; one pre-existing pending). Gate PASS on squash commit fc9250f.
