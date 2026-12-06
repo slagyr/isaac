@@ -7,7 +7,7 @@ priority: normal
 tags:
     - lido
 created_at: 2026-12-06T04:45:38Z
-updated_at: 2026-12-06T04:46:40Z
+updated_at: 2026-12-06T04:57:00Z
 ---
 
 ## Why
@@ -71,3 +71,9 @@ Decisions (2026-12-05, Micah):
 
 feature-baseline: isaac-lido 1f04dc13a53370ccc629fe98d60bc944e50ab86d
 feature-blob: isaac-lido features/messages.feature a3d8020e2e04453109763fb75f2cfbf414327bcc
+
+
+## Work checkpoint (2026-12-06)
+
+Done: tool summaries/results and transcript pairing; composer/crew picker, cards, day/night CSS, empty deck, placeholder removal, handbook; @wip removed. Green: bb spec, bb browser-spec, bb features features/messages.feature. Branch bean/isaac-zbhm pushed at 8a9f808.
+Next: tighten browser coverage for create-with-chosen-crew and error card; run bb ci and gate, land if green. Resume spec-browser/isaac/lido/ui/app_spec.cljs:101 and src/isaac/lido/ui/app.cljs:148.
