@@ -1,7 +1,7 @@
 ---
 # isaac-cetc
 title: 'isaac-lido: Graphite & Sage, as a swappable skin'
-status: draft
+status: todo
 type: feature
 tags:
     - lido
@@ -13,7 +13,7 @@ updated_at: 2026-12-06T22:55:07Z
 
 Micah, 2026-12-06: the pool blue "is not going to fly for a long time"; he wants neutral backdrops in light and dark. Of three mockups (emailed as screenshots), he picked **Graphite & Sage**. He'd also like the colors to be customizable, "just plug in new colors": skinnable. Not built now, but the design must make it a drop-in later.
 
-## Decisions
+## Decisions (approved by Micah 2026-12-06: "Can we get the CETC beans started")
 
 1. **Graphite & Sage replaces the Lido deck palette** (light and dark via `prefers-color-scheme`).
 
@@ -37,8 +37,14 @@ Micah, 2026-12-06: the pool blue "is not going to fly for a long time"; he wants
 
 Not in scope: a skin picker, skin config, or any customizable layout.
 
-## Acceptance (draft)
+## Scenarios
 
+`isaac-lido` `features/skin.feature` (all `@wip`). The skin is served through the existing `/lido/public/*` door. The crew-color scenario uses the page step seam from isaac-2k7h: add a `Given the page lists the sessions:` step (id, label, crew) and let `the page shows:` match a `background-color` column against the node's `:style`. `crew-color` keeps its hash (31·n + char, mod 8) and returns `var(--crew-N)`.
+
+## Acceptance
+
+- [ ] `features/skin.feature`: all scenarios pass with `@wip` removed; the other features stay green.
+- [ ] `index.html` links the skin before `lido.css` (checked once).
 - [ ] Graphite & Sage ships as the default skin, light and dark.
 - [ ] `lido.css` and the page code contain no color literals (hex, rgb, hsl): a spec greps them. Inline SVG uses `currentColor` or tokens.
 - [ ] Every text/background pair in the skin passes 4.5:1 in both modes (a spec computes it from the skin file).
@@ -48,4 +54,12 @@ Not in scope: a skin picker, skin config, or any customizable layout.
 
 ## Sequencing
 
-Dispatch after isaac-mo8p and isaac-2k7h land: both edit `lido.css`, and 2k7h introduces the `tok-*` classes this skin colors. Scenarios (e.g. the skin served as CSS) get written and baselined at that point.
+Dispatched alongside isaac-mo8p and isaac-sefp at Micah's request; see Planner authorization for conflicts.
+
+
+## Planner authorization (2026-12-06, Micah approved)
+
+Three isaac-lido beans run at once (isaac-mo8p, isaac-sefp, isaac-cetc) and all edit views.cljc, actions.cljc, lido.css and feature-steps/isaac/lido/page_steps.clj. You may resolve rebase conflicts with any of them, or with isaac-2k7h (landed a45ce23): keep both sides' behavior, merge the step definitions into one page_steps.clj, and re-run bb ci and bb bean-gate verify before landing. This does not cover changing a baselined .feature file.
+
+feature-baseline: isaac-lido e2c1b4f41f4e5939691aad6468bfd6cd7931f469
+feature-blob: isaac-lido features/skin.feature 7c7106bb649d7d4f221259471c32e068e091edd8
