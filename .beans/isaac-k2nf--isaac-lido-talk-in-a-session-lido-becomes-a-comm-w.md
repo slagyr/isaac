@@ -47,5 +47,9 @@ Decisions (2026-12-05, Micah): Lido is a comm (not an ACP client); one event str
 - [ ] `bb ci` green on isaac-lido.
 - [ ] The handbook chapter has the Talking section.
 
+## Work note (2026-12-05)
+
+Done: claimed; removed only @wip from messages.feature; added Lido comm/event mapping, HTTP message/stream handlers and initial feature steps/specs. Next: fix red tests and complete browser page. Latest `bb spec spec/isaac/lido/ui/actions_spec.cljc` RED (message/send missing, expected "Ahoy" got nil); `bb features features/messages.feature` RED (event stream connection timeout). Resume at `src/isaac/lido/ui/actions.cljc:1` for message state, then `src/isaac/lido/http.clj:118` for stream handshake and feature steps.
+
 feature-baseline: isaac-lido 979e81f23e43c90c0840ea3e82bb67b0e25aff4a
 feature-blob: isaac-lido features/messages.feature 97daca626bfb1297ef4c42fd35660e1b4f02eaee
