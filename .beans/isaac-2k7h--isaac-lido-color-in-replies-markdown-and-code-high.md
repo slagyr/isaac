@@ -1,13 +1,13 @@
 ---
 # isaac-2k7h
 title: 'isaac-lido: color in replies: markdown and code highlighting'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - lido
 created_at: 2026-12-06T22:36:33Z
-updated_at: 2026-12-06T22:44:41Z
+updated_at: 2026-12-06T22:51:15Z
 ---
 
 ## Why
@@ -38,3 +38,9 @@ Micah, 2026-12-06: "Opencode colorizes text. How would you propose we colorize i
 
 feature-baseline: isaac-lido 2129cd719be2943b81f95ed2c9bf765164fed57f
 feature-blob: isaac-lido features/replies.feature 740e89daebb4fe0a8f7733c3d0a0f3e77a669850
+
+## Landed on main (2026-12-06)
+
+main-sha: isaac-lido a45ce234c7012f6c533fa1e0a0bf5641ec2b4771
+
+`bb ci` green; `bb bean-gate verify isaac-2k7h --dir isaac-lido=../isaac-lido-isaac-2k7h-land` PASS.
