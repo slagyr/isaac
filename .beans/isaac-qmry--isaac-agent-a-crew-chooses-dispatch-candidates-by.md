@@ -1,13 +1,13 @@
 ---
 # isaac-qmry
 title: 'isaac-agent: a crew chooses dispatch candidates by tag, or offers every model'
-status: draft
+status: todo
 type: feature
 priority: normal
 tags:
     - dispatch
 created_at: 2026-12-06T21:04:47Z
-updated_at: 2026-12-06T21:04:47Z
+updated_at: 2026-12-06T21:12:05Z
 parent: isaac-yet0
 ---
 
@@ -48,3 +48,6 @@ The selection is resolved from the live config on each turn, so adding, retaggin
 - [ ] Specs cover: resolving each form (vector, tags with any-of matching, `:all`); id ordering; a model added or retagged in config is picked up on the next turn; an empty tag selection skips dispatch with `:no-candidates`; validation of each form, including the warning for an unmatched tag and the rejection of an unknown form.
 - [ ] The handbook's Dispatch section shows the three forms.
 - [ ] `bb ci` green on isaac-agent.
+
+feature-baseline: isaac-agent 33748d92c76fe5fb97f79338534760c89f2132be
+feature-blob: isaac-agent features/bridge/dispatch_candidates.feature 4dcbef90ccf0e429a64c36a9992687243a7910ab
