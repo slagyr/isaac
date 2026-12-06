@@ -42,3 +42,9 @@ Decisions (2026-12-05, Micah): the ack comes from the dispatcher's answer; it is
 
 feature-baseline: isaac-agent f8fbabd3a4362e67bae4398b754f19d7a4bc65c7
 feature-blob: isaac-agent features/bridge/dispatch_ack.feature 02215700e7ff6c474ba5fdfaea1b42a305115e65
+
+## Landed on main (2026-12-06)
+
+main-sha: isaac-agent fa1e9095d122c3f0169a83ada36d39ffa0c93cf5
+
+Implemented dispatch ack-only and routed responses, reply cancellation, transcript isolation and handbook documentation. `bb ci` passed (2146 specs, 993 features; 1 pre-existing pending); `bb bean-gate verify isaac-drtb --dir isaac-agent=../isaac-agent-isaac-drtb` passed on the squash commit.
