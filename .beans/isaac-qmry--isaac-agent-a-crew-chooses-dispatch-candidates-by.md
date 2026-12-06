@@ -1,13 +1,13 @@
 ---
 # isaac-qmry
 title: 'isaac-agent: a crew chooses dispatch candidates by tag, or offers every model'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - dispatch
 created_at: 2026-12-06T21:04:47Z
-updated_at: 2026-12-06T21:12:50Z
+updated_at: 2026-12-06T21:25:09Z
 parent: isaac-yet0
 ---
 
@@ -51,3 +51,10 @@ The selection is resolved from the live config on each turn, so adding, retaggin
 
 feature-baseline: isaac-agent 33748d92c76fe5fb97f79338534760c89f2132be
 feature-blob: isaac-agent features/bridge/dispatch_candidates.feature 4dcbef90ccf0e429a64c36a9992687243a7910ab
+
+
+## Landed on main (2026-12-06)
+
+main-sha: isaac-agent 47968ddb90e32d868aa1b8b9d5fe1e704ceeab67
+
+Verification: bb ci (2155 specs, 996 features; 0 failures, 1 pre-existing pending), dispatch_candidates.feature (3 scenarios, 8 assertions), bean-gate PASS on squash commit.
