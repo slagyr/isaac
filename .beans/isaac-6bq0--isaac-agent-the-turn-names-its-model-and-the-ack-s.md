@@ -1,13 +1,13 @@
 ---
 # isaac-6bq0
 title: 'isaac-agent: the turn names its model, and the ack speaks to the request'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
     - dispatch
 created_at: 2026-12-06T22:40:24Z
-updated_at: 2026-12-06T22:40:24Z
+updated_at: 2026-12-06T22:41:15Z
 parent: isaac-yet0
 ---
 
