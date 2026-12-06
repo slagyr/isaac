@@ -1,13 +1,13 @@
 ---
 # isaac-0d2u
 title: 'isaac-lido: open sessions at the bottom and load history as you scroll up'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - lido
 created_at: 2026-12-06T23:08:20Z
-updated_at: 2026-12-06T23:08:20Z
+updated_at: 2026-12-06T23:54:38Z
 ---
 
 ## Why
