@@ -7,7 +7,7 @@ priority: normal
 tags:
     - lido
 created_at: 2026-12-07T20:29:44Z
-updated_at: 2026-12-07T20:30:24Z
+updated_at: 2026-12-07T20:38:00Z
 ---
 
 ## Why
@@ -43,3 +43,10 @@ Every transcript entry already stores `:timestamp`, but in UTC without a zone (`
 
 feature-baseline: isaac-lido f0e1324aaae63f5787902c5e88df3a7c90c53dda
 feature-blob: isaac-lido features/timestamps.feature 612e1e37178eaf8a252cd16d74cb87781c1a85f7
+
+
+## Landed on main (2026-12-07)
+
+main-sha: isaac-lido 2d5b02513e59955b195871d4dfd1ae1e6f4a516b
+
+Implemented transcript and stream timestamps, zoned page formatting, dividers and hover titles, browser clock updates, and real prototype states. `bb ci`: 130 specs, 73 feature examples, 117 browser examples; all green. `bb bean-gate verify isaac-ogqc`: PASS on the main squash commit.
