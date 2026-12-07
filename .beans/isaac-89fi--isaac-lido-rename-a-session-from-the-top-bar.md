@@ -1,12 +1,13 @@
 ---
 # isaac-89fi
 title: 'isaac-lido: rename a session from the top bar'
-status: todo
+status: in-progress
 type: feature
+priority: normal
 tags:
     - lido
 created_at: 2026-12-07T15:26:15Z
-updated_at: 2026-12-07T15:26:15Z
+updated_at: 2026-12-07T15:44:18Z
 blocked_by:
     - isaac-y1qw
 ---
