@@ -1,13 +1,13 @@
 ---
 # isaac-tx79
 title: 'isaac-lido: the crew sidebar'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - lido
 created_at: 2026-12-07T15:44:29Z
-updated_at: 2026-12-07T16:03:15Z
+updated_at: 2026-12-07T18:12:15Z
 blocked_by:
     - isaac-89fi
     - isaac-3324
