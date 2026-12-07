@@ -1,7 +1,7 @@
 ---
 # isaac-b843
 title: 'isaac-agent: a router is a model alias; dispatch anywhere a model is named, chains allowed, loops rejected'
-status: draft
+status: todo
 type: feature
 tags:
     - dispatch
@@ -76,3 +76,7 @@ Other checks:
 - [ ] `bb ci` green on isaac-agent.
 
 Decided (2026-12-07): a channel or hook does not override parts of a router inline. It names a separate router alias, so there is one key and nothing to rank. Inline overrides are out of scope.
+
+feature-baseline: isaac-agent 7bcbe13de2dc5e604ad438e61fe432e9721daf3b
+feature-blob: isaac-agent features/bridge/dispatch_routers.feature 29844c1824aa7d593add275ee0683be6ccd6ed97
+feature-blob: isaac-agent features/config/router_loops.feature 31fa43752b077788cf921220dac25bfe0e7510af
