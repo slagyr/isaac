@@ -81,3 +81,7 @@ Decided (2026-12-07): a channel or hook does not override parts of a router inli
 feature-baseline: isaac-agent 7bcbe13de2dc5e604ad438e61fe432e9721daf3b
 feature-blob: isaac-agent features/bridge/dispatch_routers.feature 29844c1824aa7d593add275ee0683be6ccd6ed97
 feature-blob: isaac-agent features/config/router_loops.feature 31fa43752b077788cf921220dac25bfe0e7510af
+
+## Work checkpoint (2026-12-07)
+
+Done: router alias schema and config graph checks; runtime router chains, single ACK, paths, request/session/crew resolution; router feature scenarios (11/11) pass and focused dispatch/config/prompt CLI specs pass. Handbook updated. Next: diagnose full suite hanging in `spec/isaac/agent/bridge_spec.clj` (run `ISAAC_TEST_TIMEOUT_MS=300000 bb spec spec/isaac/agent/bridge_spec.clj`, times out after the turn.queue/held test); resume at `src/isaac/agent/bridge/core.clj:428`. Then complete remaining config/hot-reload specs and full `bb ci`, gate and land. Latest full `bb ci` red (300s timeout during bridge spec); do not treat as green.
