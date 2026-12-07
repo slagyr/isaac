@@ -37,3 +37,17 @@ The existing scenario "the ack reaches the comm before the reply" in `features/b
 
 feature-baseline: isaac-agent 301796c6cf06510d0a6d1da2a1d77316d279c092
 feature-blob: isaac-agent features/bridge/dispatch_ack.feature 365b8c43bd04e7162d024f4465e0ab12dbc2a9ff
+
+## Gate conflict (2026-12-07)
+
+Implementation committed on `isaac-agent` `bean/isaac-o7ez` at `e5caf36`; `bb ci` green (2171 specs, 999 features; 1 pre-existing pending). Both dispatch-ack scenarios pass. `bb bean-gate verify isaac-o7ez --dir isaac-agent=../isaac-agent-isaac-o7ez` exited 1:
+
+```
+isaac-o7ez bean-gate: FAIL (2) — isaac-agent @ HEAD e5caf36 (branch bean/isaac-o7ez)
+  FAIL isaac-agent features/bridge/dispatch_ack.feature: baselined block "Scenario: the ack reaches the comm before the reply" (baseline line 26) was changed
+      + | ack     |              |                                     |
+  FAIL isaac-agent features/bridge/dispatch_ack.feature: worker diff 301796c..e5caf36 changes the feature beyond @wip removal
+      +       | ack     |              |                                     |
+```
+
+The row is explicitly permitted by `## Exceptions`, but the gate does not honor that exception. Reverting the row makes the existing positional transcript scenario fail when an ack is saved. Planner must update the existing scenario on module main and re-baseline (or fix the gate to honor the explicit exception), then dispatch again. No worker-owned contract/baseline edits made.
