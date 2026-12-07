@@ -67,3 +67,8 @@ New @wip scenarios on Lido main for this bean: "a crew's list stops at five unle
 
 feature-baseline: isaac-lido 1996bb3aac4d023845dda564b3bf91562e17671c
 feature-blob: isaac-lido features/crews.feature 41638528717c813b487ee692796d281d80016885
+
+## Checkpoint (2026-12-07)
+
+Done: crew activity and cross-comm paginated API; crew sidebar, search dialog, floating controls and chosen-crew composer; page action step; real-component prototypes and removed sketch. `features/crews.feature` has @wip removed. Bean branch `bean/isaac-tx79` pushed at 46fd19b. Rebased on origin/main; `bb ci` green (123 specs, 69 features, 108 browser specs). Gate passed at 46fd19b.
+Next: finish landing: squash bean branch to isaac-lido main, re-run gate on squash, push main, record main-sha and complete bean. Resume at `src/isaac/lido/ui/views.cljc:224` (floating page title), or run `git merge --squash bean/isaac-tx79` from isaac-lido main.
