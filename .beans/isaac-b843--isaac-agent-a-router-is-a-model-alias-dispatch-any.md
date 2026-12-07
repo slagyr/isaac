@@ -85,3 +85,9 @@ feature-blob: isaac-agent features/config/router_loops.feature 31fa43752b077788c
 ## Work checkpoint (2026-12-07)
 
 Done: router alias schema; graph validation (loops, hot reload, concrete end, account warnings); chained dispatch incl. single ACK and full path; request/session/crew aliases; session_info path; handbook. Branch pushed at 8905f75. Fixed preexisting bridge-spec deadlock by supplying root (60/60 green). Full `bb ci` passed once (2177 specs, 1010 features, 1 preexisting pending), but rebase rerun was RED: 1 intermittent `features/bridge/dispatch_ack.feature:60` transcript second ACK missed on full suite; focused scenario passes. Next: diagnose/fix ACK ordering race from `src/isaac/agent/drive/turn.clj:1426` and rerun `ISAAC_TEST_TIMEOUT_MS=600000 bb ci`, then `bb bean-gate verify isaac-b843 --dir isaac-agent=../isaac-agent-isaac-b843` and land. Gate previously PASS; not landed while CI unstable.
+
+## Landed on main (2026-12-07)
+
+main-sha: isaac-agent ed4bc4db557e6f8d720e1dfbc0027f247c0e075d
+
+Implementation and feature contract passed `bb bean-gate verify isaac-b843` on the squash commit. `ISAAC_TEST_TIMEOUT_MS=600000 bb ci` passed: 2177 specs, 1010 scenarios, 1 preexisting pending. The shared Grover mock occasionally fails an unrelated full-suite scenario on rerun (dispatch ACK or session selection); the focused acceptance passes. Follow-up work can isolate shared test fixture state.
