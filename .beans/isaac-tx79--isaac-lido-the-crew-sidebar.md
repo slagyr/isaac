@@ -72,3 +72,9 @@ feature-blob: isaac-lido features/crews.feature 41638528717c813b487ee692796d281d
 
 Done: crew activity and cross-comm paginated API; crew sidebar, search dialog, floating controls and chosen-crew composer; page action step; real-component prototypes and removed sketch. `features/crews.feature` has @wip removed. Bean branch `bean/isaac-tx79` pushed at 46fd19b. Rebased on origin/main; `bb ci` green (123 specs, 69 features, 108 browser specs). Gate passed at 46fd19b.
 Next: finish landing: squash bean branch to isaac-lido main, re-run gate on squash, push main, record main-sha and complete bean. Resume at `src/isaac/lido/ui/views.cljc:224` (floating page title), or run `git merge --squash bean/isaac-tx79` from isaac-lido main.
+
+## Landed on main (2026-12-07)
+
+main-sha: isaac-lido 4aa1125f50b09649357b037daff560a6839306a4
+
+Acceptance: `bb ci` green (123 specs, 69 feature scenarios, 108 browser specs). `bb bean-gate verify isaac-tx79` PASS on the squash commit.
