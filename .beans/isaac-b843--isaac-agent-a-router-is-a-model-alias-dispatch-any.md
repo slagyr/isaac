@@ -1,13 +1,13 @@
 ---
 # isaac-b843
 title: 'isaac-agent: a router is a model alias; dispatch anywhere a model is named, chains allowed, loops rejected'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - dispatch
 created_at: 2026-12-07T15:15:05Z
-updated_at: 2026-12-07T15:36:14Z
+updated_at: 2026-12-07T17:05:51Z
 parent: isaac-yet0
 ---
 
