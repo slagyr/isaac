@@ -1,12 +1,13 @@
 ---
 # isaac-3324
 title: 'isaac-lido: tool calls as cards, copy buttons on code, no tool setting'
-status: todo
+status: in-progress
 type: feature
+priority: normal
 tags:
     - lido
 created_at: 2026-12-07T16:01:53Z
-updated_at: 2026-12-07T16:01:53Z
+updated_at: 2026-12-07T16:02:52Z
 ---
 
 ## Why
