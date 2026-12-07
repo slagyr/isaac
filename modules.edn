@@ -62,5 +62,5 @@
                                       :git/sha "46f0b0dbcc5bd5350e4886dcefe351d63d64804b"}
                               :desc  "Isaac's operating handbook (POH) — handbook__read surfaces installed modules' handbook chapters to a crew; handbook__configure changes config through the same tool."}
  :isaac.lido                 {:coord {:git/url "https://github.com/slagyr/isaac-lido.git"
-                                      :git/sha "84dcf85b0018d5cde789ad3462595417eacf07b8"}
+                                      :git/sha "c70dbf852e3fe63cf4afd293df55b4efc6f00080"}
                               :desc  "Lido — Isaac's web interface: browse and open every session, talk with a crew, live event stream, widgets."}}
