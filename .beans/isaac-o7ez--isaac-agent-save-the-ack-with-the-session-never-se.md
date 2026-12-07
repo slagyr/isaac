@@ -58,3 +58,9 @@ feature-blob: isaac-agent features/bridge/dispatch_ack.feature 2bf09388bf4eb97cd
 ## Planner note (2026-12-07)
 
 Re-baselined. The gate doesn't honor `## Exceptions` on a gated bean, so the planner made the edit on main (isaac-agent 7025c94): "the ack reaches the comm before the reply" now expects the `ack` row, and is `@wip` (91d68d1) until this bean lands. Both scenarios in `dispatch_ack.feature` are now this bean's: remove `@wip` from both. Keep the implementation already on `bean/isaac-o7ez` (e5caf36); rebase it onto main and drop its own edit to that scenario's table.
+
+## Landed on main (2026-12-07)
+
+Reapplied the existing implementation on the planner's new baseline; removed `@wip` from both dispatch-ack scenarios without editing their contract. `bb ci`: 2171 specs, 999 features, 0 failures (1 pre-existing pending). `bb bean-gate verify isaac-o7ez --dir isaac-agent=../isaac-agent-kleb`: PASS on the squash commit.
+
+main-sha: isaac-agent 719afafb3c5337eff2a6e9587b6f60c5a0ae0ebd
