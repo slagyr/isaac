@@ -31,3 +31,11 @@ Since isaac-o7ez, a delivered ack is saved in the session's transcript as an `ac
 
 feature-baseline: isaac-lido ddf544493b8767efc47874ec0b95de9d7243d9ba
 feature-blob: isaac-lido features/sessions.feature 769f6b4d54847372675957dbcc72d0a528bda23a
+
+## Implementation notes
+
+Pinned isaac-agent and agent-spec to release 0.1.103 (0005129). Saved acks now map to session messages before paging; the feature fixture writes an actual ack through the session store. Browser coverage checks restored italic crew lines and one line after live ack/reopen. `bb ci` green on isaac-lido; `bb bean-gate verify isaac-as6o` PASS on the squash commit.
+
+## Landed on main (2026-12-06)
+
+main-sha: isaac-lido 188b5e10238fe1ce7cb3d5f171848f86c3ea4a51
