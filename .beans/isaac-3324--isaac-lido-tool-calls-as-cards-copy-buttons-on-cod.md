@@ -1,13 +1,13 @@
 ---
 # isaac-3324
 title: 'isaac-lido: tool calls as cards, copy buttons on code, no tool setting'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - lido
 created_at: 2026-12-07T16:01:53Z
-updated_at: 2026-12-07T16:02:52Z
+updated_at: 2026-12-07T16:08:09Z
 ---
 
 ## Why
@@ -42,3 +42,9 @@ Today an opened run's rows have no side padding and inherit the page's 2.75rem b
 feature-baseline: isaac-lido 9d2132d3532992bdd42ce1e68e4b8bcaf8563dbc
 feature-blob: isaac-lido features/quiet_page.feature 52ac5126c449fb14dab2f4aa235302d4d357f14c
 feature-blob: isaac-lido features/replies.feature d79145b480ef04bcf1a698d7fe2987affc1e9385
+
+## Landed on main (2026-12-07)
+
+main-sha: isaac-lido 2fc2c4e565df4f42e02bbd2b7d6a272757e74d94
+
+Implemented card styling, per-row expandable copyable result, copyable highlighted reply code, crew-only settings and prototype cleanup. `bb ci` passed: 120 specs, 60 feature examples, 106 browser examples. `grep -rn 'tool-display' src resources` returned no matches. Bean gate passed on the landed squash commit.
