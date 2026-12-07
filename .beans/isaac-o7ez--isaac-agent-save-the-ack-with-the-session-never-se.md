@@ -1,13 +1,13 @@
 ---
 # isaac-o7ez
 title: 'isaac-agent: save the ack with the session, never send it to the crew'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - dispatch
 created_at: 2026-12-07T00:11:58Z
-updated_at: 2026-12-07T01:14:32Z
+updated_at: 2026-12-07T01:24:24Z
 parent: isaac-yet0
 ---
 
