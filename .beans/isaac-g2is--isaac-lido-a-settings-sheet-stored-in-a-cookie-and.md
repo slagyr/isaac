@@ -6,8 +6,9 @@ type: feature
 priority: normal
 tags:
     - lido
+    - unverified
 created_at: 2026-12-07T00:12:28Z
-updated_at: 2026-12-07T00:12:54Z
+updated_at: 2026-12-07T00:18:10Z
 ---
 
 ## Why
@@ -53,3 +54,9 @@ Two requests from Micah, 2026-12-06:
 ## Exceptions
 
 Specs and browser specs only; no existing feature scenario may change. New page scenarios and steps may be added if useful.
+
+## Implementation (2026-12-06)
+
+- `isaac-lido` branch `bean/isaac-g2is`, commits `91a2b8e` and `abb09be` (pushed). Gherkin highlighting, cookie-backed settings sheet, migration, styling, handbook and browser/spec coverage implemented.
+- `bb ci` on isaac-lido: 105 specs / 50 feature examples / 92 browser specs, zero failures. Browser fixture's expected missing-widget console warning remains. Gate: `bb bean-gate verify isaac-g2is` exited 2 (`no feature-baseline: use the verify path`).
+- Verifier: check the branch, including cookie behavior on `/lido`, sheet focus/overlay, and Gherkin highlighting. Implementation remains on branch; bean stays in-progress with `unverified` tag pending independent verification.
