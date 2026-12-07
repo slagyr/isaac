@@ -1,14 +1,14 @@
 ---
 # isaac-as6o
 title: 'isaac-lido: reopening a session shows its saved acks'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - lido
     - dispatch
 created_at: 2026-12-07T01:30:21Z
-updated_at: 2026-12-07T01:31:01Z
+updated_at: 2026-12-07T01:36:15Z
 parent: isaac-yet0
 ---
 
