@@ -1,12 +1,13 @@
 ---
 # isaac-ogqc
 title: 'isaac-lido: timestamps in the conversation'
-status: todo
+status: in-progress
 type: feature
+priority: normal
 tags:
     - lido
 created_at: 2026-12-07T20:29:44Z
-updated_at: 2026-12-07T20:29:44Z
+updated_at: 2026-12-07T20:30:24Z
 ---
 
 ## Why
