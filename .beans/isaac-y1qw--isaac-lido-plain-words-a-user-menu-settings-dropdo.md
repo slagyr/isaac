@@ -1,13 +1,13 @@
 ---
 # isaac-y1qw
 title: 'isaac-lido: plain words, a user menu, settings dropdowns and host branding'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - lido
 created_at: 2026-12-07T15:23:22Z
-updated_at: 2026-12-07T15:24:44Z
+updated_at: 2026-12-07T15:37:03Z
 ---
 
 ## Why
@@ -48,3 +48,9 @@ feature-baseline: isaac-lido 73594d099285747d82dbd5a580d0fd7a38b714ad
 feature-blob: isaac-lido features/branding.feature 0beade242b27987a86b067358599e29c3c13f2bf
 feature-blob: isaac-lido features/user_menu.feature a5b9a66fd7d3241fff09547fcd06a6fa04bcc4af
 feature-blob: isaac-lido features/quiet_page.feature 37a5463646496dea95a1c15907b7eb9770e7587f
+
+## Landed on main (2026-12-07)
+
+main-sha: isaac-lido fd6e0cd483db3e2f3d9a9f28c304529e1ec3e505
+
+Verification: `bb ci` — 113 specs, 58 features, 100 browser specs; all green. `bb bean-gate verify isaac-y1qw` PASS on the landed main commit. Removed stale generated `quiet_deck_spec.clj` locally (untracked artifact from the renamed feature) before running features.
