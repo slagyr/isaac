@@ -1,13 +1,13 @@
 ---
 # isaac-0d2u
 title: 'isaac-lido: open sessions at the bottom and load history as you scroll up'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - lido
 created_at: 2026-12-06T23:08:20Z
-updated_at: 2026-12-06T23:54:38Z
+updated_at: 2026-12-07T00:02:53Z
 ---
 
 ## Why
@@ -37,3 +37,9 @@ Micah, 2026-12-06: "When you pick a conversation in Lido, it needs to scroll all
 
 feature-baseline: isaac-lido d90e774163b1ab825da8e471d7224a755b8929ac
 feature-blob: isaac-lido features/history.feature 6bc9d168a36e32e9e77d5f6168556ccf27fa734a
+
+## Landed on main (2026-12-06)
+
+main-sha: isaac-lido b74ff8060fb0928425e0ed6356819930f8e6b20b
+
+`bb ci` green after rebase (100 specs, 50 feature examples, 81 browser examples). `bb bean-gate verify isaac-0d2u` PASS on the squash commit.
