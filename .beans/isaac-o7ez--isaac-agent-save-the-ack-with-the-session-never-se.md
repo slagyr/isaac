@@ -1,13 +1,13 @@
 ---
 # isaac-o7ez
 title: 'isaac-agent: save the ack with the session, never send it to the crew'
-status: in-progress
+status: todo
 type: feature
 priority: normal
 tags:
     - dispatch
 created_at: 2026-12-07T00:11:58Z
-updated_at: 2026-12-07T00:12:39Z
+updated_at: 2026-12-07T01:13:34Z
 parent: isaac-yet0
 ---
 
@@ -51,3 +51,10 @@ isaac-o7ez bean-gate: FAIL (2) — isaac-agent @ HEAD e5caf36 (branch bean/isaac
 ```
 
 The row is explicitly permitted by `## Exceptions`, but the gate does not honor that exception. Reverting the row makes the existing positional transcript scenario fail when an ack is saved. Planner must update the existing scenario on module main and re-baseline (or fix the gate to honor the explicit exception), then dispatch again. No worker-owned contract/baseline edits made.
+
+feature-baseline: isaac-agent 91d68d12e4909737fea3b226c8e8c493b15c42c0
+feature-blob: isaac-agent features/bridge/dispatch_ack.feature 2bf09388bf4eb97cd6a8a9bd1410982403455b20
+
+## Planner note (2026-12-07)
+
+Re-baselined. The gate doesn't honor `## Exceptions` on a gated bean, so the planner made the edit on main (isaac-agent 7025c94): "the ack reaches the comm before the reply" now expects the `ack` row, and is `@wip` (91d68d1) until this bean lands. Both scenarios in `dispatch_ack.feature` are now this bean's: remove `@wip` from both. Keep the implementation already on `bean/isaac-o7ez` (e5caf36); rebase it onto main and drop its own edit to that scenario's table.
