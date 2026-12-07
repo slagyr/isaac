@@ -37,3 +37,7 @@ Today an opened run's rows have no side padding and inherit the page's 2.75rem b
 - [ ] `bb browser-spec` covers: clicking a row toggles its result; clicking Copy writes the code to the clipboard and shows the check.
 - [ ] One-time check: `grep -rn 'tool-display' src resources` finds nothing.
 - [ ] `bb ci` green on isaac-lido.
+
+feature-baseline: isaac-lido 9d2132d3532992bdd42ce1e68e4b8bcaf8563dbc
+feature-blob: isaac-lido features/quiet_page.feature 52ac5126c449fb14dab2f4aa235302d4d357f14c
+feature-blob: isaac-lido features/replies.feature d79145b480ef04bcf1a698d7fe2987affc1e9385
