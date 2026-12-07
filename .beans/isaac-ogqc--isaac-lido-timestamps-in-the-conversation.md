@@ -1,7 +1,7 @@
 ---
 # isaac-ogqc
 title: 'isaac-lido: timestamps in the conversation'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
