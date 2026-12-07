@@ -66,13 +66,13 @@ Other checks:
 
 **Handbook.** Agent chapter: rename the Dispatch section to "Model aliases: concrete and routers". Add the work/personal example, chaining, and the no-loop rule.
 
-## Acceptance (draft, scenarios to be written)
+## Acceptance
 
-- [ ] A channel `:with-model "personal"` dispatches and ACKs. A channel `:with-model "grok-4-7"` is pinned with no ACK.
-- [ ] Crew `:model :personal` routes every turn. A session switched to a concrete model stays pinned.
-- [ ] A two-hop chain (`personal` → `quick` → concrete) resolves, sends exactly one ACK, and logs the full path.
-- [ ] Config with a loop (direct, via a tag self-match, or via `:dispatcher`) is rejected and the error names the cycle path. Hot reload that would create a loop is rejected.
-- [ ] Legacy crew `:dispatch` still works and logs a deprecation warning.
+- [ ] `isaac-agent` `features/bridge/dispatch_routers.feature`: all six scenarios pass with `@wip` removed. They cover a crew `:model` that is a router, `/model <router>`, a session pinned to a concrete model under a router crew, `--with-model <router>` (the same request override a Discord channel's `:with-model` uses), a two-hop chain with `:path` on `:dispatch/routed`, and exactly one ACK per chain.
+- [ ] `isaac-agent` `features/config/router_loops.feature`: all five scenarios pass with `@wip` removed. A chain that ends at a concrete model is valid; loops through candidates, through `:dispatcher`, and through a tag self-match are rejected with `router loop: a → b → a`; a router with `:provider` is rejected.
+- [ ] Existing `dispatch.feature`, `dispatch_ack.feature` and `dispatch_candidates.feature` stay green unchanged. That is the back-compat contract for crew `:dispatch`, including `:dispatch/skipped :session-model` for a session pinned to a concrete model.
+- [ ] Specs cover: legacy crew `:dispatch` logs a deprecation warning; the loop check runs on hot reload, and a reload that would create a loop is rejected; the runtime loop guard logs `:error :dispatch/loop` and falls back; a chain that never reaches a concrete model is rejected.
+- [ ] The handbook's Dispatch section becomes "Model aliases: concrete and routers", with the work/personal example, chaining, and the no-loop rule.
 - [ ] `bb ci` green on isaac-agent.
 
-Open: whether a channel/hook may override parts of a router inline (e.g. `:ack false`) or must name a separate router alias. Leaning toward separate alias, one key, nothing to rank.
+Decided (2026-12-07): a channel or hook does not override parts of a router inline. It names a separate router alias, so there is one key and nothing to rank. Inline overrides are out of scope.
