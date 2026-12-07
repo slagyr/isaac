@@ -1,12 +1,13 @@
 ---
 # isaac-y1qw
 title: 'isaac-lido: plain words, a user menu, settings dropdowns and host branding'
-status: todo
+status: in-progress
 type: feature
+priority: normal
 tags:
     - lido
 created_at: 2026-12-07T15:23:22Z
-updated_at: 2026-12-07T15:23:22Z
+updated_at: 2026-12-07T15:24:44Z
 ---
 
 ## Why
