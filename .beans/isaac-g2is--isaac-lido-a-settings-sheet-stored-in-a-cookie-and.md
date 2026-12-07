@@ -1,13 +1,13 @@
 ---
 # isaac-g2is
 title: 'isaac-lido: a settings sheet stored in a cookie, and Gherkin highlighting'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - lido
 created_at: 2026-12-07T00:12:28Z
-updated_at: 2026-12-07T00:12:28Z
+updated_at: 2026-12-07T00:12:54Z
 ---
 
 ## Why
