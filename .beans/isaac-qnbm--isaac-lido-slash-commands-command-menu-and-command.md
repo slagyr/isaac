@@ -1,13 +1,13 @@
 ---
 # isaac-qnbm
 title: 'isaac-lido: slash commands (command menu and command results)'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - lido
 created_at: 2026-12-08T15:41:56Z
-updated_at: 2026-12-08T15:42:46Z
+updated_at: 2026-12-08T15:49:26Z
 ---
 
 ## Why
@@ -37,3 +37,9 @@ Micah, 2026-12-08: "Lido needs to understand slash commands." Today a `/status` 
 
 feature-baseline: isaac-lido 79ec7994ad503c962695cdaf149630df4e522ade
 feature-blob: isaac-lido features/commands.feature b41beed7fb742390b527c473d81c22ad726a2344
+
+## Landed on main (2026-12-08)
+
+main-sha: isaac-lido 0e68461c8fb5f2977dd5e665fafaa47c3e83a7e9
+
+Implemented session/crew commands APIs, isolated command stream comm, menu interactions and result presentation, browser and JVM specs, and prototypes. `bb ci` green (137 specs, 81 features, 126 browser specs); `bb bean-gate verify isaac-qnbm --dir isaac-lido=../isaac-lido-qnbm-land` PASS on the squash commit.
