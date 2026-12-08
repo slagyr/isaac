@@ -1,13 +1,13 @@
 ---
 # isaac-argj
 title: 'isaac-agent: the dispatcher treats model names in a prompt as subject matter, not a routing request'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - dispatch
 created_at: 2026-12-08T15:51:35Z
-updated_at: 2026-12-08T16:03:36Z
+updated_at: 2026-12-08T16:04:45Z
 blocked_by:
     - isaac-fzmy
 ---
