@@ -1,13 +1,13 @@
 ---
 # isaac-41bl
 title: 'isaac-agent: a System One model can be a dispatcher (provider api :system-one, typed questions built from the candidates)'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - dispatch
 created_at: 2026-12-08T16:11:40Z
-updated_at: 2026-12-08T17:38:43Z
+updated_at: 2026-12-08T18:00:27Z
 blocked_by:
     - isaac-xucl
 ---
