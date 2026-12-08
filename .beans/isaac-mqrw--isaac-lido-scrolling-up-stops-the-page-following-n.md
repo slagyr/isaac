@@ -1,13 +1,13 @@
 ---
 # isaac-mqrw
 title: 'isaac-lido: scrolling up stops the page following new messages'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
     - lido
 created_at: 2026-12-08T14:45:22Z
-updated_at: 2026-12-08T14:46:12Z
+updated_at: 2026-12-08T14:53:05Z
 ---
 
 ## Why
@@ -36,3 +36,10 @@ Cause: `:transcript/scrolled` treats the reader as pinned within 80 px of the bo
 
 feature-baseline: isaac-lido 196268d9aedf9c0e5f3a53568ef167769f8b8e3d
 feature-blob: isaac-lido features/scroll_intent.feature 7666d1b5ce7f9e113903c3273b6eb0727d487203
+
+
+## Landed on main (2026-12-08)
+
+Implemented wheel, touch and keyboard scroll intent; ignored programmatic scroll events and repinned within 4 px on reader return. `ISAAC_TEST_TIMEOUT_MS=180000 bb ci` green (default 60s timed out during JVM features); browser-spec 120 examples, 0 failures. `bb bean-gate verify isaac-mqrw` PASS on main.
+
+main-sha: isaac-lido 0aef38f55669504dfea45a9f7c36db45bbdbb665
