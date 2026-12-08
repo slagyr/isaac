@@ -1,12 +1,13 @@
 ---
 # isaac-mqrw
 title: 'isaac-lido: scrolling up stops the page following new messages'
-status: todo
+status: in-progress
 type: bug
+priority: normal
 tags:
     - lido
 created_at: 2026-12-08T14:45:22Z
-updated_at: 2026-12-08T14:45:22Z
+updated_at: 2026-12-08T14:46:12Z
 ---
 
 ## Why
