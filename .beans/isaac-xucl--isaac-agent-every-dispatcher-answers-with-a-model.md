@@ -1,13 +1,13 @@
 ---
 # isaac-xucl
 title: 'isaac-agent: every dispatcher answers with a model and an optional ack; the built-in prompt carries the conversation and a router''s guidance'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - dispatch
 created_at: 2026-12-08T17:37:41Z
-updated_at: 2026-12-08T17:37:41Z
+updated_at: 2026-12-08T17:38:20Z
 ---
 
 ## Why
