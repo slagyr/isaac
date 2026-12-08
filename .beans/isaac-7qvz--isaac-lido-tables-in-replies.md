@@ -30,3 +30,9 @@ Micah, 2026-12-08: "here's a big one, table rendering. It looks like whichever m
 
 feature-baseline: isaac-lido c8f1fd4ec48457c691b3cb2a6fa3d70d45a447de
 feature-blob: isaac-lido features/replies.feature 618bf0ca747de8b041cf79ccc20a9cdee45df653
+
+## Landed on main (2026-12-08)
+
+main-sha: isaac-lido f1a320bd5f62b010adb94f6a77851baeb6993a88
+
+Implemented pipe table rendering with inline formatting, alignment, escaped pipes and ragged rows; scrollable skin-variable styling and three Replies prototype states. `bb ci` passed (144 specs, 81 features, 134 browser specs); `bb bean-gate verify isaac-7qvz` passed against the squash commit.
