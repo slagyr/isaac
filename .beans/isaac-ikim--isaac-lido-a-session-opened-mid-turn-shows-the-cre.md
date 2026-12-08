@@ -32,5 +32,10 @@ Cause: `:session/open` and `:session/loaded` leave `:busy?` false; only a live `
 - [ ] browser-spec: reloading mid-turn shows the working indicator; it clears at turn end.
 - [ ] `bb ci` green on isaac-lido.
 
+## Work checkpoint (2026-12-08)
+
+Done: removed only `@wip` tags; `sessions/open-session` returns boolean busy from Isaac in-flight registry; `:session/loaded` restores `:busy?`; browser spec for reopen and turn-end added. `bb spec` green (130 examples), `bb browser-spec` green on repeat (118 examples; first run had one intermittent pre-existing harness-loaded session failure).
+Next: `bb features features/busy_on_open.feature` is red (busy expected true, got false): async Lido dispatch ends before GET because feature harness Grover model is not configured unless the event stream step runs. Resume at `feature-steps/isaac/lido/events_steps.clj:20` and `features/busy_on_open.feature:16`: find production-safe means to get server scenario's Grover fixture configured without editing the baselined feature; then run `bb ci`, gate, land.
+
 feature-baseline: isaac-lido 196268d9aedf9c0e5f3a53568ef167769f8b8e3d
 feature-blob: isaac-lido features/busy_on_open.feature 520ff37af122bd759ccdc9a5bf2989394025ef0b
