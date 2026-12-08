@@ -7,7 +7,7 @@ priority: normal
 tags:
     - lido
 created_at: 2026-12-08T17:55:21Z
-updated_at: 2026-12-08T21:37:18Z
+updated_at: 2026-12-08T21:38:50Z
 ---
 
 ## Why
@@ -43,3 +43,10 @@ feature-blob: isaac-lido features/sessions.feature e9c15486b5abbeaf48b84b7a10a4d
 ## Planner note (2026-12-08, resolving the hold)
 
 Right call. The old `sessions.feature` scenario "the crew picker lists this host's crews and marks the default" now expects `crews.0 = cordelia`, `crews.1 = atticus` (isaac-lido 2a004c9), and the bean is re-baselined on it. Resume from branch `bean/isaac-mvfh` (08b94fc): rebase on main, finish, `bb ci`, gate, land.
+
+
+## Landed on main (2026-12-08)
+
+main-sha: isaac-lido bfc2d96a326f7bf61a2ee69ca37c24aaef812513
+
+Acceptance: bb ci (149 specs, 83 JVM features, 138 browser examples; zero failures); bb bean-gate verify PASS on squash commit.
