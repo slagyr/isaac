@@ -56,3 +56,9 @@ feature-blob: isaac-lido features/split.feature c45187a9ed6bc6302c29d77525a8adeb
 ## Work checkpoint (2026-12-08)
 
 Done: split pane state/actions, URL restoration, feature scenarios (8/8 green), specs (156/156 green), real pane/sidebar views and CSS; prototype sketch removed in favor of screen fixtures. Next: browser-spec is RED (148 examples, 1 failure): `opens the settings sheet and restores focus on Escape` expects the Account button but finds body. Resume at isaac-lido/src/isaac/lido/ui/app.cljs:432 and spec-browser/isaac/lido/ui/app_spec.cljs:469; then add browser tests for layout URL, reload, rail and phone, run `bb ci`, gate, and land. Implementation is uncommitted because latest browser run is red.
+
+## Landed on main (2026-12-08)
+
+main-sha: isaac-lido fe26d8e61042c58a0ffae28f2f4c6af2f5f558ce
+
+Verified: `bb ci` after rebase — 163 specs, 95 feature scenarios, 158 browser examples; `bb bean-gate verify isaac-1zw1` PASS on the squash commit. The work checkpoint above records a previously red browser run, repaired before landing.
