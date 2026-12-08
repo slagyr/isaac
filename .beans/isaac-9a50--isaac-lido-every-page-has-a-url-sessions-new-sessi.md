@@ -1,12 +1,13 @@
 ---
 # isaac-9a50
 title: 'isaac-lido: every page has a URL (sessions, new sessions, Back/Forward, reload)'
-status: todo
+status: in-progress
 type: feature
+priority: normal
 tags:
     - lido
 created_at: 2026-12-08T20:06:55Z
-updated_at: 2026-12-08T20:06:55Z
+updated_at: 2026-12-08T21:40:52Z
 blocked_by:
     - isaac-mvfh
 ---
