@@ -1,13 +1,13 @@
 ---
 # isaac-mvfh
 title: 'isaac-lido: default crew first, a name for every session, tighter sidebar'
-status: in-progress
+status: todo
 type: feature
 priority: normal
 tags:
     - lido
 created_at: 2026-12-08T17:55:21Z
-updated_at: 2026-12-08T17:56:01Z
+updated_at: 2026-12-08T21:36:20Z
 ---
 
 ## Why
@@ -35,3 +35,11 @@ feature-blob: isaac-lido features/sessions.feature d20bb97e8d6bbf87af18f8bc72c26
 ## Held (awaiting planner, 2026-12-08)
 
 Escalated by **scrapper**@bean-isaac-mvfh. Blocking: existing baselined `features/sessions.feature` scenario "the crew picker lists this host's crews and marks the default" expects `crews.0 = atticus` and `crews.1 = cordelia`, while this bean's new baselined `features/crews.feature` scenario and Design require `crews.0 = cordelia`. `bb jvm-features features/sessions.feature` has one failure on the old expectation; `bb bean-gate verify isaac-mvfh` passes, but `bb ci` cannot pass both contradictory scenarios. Planner must update that existing scenario on module main and re-baseline; worker cannot edit a feature beyond removing @wip. Implementation checkpoint: `isaac-lido` branch `bean/isaac-mvfh` at 08b94fc. `bb spec` 141 examples green, `bb browser-spec` 128 examples green. Resume from `features/sessions.feature:172` after planner corrects contract, then rebase branch, run `bb ci`, gate, and land.
+
+feature-baseline: isaac-lido 2a004c93f8d8aed6aa701a0649028cd576f1fa71
+feature-blob: isaac-lido features/crews.feature c324c3c6889ccc0e0778fd92f7ef201df8f367a7
+feature-blob: isaac-lido features/sessions.feature e9c15486b5abbeaf48b84b7a10a4d62f2de15d4f
+
+## Planner note (2026-12-08, resolving the hold)
+
+Right call. The old `sessions.feature` scenario "the crew picker lists this host's crews and marks the default" now expects `crews.0 = cordelia`, `crews.1 = atticus` (isaac-lido 2a004c9), and the bean is re-baselined on it. Resume from branch `bean/isaac-mvfh` (08b94fc): rebase on main, finish, `bb ci`, gate, land.
