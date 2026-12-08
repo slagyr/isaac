@@ -1,13 +1,13 @@
 ---
 # isaac-7qvz
 title: 'isaac-lido: tables in replies'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - lido
 created_at: 2026-12-08T17:55:19Z
-updated_at: 2026-12-08T17:56:01Z
+updated_at: 2026-12-08T18:01:22Z
 ---
 
 ## Why
