@@ -1,12 +1,13 @@
 ---
 # isaac-qnbm
 title: 'isaac-lido: slash commands (command menu and command results)'
-status: todo
+status: in-progress
 type: feature
+priority: normal
 tags:
     - lido
 created_at: 2026-12-08T15:41:56Z
-updated_at: 2026-12-08T15:41:56Z
+updated_at: 2026-12-08T15:42:46Z
 ---
 
 ## Why
