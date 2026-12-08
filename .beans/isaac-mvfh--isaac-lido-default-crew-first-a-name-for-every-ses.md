@@ -1,12 +1,13 @@
 ---
 # isaac-mvfh
 title: 'isaac-lido: default crew first, a name for every session, tighter sidebar'
-status: todo
+status: in-progress
 type: feature
+priority: normal
 tags:
     - lido
 created_at: 2026-12-08T17:55:21Z
-updated_at: 2026-12-08T17:55:21Z
+updated_at: 2026-12-08T17:56:01Z
 ---
 
 ## Why
