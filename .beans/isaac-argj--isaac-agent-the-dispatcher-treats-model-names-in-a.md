@@ -1,13 +1,13 @@
 ---
 # isaac-argj
 title: 'isaac-agent: the dispatcher treats model names in a prompt as subject matter, not a routing request'
-status: draft
+status: todo
 type: feature
 priority: normal
 tags:
     - dispatch
 created_at: 2026-12-08T15:51:35Z
-updated_at: 2026-12-08T15:51:35Z
+updated_at: 2026-12-08T16:03:36Z
 blocked_by:
     - isaac-fzmy
 ---
@@ -31,9 +31,9 @@ One addition to the dispatcher's system text in `isaac.agent.bridge.dispatch` (t
 - An explicit request still works: "Use scholar for this one" routes to scholar when scholar is a candidate.
 - Handbook: one line under Dispatch.
 
-## Proposed scenarios (not yet on module main)
+## Scenario
 
-For `isaac-agent` `features/bridge/dispatch.feature`, using the file's Background. Every step is already in use in that file.
+On `isaac-agent` main, tagged `@wip`, in `features/bridge/dispatch.feature`. Every step is already in use in that file.
 
 ```gherkin
   Scenario: the dispatcher is told that model names in a prompt are subject matter
@@ -50,13 +50,19 @@ For `isaac-agent` `features/bridge/dispatch.feature`, using the file's Backgroun
       | model | sprint-wire |
 ```
 
-Before baselining, the planner confirms the `messages[0].content` row against the Grover wire shape for the system text. No scenario in the dispatch features reads the system text today.
+The `messages[0].content` row reads the dispatcher's system message. The scenario was run on main before baselining and fails only on the missing sentence.
 
 ## Acceptance
 
-Written when this bean is promoted from draft.
+- [ ] `isaac-agent` `features/bridge/dispatch.feature`: the scenario "the dispatcher is told that model names in a prompt are subject matter" passes with `@wip` removed. The other features stay green.
+- [ ] A spec covers the new sentence in the dispatcher's system text.
+- [ ] The handbook's Dispatch section mentions it in one line.
+- [ ] `bb ci` green on isaac-agent.
 
 ## Notes
 
-- Depends on isaac-fzmy (slash commands skip the dispatcher; the previous model is only a hint). Both edit the same string and the same feature file.
+- isaac-fzmy has landed. isaac-t4nt edits the same string and the same feature file, and is dispatched after this one lands. Leave its `@wip` scenario alone.
 - Related finding, not in scope here: with `:ack true` the crew's voice text shares the dispatcher's prompt, and routing reasons cite it ("fits crew voice"). Worth its own bean if it keeps showing up.
+
+feature-baseline: isaac-agent 43370ea887a9f415542576ba90899f477c871942
+feature-blob: isaac-agent features/bridge/dispatch.feature f5de96f2b226b77162ef807b73ab555cabe23f22 158

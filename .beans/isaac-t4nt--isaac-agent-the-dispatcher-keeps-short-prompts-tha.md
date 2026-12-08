@@ -7,9 +7,10 @@ priority: normal
 tags:
     - dispatch
 created_at: 2026-12-08T15:51:36Z
-updated_at: 2026-12-08T15:51:36Z
+updated_at: 2026-12-08T16:03:36Z
 blocked_by:
     - isaac-fzmy
+    - isaac-argj
 ---
 
 ## Why
@@ -31,9 +32,9 @@ One addition to the dispatcher's system text in `isaac.agent.bridge.dispatch` (t
 - The JSON contract does not change.
 - Handbook: one line under Dispatch, with a tip to say "no tool work" in the description of a model that should never get it.
 
-## Proposed scenarios (not yet on module main)
+## Scenario
 
-For `isaac-agent` `features/bridge/dispatch.feature`, using the file's Background. Every step is already in use in that file.
+On `isaac-agent` main, tagged `@wip`, in `features/bridge/dispatch.feature`. Every step is already in use in that file.
 
 ```gherkin
   Scenario: the dispatcher is told that short prompts needing tools are real work
@@ -50,13 +51,16 @@ For `isaac-agent` `features/bridge/dispatch.feature`, using the file's Backgroun
       | model | scholar-wire |
 ```
 
-Before baselining, the planner confirms the `messages[0].content` row against the Grover wire shape for the system text.
+The `messages[0].content` row reads the dispatcher's system message. The scenario was run on main before baselining and fails only on the missing sentence.
 
 ## Acceptance
 
-Written when this bean is promoted from draft.
+- [ ] `isaac-agent` `features/bridge/dispatch.feature`: the scenario "the dispatcher is told that short prompts needing tools are real work" passes with `@wip` removed. The other features stay green.
+- [ ] A spec covers the new sentence in the dispatcher's system text.
+- [ ] The handbook's Dispatch section mentions it in one line.
+- [ ] `bb ci` green on isaac-agent.
 
 ## Notes
 
-- Depends on isaac-fzmy. Same string, same feature file.
+- isaac-fzmy has landed. Runs after isaac-argj, which edits the same string and the same feature file.
 - The dispatcher sees one prompt and no transcript, so it cannot tell what "Sounds good." approves. This sentence makes it err toward the stronger model. Giving the dispatcher the last assistant message would fix it properly and is a separate decision.
