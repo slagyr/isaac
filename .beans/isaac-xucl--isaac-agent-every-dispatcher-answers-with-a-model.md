@@ -7,7 +7,7 @@ priority: normal
 tags:
     - dispatch
 created_at: 2026-12-08T17:37:41Z
-updated_at: 2026-12-08T17:38:20Z
+updated_at: 2026-12-08T17:46:13Z
 ---
 
 ## Why
@@ -87,3 +87,9 @@ Handbook: rewrite the Dispatch section's description of the prompt, the answer s
 
 feature-baseline: isaac-agent 3ea9a15e4f5a8ae3b074d8c4063a53b3583a1eb0
 feature-blob: isaac-agent features/bridge/dispatch_prompt.feature d3cc6bfb3967faed6550d74c58b42583291093f9
+
+
+## Worker checkpoint (2026-12-08)
+
+Done: direct and legacy answer parsing, built-in routing prompt with recent conversation and guidance, low-effort dispatch, fallback ack, schema, handbook, five feature scenarios and 22 existing dispatch scenarios green. Committed/pushed isaac-agent bean/isaac-xucl at 39ced5d. Focused dispatch and guidance specs green.
+Next: investigate full schema spec failure (existing model-fallback test under full-file run, spec/isaac/agent/config/schema_spec.clj:114); rerun bb ci to completion, then bb bean-gate verify isaac-xucl from isaac clone. Resume at spec/isaac/agent/config/schema_spec.clj:114.
