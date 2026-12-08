@@ -7,7 +7,7 @@ priority: normal
 tags:
     - dispatch
 created_at: 2026-12-08T17:37:41Z
-updated_at: 2026-12-08T17:46:13Z
+updated_at: 2026-12-08T17:59:14Z
 ---
 
 ## Why
@@ -93,3 +93,10 @@ feature-blob: isaac-agent features/bridge/dispatch_prompt.feature d3cc6bfb3967fa
 
 Done: direct and legacy answer parsing, built-in routing prompt with recent conversation and guidance, low-effort dispatch, fallback ack, schema, handbook, five feature scenarios and 22 existing dispatch scenarios green. Committed/pushed isaac-agent bean/isaac-xucl at 39ced5d. Focused dispatch and guidance specs green.
 Next: investigate full schema spec failure (existing model-fallback test under full-file run, spec/isaac/agent/config/schema_spec.clj:114); rerun bb ci to completion, then bb bean-gate verify isaac-xucl from isaac clone. Resume at spec/isaac/agent/config/schema_spec.clj:114.
+
+
+## Landed on main (2026-12-08)
+
+main-sha: isaac-agent 4edad7f0b8672dbf656ebff9401f4fdfee5b1876
+
+Verification: bb ci green (2195 specs, 1020 features; 1 pre-existing pending); bb bean-gate verify isaac-xucl PASS on landed main.
