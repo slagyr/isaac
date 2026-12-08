@@ -35,3 +35,7 @@ feature-blob: isaac-agent features/session/storage.feature 71b4c4a82a9351bd26cea
 `bb ci` green on isaac-agent bean/isaac-1pu6 (2188 specs, 1014 features; one pre-existing pending). Missing update time reads back as normalized creation time or nil; missing origin reads back nil; new sessions still stamp times and CLI origin. Undated rows sort oldest in both stores and frequency selection. The file-backed acceptance scenario uses the real sidecar reader; specs cover empty shell, schema, memory hydration and session_info. Handbook updated.
 
 Origin readers audited: `bridge/core` autonomous-origin and unknown-crew message treat nil as nonautonomous; `tool/subagent` and `tool/timer` filter by explicit kind; `tool/session` now reports nil rather than invented CLI; `session/cli` renders no origin and missing time as `-`; `comm/delivery/worker` defaults missing turn origin to `:unknown`; `comm/memory` guards kind with `some->`; `bridge/resume`, `bridge/prompt_cli`, `drive/turn`, `turn/worker`, `turn/cli` consume turn records (nil-safe get-in / optional maps). Lido and external comm consumers receive the stored nil origin from list-sessions without fabrication.
+
+## Landed on main (2026-12-08)
+
+main-sha: isaac-agent b09a68a8eaf2f328cf79883bf7cf17b24416b11c
