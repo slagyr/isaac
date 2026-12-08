@@ -66,3 +66,11 @@ The `messages[0].content` row reads the dispatcher's system message. The scenari
 
 feature-baseline: isaac-agent 43370ea887a9f415542576ba90899f477c871942
 feature-blob: isaac-agent features/bridge/dispatch.feature f5de96f2b226b77162ef807b73ab555cabe23f22 158
+
+## Implementation (2026-12-08)
+
+Added the model-mention and hypothetical guidance to the dispatcher's SYSTEM text, a focused spec for all three instructions, and one handbook line. Removed only this bean's `@wip`; left isaac-t4nt pending. Focused spec (3 assertions) and feature (2 assertions) passed. `bb ci` passed: 2182 specs, 1013 feature examples (one pre-existing pending). First full feature run had two timing-sensitive ack scenario failures; both passed focused rerun and the full CI rerun passed. `bb bean-gate verify isaac-argj --dir isaac-agent=../isaac-agent-argj` passed on branch and `--dir isaac-agent=../isaac-agent-kleb` passed on the squash commit.
+
+## Landed on main (2026-12-08)
+
+main-sha: isaac-agent 1e8d173ba76992fe5571520a058e4ddb187b69a2
