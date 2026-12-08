@@ -1,13 +1,13 @@
 ---
 # isaac-t4nt
 title: 'isaac-agent: the dispatcher keeps short prompts that need tools off the cheapest models'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - dispatch
 created_at: 2026-12-08T15:51:36Z
-updated_at: 2026-12-08T16:24:29Z
+updated_at: 2026-12-08T16:37:22Z
 blocked_by:
     - isaac-fzmy
     - isaac-argj
