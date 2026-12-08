@@ -69,5 +69,9 @@ Every other step is already in use.
 
 - Runs after isaac-xucl, which adds the conversation, `:guidance` and the fallback ack this bean reuses.
 
+## Worker checkpoint (2026-12-08)
+
+Done: System One request/choice path, Grover simulation, two feature steps, manifest fields and role validation; four acceptance scenarios green in focused `bb features features/bridge/dispatch_system_one.feature`. Initial implementation committed as 26d8997 on bean/isaac-41bl. Next: focused specs currently red (NullPointerException in new unit examples after parsing fix); resume at `isaac-agent/spec/isaac/agent/bridge/dispatch_spec.clj:333`, repair fixture and assertions, run specs and full `bb ci`, update handbook, gate and land. No claim of green unit tests yet.
+
 feature-baseline: isaac-agent 618f24d81699b3d7c87cdd980f93cc4b436e6524
 feature-blob: isaac-agent features/bridge/dispatch_system_one.feature 0a8235d187abdfd0cc5d123aaaba446c4045f19b
