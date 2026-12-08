@@ -7,7 +7,7 @@ priority: normal
 tags:
     - lido
 created_at: 2026-12-08T15:41:56Z
-updated_at: 2026-12-08T15:49:26Z
+updated_at: 2026-12-08T15:59:45Z
 ---
 
 ## Why
@@ -43,3 +43,7 @@ feature-blob: isaac-lido features/commands.feature b41beed7fb742390b527c473d81c2
 main-sha: isaac-lido 0e68461c8fb5f2977dd5e665fafaa47c3e83a7e9
 
 Implemented session/crew commands APIs, isolated command stream comm, menu interactions and result presentation, browser and JVM specs, and prototypes. `bb ci` green (137 specs, 81 features, 126 browser specs); `bb bean-gate verify isaac-qnbm --dir isaac-lido=../isaac-lido-qnbm-land` PASS on the squash commit.
+
+## Planner note (2026-12-08): long descriptions and parameters
+
+Micah asked whether the menu shows descriptions (it does). Prompt-template commands take theirs from their header, and some run several lines (zanebot's `/harden`). In the menu, clamp each description to two lines (full text in the row's `title`). When a command declares `:params` (prompt templates can), show them after the name in a muted style, e.g. `/review <file>`; the commands endpoint passes `params` through when present.
