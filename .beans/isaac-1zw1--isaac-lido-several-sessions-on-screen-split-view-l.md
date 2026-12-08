@@ -1,12 +1,13 @@
 ---
 # isaac-1zw1
 title: 'isaac-lido: several sessions on screen (split view, layouts 1-6, sidebar rail)'
-status: todo
+status: in-progress
 type: feature
+priority: normal
 tags:
     - lido
 created_at: 2026-12-08T23:32:14Z
-updated_at: 2026-12-08T23:32:14Z
+updated_at: 2026-12-08T23:33:14Z
 ---
 
 ## Why
