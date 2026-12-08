@@ -7,7 +7,7 @@ priority: normal
 tags:
     - dispatch
 created_at: 2026-12-08T15:41:55Z
-updated_at: 2026-12-08T15:42:39Z
+updated_at: 2026-12-08T15:52:18Z
 ---
 
 ## Why
@@ -30,3 +30,10 @@ Also (Micah approved 2026-12-07, after dispatch stats showed 19 of 21 turns on O
 
 feature-baseline: isaac-agent 10da6a0f7a19a02cab3e7ead3deccdd124317511
 feature-blob: isaac-agent features/bridge/dispatch.feature 5adffb70bcd9ef637d2cce77959adad0827a96eb
+
+
+## Landed on main (2026-12-08)
+
+main-sha: isaac-agent 8491854bc1905862f99e9a7c3cbeb63da011e73b
+
+Acceptance: both dispatch scenarios enabled and passing; `bb ci` green (2180 specs, 1012 features, 1 unrelated pending); gate PASS on landed squash.
