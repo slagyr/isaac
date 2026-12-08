@@ -67,3 +67,11 @@ The `messages[0].content` row reads the dispatcher's system message. The scenari
 
 feature-baseline: isaac-agent 1e8d173ba76992fe5571520a058e4ddb187b69a2
 feature-blob: isaac-agent features/bridge/dispatch.feature f407a54d38661a78222c24d9b6e253a4d397d06e 171
+
+## Implementation
+
+Dispatcher SYSTEM now treats short tool-dependent prompts and approvals of proposed work as real work; candidate descriptions for simple/short tasks exclude them. Added a spec for all three instructions, removed the scenario's `@wip`, and added one handbook line recommending "no tool work" for unsuitable models. Focused spec and scenario green; `bb ci` green on the rebased branch and squashed main (2183 specs, 1014 features, 0 failures; 1 pre-existing pending feature). Bean gate PASS on branch and main.
+
+## Landed on main (2026-12-08)
+
+main-sha: isaac-agent ab27132f22ee4630229dc40b248d069c9752a207
