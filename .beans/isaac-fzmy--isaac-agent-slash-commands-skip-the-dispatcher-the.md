@@ -1,13 +1,13 @@
 ---
 # isaac-fzmy
 title: 'isaac-agent: slash commands skip the dispatcher; the previous model is only a hint'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - dispatch
 created_at: 2026-12-08T15:41:55Z
-updated_at: 2026-12-08T15:52:18Z
+updated_at: 2026-12-08T15:52:37Z
 ---
 
 ## Why
