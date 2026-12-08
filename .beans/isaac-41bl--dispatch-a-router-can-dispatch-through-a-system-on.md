@@ -1,7 +1,7 @@
 ---
 # isaac-41bl
 title: 'isaac-agent: a System One model can be a dispatcher (provider api :system-one, typed questions built from the candidates)'
-status: draft
+status: todo
 type: feature
 priority: normal
 tags:
@@ -29,94 +29,45 @@ Measured on skiff's own turns (77 prompts, planner-labeled; thresholds tuned on 
 | Small chat model with the isaac-xucl prompt | 77 of 77 | 850 ms |
 | Local 0.4B decision model via Ollama | 63 of 77 | 160 ms |
 
-## Design (draft)
+## Design
 
-- **Isaac knows the kind from the provider, not the model.** A provider entry already has `:api`. A new api, `:system-one`, marks a provider that answers typed questions. A model config says nothing new: `{:model "…" :provider :oracle}`. A router's `:dispatcher` names it like any other model.
-- **The `:system-one` api**: one call, `{model, state, questions}` → `{answers}`, to `<base-url>/v1/systemone` with a bearer key when one is configured. It is not a chat api and cannot serve a turn; naming such a model as a crew's model or a candidate is a config error.
+- **The model says what kind it is.** A provider can serve both kinds, so the mark is on the model: `:api :system-one` in the model config, overriding the provider's api for that model. The provider entry keeps what it has (base URL, key). Example: `{:model "augur-1" :provider :oracle :api :system-one}`. A router's `:dispatcher` names it like any other model. (Micah, 2026-12-08: "it's really the model that's System 1 or System 2.")
+- **The `:system-one` api**: one call, `{model, state, questions}` → `{answers}`, to `<provider base-url>/v1/systemone`, with the provider's bearer key when it has one. It cannot serve a turn: naming such a model as a crew's model or as a candidate is a config error.
 - **Questions are built from config**, with plain-string criteria:
   - `route`: a Choice over the candidate ids, criteria = their `:description`s.
   - `requested`: a Choice over the candidate ids plus `none`: did the user tell the assistant to use this model for this turn?
   - `needs-tools`, `go-ahead`: yes/no guards.
   - A router's `:guidance` (isaac-xucl) is added to the `route` instructions.
 - **State**: `{conversation, latest_request}`, the same conversation isaac-xucl hands a chat dispatcher.
-- **Rules in code**: `requested` other than `none` at or above `:min-probability` wins. Otherwise `route` wins if at or above `:min-probability` (default 0.4); below it the turn falls back to the crew's model, logged `:dispatch/fallback :reason :low-confidence`. A candidate tagged `:no-tools` is passed over when a guard is above 0.5.
-- **Ack**: never from the model. With `:ack true` it is the isaac-xucl fallback line.
-- **Logging**: `:dispatch/routed` gains `:probability`.
+- **Rules in code**: `requested` other than `none` at or above `:min-probability` wins. Otherwise `route` wins if at or above `:min-probability` (router config, default 0.4); below it the turn falls back to the crew's model, logged `:dispatch/fallback :reason :low-confidence`. A candidate tagged `:no-tools` is passed over when a guard is above 0.5.
+- **Ack**: never from the model. With `:ack true` it is the isaac-xucl line, `Handing this to <model id>.`
+- **Dispatch stays ephemeral.** No session, no transcript entry and no episode is written for a dispatcher call of either kind. (Micah, 2026-12-08: "for dispatching, there should be no transcript, no session.") The saved ack is the one existing exception.
+- **The log is the record.** `:dispatch/routed` and `:dispatch/fallback` carry the dispatcher's answer for both kinds: `:answer` is the chat dispatcher's raw reply text (clipped to 500 characters) or the System One answers map, and `:probability` is the winning choice's probability when there is one.
 
-## Proposed scenarios (not yet on module main)
+## Scenarios
 
-`features/bridge/dispatch_system_one.feature`, Background as in `dispatch_prompt.feature` plus a provider `oracle` with `api system-one`, a model `augur` on it, and `dispatch.dispatcher augur`.
+On `isaac-agent` main, tagged `@wip`, in `features/bridge/dispatch_system_one.feature` (four scenarios).
 
-```gherkin
-  Scenario: a System One dispatcher picks the model from typed questions
-    Given the following System One answers are queued:
-      | question  | choice  | probability |
-      | route     | scholar | 0.91        |
-      | requested | none    | 0.99        |
-    And the following model responses are queued:
-      | type | content                   | model        |
-      | text | Refactored the scheduler. | scholar-wire |
-    When the user sends "Refactor the beacon scheduler" on session "harbor" via memory comm
-    Then LLM request 1 matches:
-      | key   | value        |
-      | model | scholar-wire |
-    And the System One request matches:
-      | key                              | value                                  |
-      | model                            | augur-1                                |
-      | state.latest_request             | Refactor the beacon scheduler          |
-      | questions.route.type             | choice                                 |
-      | questions.route.criteria.scholar | Slow and careful, for deep coding work |
-    And the log has entries matching:
-      | level | event            | session | model   |
-      | :info | :dispatch/routed | harbor  | scholar |
+Two new steps, approved by Micah 2026-12-08:
 
-  Scenario: a model the user asks for by name wins over the route
-    Given the following System One answers are queued:
-      | question  | choice  | probability |
-      | route     | scholar | 0.80        |
-      | requested | sprint  | 0.95        |
-    …
-    Then LLM request 1 matches:
-      | key   | value       |
-      | model | sprint-wire |
+| # | Step phrase | Kind | Why |
+|---|---|---|---|
+| 1 | `the following System One answers are queued:` | Given | A fake for the `:system-one` api, as Grover is for chat. Columns: question, choice, probability. Unlisted yes/no questions answer 0. |
+| 2 | `the System One request matches:` | Then | Reads the last state and questions Isaac sent, with the usual key/value match table. |
 
-  Scenario: an unsure System One dispatcher falls back to the crew's model
-    Given the following System One answers are queued:
-      | question  | choice  | probability |
-      | route     | scholar | 0.30        |
-      | requested | none    | 0.99        |
-    …
-    Then the log has entries matching:
-      | level | event              | session | reason          |
-      | :warn | :dispatch/fallback | harbor  | :low-confidence |
-
-  Scenario: with ack on, a System One dispatcher's ack names the chosen model
-    …
-    Then the memory comm has events matching:
-      | event    | kind         | text                     |
-      | bulletin | dispatch/ack | Handing this to scholar. |
-```
-
-Step ledger:
-
-| # | Step phrase | Kind | Repo | Status | Why needed |
-|---|---|---|---|---|---|
-| 1 | **the following System One answers are queued:** | Given | isaac-agent | **NEW** | A fake System One provider, as Grover is for chat. The URL stub step only covers web tools. |
-| 2 | **the System One request matches:** | Then | isaac-agent | **NEW** | Read the state and questions Isaac sent. |
-| 3 | the following model responses are queued: | Given | isaac-agent | reused | |
-| 4 | the user sends … on session … via memory comm | When | isaac-agent | reused | |
-| 5 | LLM request N matches: | Then | isaac-agent | reused | |
-| 6 | the log has entries matching: | Then | foundation | reused | |
-| 7 | the memory comm has events matching: | Then | isaac-agent | reused | |
-
-Net new: 2.
-
-## Open questions
-
-- The two new steps above need Micah's approval.
-- Home: inside isaac-agent beside the other apis, or its own module.
-- `:no-tools` as a tag or a model key.
+Every other step is already in use.
 
 ## Acceptance
 
-Written when this bean is promoted from draft.
+- [ ] `isaac-agent` `features/bridge/dispatch_system_one.feature`: all four scenarios pass with `@wip` removed, using the two new steps above and no others.
+- [ ] Every existing dispatch feature stays green unchanged.
+- [ ] Specs cover: a model's `:api` overriding its provider's; the request body and URL for a real `:system-one` call, with and without a key; the `:no-tools` guard; `:min-probability` from config; the config error for a System One model used as a crew model or candidate; `:answer` on the log line for a chat dispatcher and for a System One dispatcher; timeout and provider errors falling back as they do today.
+- [ ] The handbook's Dispatch section explains System One dispatchers, with an example model config.
+- [ ] `bb ci` green on isaac-agent.
+
+## Notes
+
+- Runs after isaac-xucl, which adds the conversation, `:guidance` and the fallback ack this bean reuses.
+
+feature-baseline: isaac-agent 618f24d81699b3d7c87cdd980f93cc4b436e6524
+feature-blob: isaac-agent features/bridge/dispatch_system_one.feature 0a8235d187abdfd0cc5d123aaaba446c4045f19b
