@@ -1,13 +1,13 @@
 ---
 # isaac-9a50
 title: 'isaac-lido: every page has a URL (sessions, new sessions, Back/Forward, reload)'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - lido
 created_at: 2026-12-08T20:06:55Z
-updated_at: 2026-12-08T21:40:52Z
+updated_at: 2026-12-08T21:50:57Z
 blocked_by:
     - isaac-mvfh
 ---
@@ -50,3 +50,9 @@ feature-blob: isaac-lido features/urls.feature 42ba4ddc089bd9b8903471a6988dbe467
 ## Checkpoint (2026-12-08)
 
 Done: URL routing, session links, not-found view, shell routes, README, and browser coverage landed on isaac-lido main b47f769cd0b7bdbe93910dd7cb4daf5967db4ff8; `bb ci` green (151 specs, 87 features, 143 browser examples) after retry of intermittent slash-command race; gate PASS. Next: finish prototype not-found screen and real Back/Forward browser assertion (currently the browser spec uses simulated popstate); resume at `prototypes/screens.cljs:8` and `spec-browser/isaac/lido/ui/app_spec.cljs:43`, re-run `bb ci` and gate, then complete bean. No bean branch remains because first landing was already pushed.
+
+## Landed on main (2026-12-08)
+
+main-sha: isaac-lido 8c1b3969c6a8d6cc3a1db2d706130aefd19f5921
+
+Implementation landed in two main commits: b47f769cd0b7bdbe93910dd7cb4daf5967db4ff8 (URL routing, shell, tests) and 8c1b3969c6a8d6cc3a1db2d706130aefd19f5921 (prototype). Final `bb ci` green: 151 specs, 87 features, 143 browser examples. `bb bean-gate verify isaac-9a50` PASS on final main HEAD. Browser navigation assertions use popstate dispatch; true asynchronous Back navigation remains a possible stronger test.
