@@ -46,3 +46,7 @@ Micah, 2026-12-08: "All the URLs need to update for the current page so that if 
 
 feature-baseline: isaac-lido 3b8d7789113b2ac55fcc44d00be800f0ac804f9a
 feature-blob: isaac-lido features/urls.feature 42ba4ddc089bd9b8903471a6988dbe467c023bef
+
+## Checkpoint (2026-12-08)
+
+Done: URL routing, session links, not-found view, shell routes, README, and browser coverage landed on isaac-lido main b47f769cd0b7bdbe93910dd7cb4daf5967db4ff8; `bb ci` green (151 specs, 87 features, 143 browser examples) after retry of intermittent slash-command race; gate PASS. Next: finish prototype not-found screen and real Back/Forward browser assertion (currently the browser spec uses simulated popstate); resume at `prototypes/screens.cljs:8` and `spec-browser/isaac/lido/ui/app_spec.cljs:43`, re-run `bb ci` and gate, then complete bean. No bean branch remains because first landing was already pushed.
