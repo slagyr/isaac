@@ -1,13 +1,13 @@
 ---
 # isaac-1pu6
 title: 'isaac-agent: reading a session never invents its time or origin'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
     - sessions
 created_at: 2026-12-08T16:32:24Z
-updated_at: 2026-12-08T16:32:58Z
+updated_at: 2026-12-08T16:45:48Z
 ---
 
 ## Why
