@@ -1,7 +1,7 @@
 ---
 # isaac-t4nt
 title: 'isaac-agent: the dispatcher keeps short prompts that need tools off the cheapest models'
-status: draft
+status: todo
 type: feature
 priority: normal
 tags:
@@ -64,3 +64,6 @@ The `messages[0].content` row reads the dispatcher's system message. The scenari
 
 - isaac-fzmy has landed. Runs after isaac-argj, which edits the same string and the same feature file.
 - The dispatcher sees one prompt and no transcript, so it cannot tell what "Sounds good." approves. This sentence makes it err toward the stronger model. Giving the dispatcher the last assistant message would fix it properly and is a separate decision.
+
+feature-baseline: isaac-agent 1e8d173ba76992fe5571520a058e4ddb187b69a2
+feature-blob: isaac-agent features/bridge/dispatch.feature f407a54d38661a78222c24d9b6e253a4d397d06e 171
