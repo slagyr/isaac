@@ -71,7 +71,7 @@ Every other step is already in use.
 
 ## Worker checkpoint (2026-12-08)
 
-Done: System One request/choice path, Grover simulation, two feature steps, manifest fields and role validation; four acceptance scenarios green in focused `bb features features/bridge/dispatch_system_one.feature`. Initial implementation committed as 26d8997 on bean/isaac-41bl. Next: focused specs currently red (NullPointerException in new unit examples after parsing fix); resume at `isaac-agent/spec/isaac/agent/bridge/dispatch_spec.clj:333`, repair fixture and assertions, run specs and full `bb ci`, update handbook, gate and land. No claim of green unit tests yet.
+Done: System One request/choice path, Grover simulation, two feature steps, manifest fields, role validation, specs and handbook. Initial implementation was committed as 26d8997 on bean/isaac-41bl; subsequent repairs resolved the temporary red focused specs. Four acceptance scenarios and the complete `bb ci` suite passed; landed below. No further work pending.
 
 ## Landed on main (2026-12-08)
 
