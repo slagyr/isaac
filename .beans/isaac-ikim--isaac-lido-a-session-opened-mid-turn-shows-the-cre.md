@@ -1,13 +1,13 @@
 ---
 # isaac-ikim
 title: 'isaac-lido: a session opened mid-turn shows the crew working'
-status: in-progress
+status: todo
 type: bug
 priority: normal
 tags:
     - lido
 created_at: 2026-12-08T14:45:22Z
-updated_at: 2026-12-08T14:46:21Z
+updated_at: 2026-12-09T23:30:17Z
 ---
 
 ## Why
@@ -43,3 +43,10 @@ The frozen server scenario `features/busy_on_open.feature:15` cannot honestly pa
 
 feature-baseline: isaac-lido 196268d9aedf9c0e5f3a53568ef167769f8b8e3d
 feature-blob: isaac-lido features/busy_on_open.feature 520ff37af122bd759ccdc9a5bf2989394025ef0b
+
+feature-baseline: isaac-lido 3013d09793f4b3407d1463de8c13c1c9aafaa593
+feature-blob: isaac-lido features/busy_on_open.feature a23d82bd6872666ac47a035c01b089f2b6c81489
+
+## Planner note (2026-12-09)
+
+Rebaselined: the server scenario now opens the Lido event stream (which configures the test model), per the conflict above. The page scenario's working line is now `span.status-crew` "Cordelia is working" (Lido 0.1.21 retired the rotating phrases). Rebase `bean/isaac-ikim` onto main, then resume.
