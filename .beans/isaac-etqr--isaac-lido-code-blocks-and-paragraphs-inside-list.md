@@ -1,13 +1,13 @@
 ---
 # isaac-etqr
 title: 'isaac-lido: code blocks and paragraphs inside list items'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
     - lido
 created_at: 2026-12-09T14:47:53Z
-updated_at: 2026-12-09T16:50:36Z
+updated_at: 2026-12-09T16:54:03Z
 ---
 
 ## Why
