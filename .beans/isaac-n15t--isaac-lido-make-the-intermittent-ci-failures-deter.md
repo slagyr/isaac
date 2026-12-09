@@ -1,14 +1,13 @@
 ---
 # isaac-n15t
 title: 'isaac-lido: make the intermittent CI failures deterministic'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - lido
-    - unverified
 created_at: 2026-12-09T14:47:53Z
-updated_at: 2026-12-09T16:54:57Z
+updated_at: 2026-12-09T17:06:31Z
 ---
 
 ## Why
@@ -40,3 +39,15 @@ Seen failing intermittently:
 - On isaac-lido `bean/isaac-n15t` at 5ef2bb2: slash and ordinary dispatch assertions await their own charge by `:input` using 2-second promise deadlines, independent of thread arrival order. The session-search spec now also waits for its dispatched turn before leaving the thread-local stub, removing the uncaught background exception on teardown.
 - Browser loaded snapshot waits for both crews and sessions. Before changing flows (opening, creating, capturing history, rejection), the harness invalidates the prior stream generation, cancels its retry and reader; no late stream callback can reload a later flow. The scroll layout assertions were reviewed: they use local, fresh DOM nodes and synchronous geometry/scroll events; the pre-existing 1px history rounding tolerance remains unchanged.
 - `bb ci` passed 10 consecutive local runs (logs `/tmp/isaac-n15t-ci-1.log` through `-10.log`). `bb bean-gate verify isaac-n15t` exited 2: no feature baseline. Five workflow_dispatch runs on *main* must happen after the verifier lands the implementation; no main CI run ids yet.
+
+
+
+## Verification (2026-12-09)
+
+PASS: rebased work tree 4483eff against origin/main 29e19c2, no feature-file edits or @wip changes in the bean commit. Verified deadline-based per-input dispatch assertions, crews-and-sessions snapshot, stream generation/retry/reader invalidation between browser flows, and unchanged scroll assertions/tolerance. Fresh bb ci passed 10 consecutive local runs (verifier logs /tmp/isaac-n15t-review-ci-1.log through -10.log); the expected ghost-widget 404 diagnostic is asserted by the existing browser spec.
+
+CI Tests: five consecutive successful workflow_dispatch runs on main SHA 1403beba241bad7e9ccc91e698ed168681ba4e15: 48356058612, 48356363794, 48356616203, 48356910169, 48357174237.
+
+## Landed on main (2026-12-09)
+
+main-sha: isaac-lido 1403beba241bad7e9ccc91e698ed168681ba4e15
