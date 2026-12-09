@@ -1,11 +1,11 @@
 ---
 # isaac-3v0u
 title: System One dispatcher does not speak the real System One wire format; every dispatch falls back
-status: todo
+status: in-progress
 type: bug
 priority: high
 created_at: 2026-12-09T22:23:14Z
-updated_at: 2026-12-09T22:28:09Z
+updated_at: 2026-12-09T22:28:47Z
 ---
 
 ## What happens
