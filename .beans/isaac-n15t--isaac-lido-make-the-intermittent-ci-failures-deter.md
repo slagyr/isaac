@@ -6,8 +6,9 @@ type: task
 priority: normal
 tags:
     - lido
+    - unverified
 created_at: 2026-12-09T14:47:53Z
-updated_at: 2026-12-09T16:50:41Z
+updated_at: 2026-12-09T16:54:57Z
 ---
 
 ## Why
@@ -32,3 +33,10 @@ Seen failing intermittently:
 - [ ] The four causes above are fixed as designed (or a better fix, with the reason in the bean).
 - [ ] `bb ci` passes 10 times in a row locally (`for i in $(seq 10); do bb ci || break; done`).
 - [ ] CI passes 5 consecutive `workflow_dispatch` runs on main (`gh workflow run "CI Tests"`), with the run ids in the bean.
+
+
+## Implementation notes (2026-12-09)
+
+- On isaac-lido `bean/isaac-n15t` at 5ef2bb2: slash and ordinary dispatch assertions await their own charge by `:input` using 2-second promise deadlines, independent of thread arrival order. The session-search spec now also waits for its dispatched turn before leaving the thread-local stub, removing the uncaught background exception on teardown.
+- Browser loaded snapshot waits for both crews and sessions. Before changing flows (opening, creating, capturing history, rejection), the harness invalidates the prior stream generation, cancels its retry and reader; no late stream callback can reload a later flow. The scroll layout assertions were reviewed: they use local, fresh DOM nodes and synchronous geometry/scroll events; the pre-existing 1px history rounding tolerance remains unchanged.
+- `bb ci` passed 10 consecutive local runs (logs `/tmp/isaac-n15t-ci-1.log` through `-10.log`). `bb bean-gate verify isaac-n15t` exited 2: no feature baseline. Five workflow_dispatch runs on *main* must happen after the verifier lands the implementation; no main CI run ids yet.
