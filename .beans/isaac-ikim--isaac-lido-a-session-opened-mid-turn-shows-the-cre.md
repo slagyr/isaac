@@ -1,13 +1,13 @@
 ---
 # isaac-ikim
 title: 'isaac-lido: a session opened mid-turn shows the crew working'
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
     - lido
 created_at: 2026-12-08T14:45:22Z
-updated_at: 2026-12-09T23:30:17Z
+updated_at: 2026-12-09T23:31:30Z
 ---
 
 ## Why
