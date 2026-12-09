@@ -39,3 +39,13 @@ Follows isaac-3v0u. The planner will repeat the live check against a real decisi
 
 feature-baseline: isaac-agent cfcb7c8bd43c568b3391e8e49c3551bce516a887
 feature-blob: isaac-agent features/bridge/dispatch_system_one.feature 68901bbb90543e6bd6966fd348b26c718a7bb910
+
+## Implementation notes (2026-12-09)
+
+- Chosen probability resolves both string and keyword option keys; the simulated System One HTTP path serializes and parses the stub answer using the real HTTP client's JSON settings.
+- Removed only `@wip` from the feature; six System One scenarios pass (13 assertions). Unit specs cover parsed option keys and routing probability.
+- `bb ci`: 2210 specs, 0 failures, 4642 assertions; 1029 features, 0 failures, 2571 assertions, 1 pre-existing pending. Gate PASS on bean branch and on squash commit.
+
+## Landed on main (2026-12-09)
+
+main-sha: isaac-agent 30f43cbc705820d9c0b0204d4d6803956cba6375
