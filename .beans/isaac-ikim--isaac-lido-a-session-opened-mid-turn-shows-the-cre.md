@@ -1,13 +1,13 @@
 ---
 # isaac-ikim
 title: 'isaac-lido: a session opened mid-turn shows the crew working'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
     - lido
 created_at: 2026-12-08T14:45:22Z
-updated_at: 2026-12-09T23:38:25Z
+updated_at: 2026-12-09T23:40:08Z
 ---
 
 ## Why
@@ -67,3 +67,9 @@ At `origin/bean/isaac-ikim` 334a79b, `bb ci` passed (194 specs, 186 browser spec
 ## Planner note (2026-12-09, landing)
 
 Authorized: land without rebasing. Main has not moved since the merge (origin/main is still 3013d09, the branch's merge base), so squash the branch tip onto main: `git checkout -B land origin/main && git merge --squash origin/bean/isaac-ikim && git commit`, re-run `bb ci` and the gate on that commit, push to main, then record `main-sha:` and complete as usual.
+
+## Landed on main (2026-12-09)
+
+`bb ci` green on squash commit (194 specs, 105 features, 186 browser specs); `bb bean-gate verify isaac-ikim --dir isaac-lido=../isaac-lido-isaac-ikim` PASS on that commit.
+
+main-sha: isaac-lido b1eb488518042b66892b6817bab697f5b8a8be67
