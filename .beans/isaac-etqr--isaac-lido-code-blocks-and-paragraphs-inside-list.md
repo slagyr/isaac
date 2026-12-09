@@ -30,3 +30,9 @@ Micah, 2026-12-09, while checking a reply in Lido: a fenced code block inside a 
 
 feature-baseline: isaac-lido 2624259cad196e9b98f103f8f3ccd5fa51f861d5
 feature-blob: isaac-lido features/replies.feature 7909d644b365d6c10d6125c26f5d8ed8090fe979
+
+## Landed on main (2026-12-09)
+
+main-sha: isaac-lido 29e19c2da8d667deda275da2d8eca53229cd17cd
+
+Implemented list-item fences, indented paragraphs and nested lists; enabled acceptance and added the Steps with code prototype. `bb ci` green (173 browser examples, 0 failures); `bb bean-gate verify isaac-etqr` PASS on main.
