@@ -1,11 +1,11 @@
 ---
 # isaac-3v0u
 title: System One dispatcher does not speak the real System One wire format; every dispatch falls back
-status: in-progress
+status: completed
 type: bug
 priority: high
 created_at: 2026-12-09T22:23:14Z
-updated_at: 2026-12-09T22:28:47Z
+updated_at: 2026-12-09T22:39:51Z
 ---
 
 ## What happens
@@ -63,3 +63,11 @@ Related: isaac-3oro (chat-model dispatcher sends effort to models that reject it
 
 feature-baseline: isaac-agent e78819db276f905e30f0e45e8b7ffa729037eec7
 feature-blob: isaac-agent features/bridge/dispatch_system_one.feature af8e6a00ba6876941c2a3f9cbbf08019a00e4bf0
+
+## Implementation (2026-12-09)
+
+System One questions use noul for yes/no; choice confidence is read from probabilities[choice], and noul > 0.5 protects no-tools routes. Grover rejects invalid question types, builds complete choice distributions from requested criteria, and supplies zero for unqueued noul answers. Three @wip tags removed. `bb ci` on rebased isaac-agent: 2208 specs / 1029 feature examples, zero failures (one pre-existing pending). `bb bean-gate verify isaac-3v0u --dir isaac-agent=../isaac-agent-3v0u-land`: PASS.
+
+## Landed on main (2026-12-09)
+
+main-sha: isaac-agent 69ff2f66f468862b4cc86134212eb8097c75488d
