@@ -1,5 +1,5 @@
 {:isaac.agent                {:coord {:git/url "https://github.com/slagyr/isaac-agent.git"
-                                      :git/sha "0b8130f26ced8860b2f93228adddea35dc741200"}
+                                      :git/sha "e534a3be850df64479c3213938aa22d35d0e3bd8"}
                               :desc  "Agent runtime — LLM dispatch, sessions, tools, bridge, and extension berths."}
  :isaac.dream                {:coord {:git/url "https://github.com/slagyr/isaac-dream.git"
                                       :git/sha "59aebd0295ff6b1f95b9ef0bea924ae09a27c05e"}
