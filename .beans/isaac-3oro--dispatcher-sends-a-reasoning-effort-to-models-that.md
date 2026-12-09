@@ -44,3 +44,9 @@ Found by Micah's planner session while checking dispatch after the 0.1.104 deplo
 
 feature-baseline: isaac-agent f2fccc11e6e616f962db05a24b729db5ff4e4ca6
 feature-blob: isaac-agent features/bridge/dispatch_effort.feature df1a519460d08142cbff55d235b6f9624df0bbb1
+
+## Landed on main (2026-12-09)
+
+Dispatcher effort now uses the same model-config capability check as an ordinary turn. Provider failures preserve their message in the fallback log. `bb ci`: 2203 specs and 1026 feature examples, zero failures (one unrelated pending). Bean gate passed on the landed tree.
+
+main-sha: isaac-agent f04b28a1dfbde63da0b45775c61c8a99dbeed7b8
