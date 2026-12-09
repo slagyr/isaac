@@ -1,11 +1,11 @@
 ---
 # isaac-3oro
 title: Dispatcher sends a reasoning effort to models that do not accept one; every dispatch falls back
-status: draft
+status: todo
 type: bug
 priority: high
 created_at: 2026-12-09T22:04:59Z
-updated_at: 2026-12-09T22:04:59Z
+updated_at: 2026-12-09T22:19:44Z
 ---
 
 ## What happens
@@ -20,12 +20,27 @@ Seen on skiff on 2026-12-09: both dispatched turns after the upgrade fell back t
 
 The dispatcher asks for low effort only when the dispatcher model accepts an effort setting. A model with `:allows-effort false` gets a request with no reasoning block, as an ordinary turn on that model does.
 
+## Scenarios
+
+In isaac-agent, `features/bridge/dispatch_effort.feature`:
+
+| Scenario | State |
+| --- | --- |
+| a dispatcher model that accepts effort is asked for the lowest | passes today; must keep passing |
+| a dispatcher model with allows-effort false is sent no effort | @wip |
+| the fallback line carries the provider's message | @wip |
+
+No new steps: every step is already defined.
+
 ## Acceptance
 
-- [ ] A scenario: a dispatcher model with `:allows-effort false` on a Responses-API provider routes a turn, and the request carries no reasoning setting.
-- [ ] A scenario or spec: a dispatcher model that accepts effort is still asked for the lowest effort.
-- [ ] The fallback log line carries the provider's error message, not only `:api-error`, so the cause can be read from the log.
+- [ ] The two @wip scenarios in `features/bridge/dispatch_effort.feature` pass with the tag removed.
+- [ ] The first scenario in that file still passes.
+- [ ] The dispatcher decides whether to send effort the way an ordinary turn does (`:allows-effort` on the model config), not with a rule of its own.
 
 ## Notes
 
 Found by Micah's planner session while checking dispatch after the 0.1.104 deploy. Related: isaac-kw08 (CLI and queued turns skip the dispatcher), which is why the deploy rehearsal did not catch this.
+
+feature-baseline: isaac-agent f2fccc11e6e616f962db05a24b729db5ff4e4ca6
+feature-blob: isaac-agent features/bridge/dispatch_effort.feature df1a519460d08142cbff55d235b6f9624df0bbb1
