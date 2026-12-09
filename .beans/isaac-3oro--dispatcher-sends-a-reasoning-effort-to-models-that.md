@@ -1,11 +1,11 @@
 ---
 # isaac-3oro
 title: Dispatcher sends a reasoning effort to models that do not accept one; every dispatch falls back
-status: todo
+status: in-progress
 type: bug
 priority: high
 created_at: 2026-12-09T22:04:59Z
-updated_at: 2026-12-09T22:19:44Z
+updated_at: 2026-12-09T22:20:29Z
 ---
 
 ## What happens
