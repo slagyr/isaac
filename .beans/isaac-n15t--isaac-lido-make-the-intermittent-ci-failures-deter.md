@@ -1,12 +1,13 @@
 ---
 # isaac-n15t
 title: 'isaac-lido: make the intermittent CI failures deterministic'
-status: todo
+status: in-progress
 type: task
+priority: normal
 tags:
     - lido
 created_at: 2026-12-09T14:47:53Z
-updated_at: 2026-12-09T14:47:53Z
+updated_at: 2026-12-09T16:50:41Z
 ---
 
 ## Why
