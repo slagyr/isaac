@@ -1,11 +1,11 @@
 ---
 # isaac-3v0u
 title: System One dispatcher does not speak the real System One wire format; every dispatch falls back
-status: draft
+status: todo
 type: bug
 priority: high
 created_at: 2026-12-09T22:23:14Z
-updated_at: 2026-12-09T22:23:14Z
+updated_at: 2026-12-09T22:28:09Z
 ---
 
 ## What happens
@@ -26,12 +26,40 @@ The stub (`llm/api/grover.clj`) hands back whatever the scenario queued, in the 
 - A `noul` answer above 0.5 counts as yes for the tool and go-ahead guards.
 - The Grover stub answers in the real shape, and rejects a question type that is not `choice`, `noul` or `score`, so a scenario fails where the real endpoint would.
 
+## Scenarios
+
+In isaac-agent, `features/bridge/dispatch_system_one.feature`:
+
+| Scenario | State |
+| --- | --- |
+| a System One dispatcher picks the model from typed questions | @wip: now asserts the two yes/no questions go out as `noul` |
+| a request that needs tools is not handed to a model tagged no-tools | @wip, new |
+| the same request with no need for tools goes to the no-tools model | @wip, new |
+| the other three scenarios | unchanged text; must pass against the stub's real answer shape |
+
+## Steps
+
+| Step | Change |
+| --- | --- |
+| **`the following System One answers are queued:`** | **Changed, approved by Micah 2026-12-09.** Columns are `question`, `choice`, `probability` and an optional `noul`. A choice row queues the option chosen and its probability. A noul row (blank `choice` and `probability`) queues the probability of yes. Tables without a `noul` column stay valid. |
+| `the System One request matches:` | unchanged |
+
+The Grover stub builds the real answer from the queued rows and the request it receives:
+
+- choice question: `{type: "choice", choice, probabilities: {<every option in the request's criteria>: n}, confidence}`, the chosen option holding the queued probability and the other options sharing the rest;
+- noul question: `{type: "noul", noul: n}`; a noul question with no queued row answers 0;
+- a question whose type is not `choice`, `noul` or `score` is refused with the real endpoint's error (`question "<name>": type must be choice, noul, or score`), which the dispatcher treats like any provider error.
+
 ## Acceptance
 
-Draft: scenarios not written yet. They need the queued System One answers in the real shape, which changes what the step `the following System One answers are queued:` builds. That step change needs Micah's approval.
-
-- [ ] One live check, run once by the verifier where a decision model is served: a dispatched turn logs `:dispatch/routed` with a probability.
+- [ ] The three @wip scenarios in `features/bridge/dispatch_system_one.feature` pass with the tag removed.
+- [ ] The other three scenarios in that file pass with the stub answering in the real shape described under Steps.
+- [ ] The dispatcher reads a choice answer's probability as `probabilities[choice]`, and counts a `noul` answer above 0.5 as yes for the tool and go-ahead guards.
+- [ ] The stub refuses an unknown question type as described under Steps (a unit spec is enough).
 
 ## Notes
 
 Related: isaac-3oro (chat-model dispatcher sends effort to models that reject it), isaac-kw08 (CLI turns skip the dispatcher, so neither fault shows in a command-line rehearsal).
+
+feature-baseline: isaac-agent e78819db276f905e30f0e45e8b7ffa729037eec7
+feature-blob: isaac-agent features/bridge/dispatch_system_one.feature af8e6a00ba6876941c2a3f9cbbf08019a00e4bf0
