@@ -1,11 +1,11 @@
 ---
 # isaac-rv20
 title: System One dispatcher looks up the chosen option's probability with the wrong key type; every real dispatch is low-confidence
-status: in-progress
+status: completed
 type: bug
 priority: high
 created_at: 2026-12-09T22:41:34Z
-updated_at: 2026-12-09T22:42:21Z
+updated_at: 2026-12-09T22:53:09Z
 ---
 
 ## What happens
