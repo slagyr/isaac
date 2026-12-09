@@ -59,3 +59,7 @@ Rebase of origin/bean/isaac-ikim (2424ec3) onto isaac-lido origin/main (3013d09)
 ## Planner note (2026-12-09, merge)
 
 Merged isaac-lido main into `bean/isaac-ikim` (no rebase, branch history kept): the `open-session` conflict keeps both `:subagents` and `:busy`. The busy scenario's held turn leaked into the idle scenario through the process-wide in-flight registry, so `feature_bootstrap` now resets it when scenarios seed sessions. The reopen browser spec now reads `.thinking .status-crew` ("Cordelia is working"). `bb ci` is green on the branch at its head. Resume: run the gate and land (squash).
+
+## Landing rebase conflict (2026-12-09)
+
+At `origin/bean/isaac-ikim` 334a79b, `bb ci` passed (194 specs, 186 browser specs; features green) and `bb bean-gate verify isaac-ikim --dir isaac-lido=../isaac-lido-isaac-ikim` passed. Required landing `git rebase origin/main` in isaac-lido failed replaying 2424ec3 with `CONFLICT (content): Merge conflict in src/isaac/lido/sessions.clj`. Rebase aborted; branch remains at 334a79b. This branch already merged main at e37357e and has a clean merge base at 3013d09; the conflict is from replaying its pre-merge commit. Landing protocol requires stopping, not resolving the rebase blind. Planner: authorize landing this already-merged branch without rebasing, or provide a linearized branch; then rerun CI and gate and squash.
