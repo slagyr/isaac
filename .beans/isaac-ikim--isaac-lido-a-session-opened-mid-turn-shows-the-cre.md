@@ -7,7 +7,7 @@ priority: normal
 tags:
     - lido
 created_at: 2026-12-08T14:45:22Z
-updated_at: 2026-12-09T23:31:30Z
+updated_at: 2026-12-09T23:32:12Z
 ---
 
 ## Why
@@ -50,3 +50,8 @@ feature-blob: isaac-lido features/busy_on_open.feature a23d82bd6872666ac47a035c0
 ## Planner note (2026-12-09)
 
 Rebaselined: the server scenario now opens the Lido event stream (which configures the test model), per the conflict above. The page scenario's working line is now `span.status-crew` "Cordelia is working" (Lido 0.1.21 retired the rotating phrases). Rebase `bean/isaac-ikim` onto main, then resume.
+
+
+## Merge conflict (2026-12-09)
+
+Rebase of origin/bean/isaac-ikim (2424ec3) onto isaac-lido origin/main (3013d09) stopped at a content conflict in src/isaac/lido/sessions.clj. Rebase aborted; branch preserved at 2424ec3. Planner: reconcile the overlapping session endpoint changes on main with the bean implementation, then hand back for bb ci and gate.
