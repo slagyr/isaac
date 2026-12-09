@@ -7,7 +7,7 @@ priority: normal
 tags:
     - lido
 created_at: 2026-12-08T14:45:22Z
-updated_at: 2026-12-09T23:32:12Z
+updated_at: 2026-12-09T23:35:33Z
 ---
 
 ## Why
@@ -55,3 +55,7 @@ Rebaselined: the server scenario now opens the Lido event stream (which configur
 ## Merge conflict (2026-12-09)
 
 Rebase of origin/bean/isaac-ikim (2424ec3) onto isaac-lido origin/main (3013d09) stopped at a content conflict in src/isaac/lido/sessions.clj. Rebase aborted; branch preserved at 2424ec3. Planner: reconcile the overlapping session endpoint changes on main with the bean implementation, then hand back for bb ci and gate.
+
+## Planner note (2026-12-09, merge)
+
+Merged isaac-lido main into `bean/isaac-ikim` (no rebase, branch history kept): the `open-session` conflict keeps both `:subagents` and `:busy`. The busy scenario's held turn leaked into the idle scenario through the process-wide in-flight registry, so `feature_bootstrap` now resets it when scenarios seed sessions. The reopen browser spec now reads `.thinking .status-crew` ("Cordelia is working"). `bb ci` is green on the branch at its head. Resume: run the gate and land (squash).
