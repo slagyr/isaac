@@ -1,10 +1,11 @@
 ---
 # isaac-2asq
 title: 'isaac-lido: sub-agents under the composer'
-status: todo
+status: in-progress
 type: feature
+priority: normal
 created_at: 2026-12-09T21:47:18Z
-updated_at: 2026-12-09T21:47:18Z
+updated_at: 2026-12-09T21:48:40Z
 ---
 
 When a crew spawns sub-agents during a turn, Lido shows nothing until their results come back. The reader wants to see them: a little bot per sub-agent under the composer, spinning while it works, that opens the sub-agent's session when clicked.
