@@ -39,3 +39,9 @@ feature-blob: isaac-lido features/subagents.feature 38bbfcf7ae2e38c43f0122850d92
 
 Done: child API view/labels/status, live observer stream, pane chips/open action, fixture support, browser and unit coverage; removed @wip and prototype Proposal marks. `bb ci` green (183 specs, 3 targeted features, 175 browser specs), implementation committed f2c072a on bean/isaac-2asq.
 Next: refine pane placement for full grids and preserve parent pane while focus is on another pane; resume at `isaac-lido/src/isaac/lido/ui/actions.cljc:317`. Then rerun bb ci and bean gate.
+
+## Landed on main (2026-12-09)
+
+main-sha: isaac-lido 323401d8262e30efad120540e95b009fbe755e12
+
+Acceptance: `bb ci` passed after rebase (186 native specs, JVM features, 180 browser specs); `bb bean-gate verify isaac-2asq` passed against main squash. Child session metadata is loaded on GET, observer events update the composer chip, and clicking places the child in a neighboring pane. The browser spec exercises the spinner and click.
