@@ -1,5 +1,5 @@
 {:isaac.agent                {:coord {:git/url "https://github.com/slagyr/isaac-agent.git"
-                                      :git/sha "e534a3be850df64479c3213938aa22d35d0e3bd8"}
+                                      :git/sha "a40edf4d0de98f3b9435d65ef5d369848afcc525"}
                               :desc  "Agent runtime — LLM dispatch, sessions, tools, bridge, and extension berths."}
  :isaac.dream                {:coord {:git/url "https://github.com/slagyr/isaac-dream.git"
                                       :git/sha "59aebd0295ff6b1f95b9ef0bea924ae09a27c05e"}
@@ -8,7 +8,7 @@
                                       :git/sha "af6194451859845af44bf44873721b4960e1ea83"}
                               :desc  "Named contacts — resolve handles across comms to one person."}
  :isaac.session.episodes     {:coord {:git/url "https://github.com/slagyr/isaac-episodes.git"
-                                      :git/sha "4f91100230a95f2047b50cb2eb2838211fcada51"}
+                                      :git/sha "9582065b6021ab8ce18032620557054c7b1c8d67"}
                               :desc  "Episodic memory — episode lifecycle, recall, embedding, and idle sealing."}
  :isaac.provider.claude-code {:coord {:git/url "https://github.com/slagyr/isaac-claude-code.git"
                                       :git/sha "9df71afea0e0f42d60657ba5a812ca5fcbe25486"}
@@ -62,5 +62,5 @@
                                       :git/sha "46f0b0dbcc5bd5350e4886dcefe351d63d64804b"}
                               :desc  "Isaac's operating handbook (POH) — handbook__read surfaces installed modules' handbook chapters to a crew; handbook__configure changes config through the same tool."}
  :isaac.lido                 {:coord {:git/url "https://github.com/slagyr/isaac-lido.git"
-                                      :git/sha "6870d9b77f198e70d23ef4188b8d5a8fd1d2526b"}
+                                      :git/sha "35a3f17da9cefec03d787fb00134198e65f97caa"}
                               :desc  "Lido — Isaac's web interface: browse and open every session, talk with a crew, live event stream, widgets."}}
