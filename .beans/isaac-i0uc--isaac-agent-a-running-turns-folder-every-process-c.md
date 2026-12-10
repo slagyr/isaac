@@ -1,13 +1,11 @@
 ---
 # isaac-i0uc
 title: 'isaac-agent: a running-turns folder every process can read'
-status: in-progress
+status: completed
 type: task
 priority: normal
-tags:
-    - unverified
 created_at: 2026-12-10T14:55:35Z
-updated_at: 2026-12-10T16:17:06Z
+updated_at: 2026-12-10T16:24:48Z
 blocked_by:
     - isaac-yk6s
 ---
@@ -47,3 +45,12 @@ Blocked by isaac-yk6s (same store code).
 ## Work checkpoint (2026-12-10)
 
 Done: isaac-agent `bean/isaac-i0uc` at 9d333a5 pushed. Exclusive per-turn `.running` records, owner pid/host/turn-id checks, boot pruning alongside marker resume, one directory read for CLI filtering and badge (2,000-session fixture), owner-aware cancel, and specs for end, failure, cancellation, suspension and cross-store visibility. Full `bb ci` green: 2354 specs / 5166 assertions; 1035 features / 2588 assertions (one unrelated pending). isaac-lido `bean/isaac-i0uc` at 63d5d18 pushed: busy state and fresh store agree on one running fixture; full `bb ci` green: 196 specs / 725 assertions; 105 features / 290 assertions; 187 browser examples / 516 assertions. Focused Lido spec against the agent worktree: 25 examples / 91 assertions green. `bb bean-gate verify isaac-i0uc` exits 2, no feature-baseline (ungated), so the bean stays in-progress with unverified tag for reviewer. Next: verifier reviews agent + Lido branches, lands upstream agent first, and checks Lido's pinned-agent compatibility before landing its branch; resume review from `src/isaac/agent/session/store/running.clj:42`, `src/isaac/agent/session/cli.clj:338` and `spec/isaac/lido/sessions_spec.clj:41`.
+
+
+
+## Landed on main (2026-12-10)
+
+main-sha: isaac-agent 9f32113575ace5b41b68104f5fde7573eb8d30c9
+main-sha: isaac-lido f963fb8becb06d9a60aa47724b588bb96012fa37
+
+Verification: clean review worktrees; agent bb ci: 2354 specs/5166 assertions, 1035 features/2588 assertions, 0 failures (1 pre-existing pending). Lido bb ci after repinning landed agent: 196 specs/725 assertions, 105 features/290 assertions, 187 browser examples/516 assertions, 0 failures. Lido widget ghost fixture emits expected HTTP 404 during test. No feature files changed. Both downstream agent pins now name landed origin/main SHA.
