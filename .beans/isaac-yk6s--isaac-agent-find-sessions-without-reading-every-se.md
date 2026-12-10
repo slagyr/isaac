@@ -38,3 +38,8 @@ Finding a session must never read every session on disk. On 2026-12-10, after is
 ## Ungated
 
 A performance change with unchanged behavior: the specs are the contract, and verification is by reviewer.
+
+## Work checkpoint (2026-12-10)
+
+Done: `bean/isaac-yk6s` c05bcd9 pushed in isaac-agent. `locate-session` probes crew paths without scans, index cached by mtime/size with writer updates; list, markers and memory hydration use the index; explicit `sessions repair-index` added. Focused impl-common, sidecar implementation and CLI specs green.
+Next: add a real 2,000-session sidecar-list benchmark with index read spy at `spec/isaac/agent/session/store/sidecar_impl_spec.clj:217`, and no-scan caller lint; run JVM specs and `bb ci`, address failures. CLI repair spec currently green at `spec/isaac/agent/session/cli_spec.clj:35`.
