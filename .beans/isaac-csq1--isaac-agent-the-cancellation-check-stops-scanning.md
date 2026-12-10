@@ -1,10 +1,11 @@
 ---
 # isaac-csq1
 title: 'isaac-agent: the cancellation check stops scanning every session folder'
-status: todo
+status: in-progress
 type: bug
+priority: normal
 created_at: 2026-12-10T04:37:19Z
-updated_at: 2026-12-10T04:37:19Z
+updated_at: 2026-12-10T05:40:27Z
 ---
 
 `isaac.agent.llm.http/cancellable-call` checks `bridge/cancelled?` every 50 ms while a model call streams. When there is no real session key, each check scans every session folder and reads its `session.edn`. The episode worker's segmentation calls do exactly that. On 2026-12-10 one segmentation thread had used 10 minutes of CPU in 3 hours scanning about 6,000 session folders, 20 times a second.
