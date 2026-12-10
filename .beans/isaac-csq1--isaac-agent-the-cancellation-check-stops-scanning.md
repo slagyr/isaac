@@ -4,10 +4,8 @@ title: 'isaac-agent: the cancellation check stops scanning every session folder'
 status: in-progress
 type: bug
 priority: normal
-tags:
-    - unverified
 created_at: 2026-12-10T04:37:19Z
-updated_at: 2026-12-10T05:48:01Z
+updated_at: 2026-12-10T05:53:45Z
 ---
 
 `isaac.agent.llm.http/cancellable-call` checks `bridge/cancelled?` every 50 ms while a model call streams. When there is no real session key, each check scans every session folder and reads its `session.edn`. The episode worker's segmentation calls do exactly that. On 2026-12-10 one segmentation thread had used 10 minutes of CPU in 3 hours scanning about 6,000 session folders, 20 times a second.
@@ -43,3 +41,14 @@ A performance fix with unchanged cancel behavior: the specs are the contract, an
 isaac-agent branch `bean/isaac-csq1`, commit `ef99c78`: cancellation polling uses index-only marker lookup (no directory scan for nil, blank, or unknown keys); regular session lookup throttles negative scans per filesystem/root/id to one every 5 seconds. Episode segmentation already omits `:session-key`, so it explicitly has no session to cancel; the nil-key poll now skips the store. In-memory cancellation still takes the existing 50 ms polling path; remote disk cancellation remains available for indexed sessions.
 
 TDD: cancellation directory-scan spy failed before fix and passed after; repeated unknown lookup failed at 40 scans and passed at one; 2 s HTTP call with unknown key and prompt in-memory cancel specs pass. `bb ci`: 2229 specs, 0 failures; 1029 feature examples, 0 failures, 1 pre-existing pending. `bb bean-gate verify isaac-csq1`: exit 2, no feature-baseline. Implementation remains on branch for reviewer.
+
+
+
+## Verification failed (2026-12-09)
+
+HEAD: isaac-agent ef99c78fc292635e6bd4effdb43fe4049aefcd45 (bean/isaac-csq1); isaac 1eed2b22d6350ade10c2ce6634f9375ebdeaea75.
+Working tree: clean in isolated isaac-agent review worktree and isaac beans checkout; shared isaac-agent checkout has a pre-existing modification to features/turn/turn_queue.feature and was not used.
+
+Blocking test-quality smell: new scan-for-session in src/isaac/agent/session/store/impl_common.clj:439 reads System/currentTimeMillis directly without an injectable clock; the new spec in spec/isaac/agent/session/store/impl_common_spec.clj:136-146 only asserts immediate consecutive misses, and cannot exercise expiry/retry after five seconds deterministically. This is the verify command Pass A hidden-time-dependence pattern with no inline justification or bean ## Exceptions. Inject time or document a justified exception; cover expiry/retry (and ideally successful recovery after a miss).
+
+Evidence: bb ci on ef99c78 exit 0 (2229 specs, 0 failures; 1029 features, 0 failures, 1 pre-existing pending). No feature files in implementation diff; new tests have assertions. No implementation was landed on main because verification failed. Full suite output includes existing structured logs and CLI greeting; no new stray println identified in the implementation diff. Historical informational Thread/sleep matches: spec/isaac/agent/tool/registry_spec.clj:241, spec/isaac/agent/tool/tools_steps.clj:244,678, spec/isaac/agent/bridge/dispatch_spec.clj:87.
