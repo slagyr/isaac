@@ -17,7 +17,7 @@ Nine foundation catch sites put a raw exception message on the log event (`:erro
 
 ## Change
 
-Apply `experiments/foundation-landing-scoped/combined.patch` from the lab repo (`~/agents/zane-lab`, slagyr-side lab, pushed on main) alone on isaac-foundation `223c477d92518f2d1ef9de1b635cdcc58110813c`. SHA-256 `8c80d992f6a58b436588fdfb7036c44bd6ab0922568f53b3a66845462069df23`.
+Apply `experiments/foundation-landing-scoped/combined.patch` from the lab repo (`~/agents/zane-lab`, github.com/slagyr/zane-lab main) alone on isaac-foundation `223c477d92518f2d1ef9de1b635cdcc58110813c`. SHA-256 `8c80d992f6a58b436588fdfb7036c44bd6ab0922568f53b3a66845462069df23`.
 
 - New internal helper `log/site-ex-context`; public `ex-context` and the `ex` macro stay byte-for-byte the base.
 - Nine sites call it: `component/factory.clj:34`, `component/runtime.clj:78`, `component/supervisor.clj:96,120`, `config/configurator.clj:91`, `module/berths.clj:165`, `module/classpath.clj:72`, `module/lifecycle.clj:127,241`.

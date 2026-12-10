@@ -14,7 +14,7 @@ blocked_by:
 
 ## Problem
 
-Deployed isaac-agent `0b8130f26ced8860b2f93228adddea35dc741200` stores sessions under a slug but writes the weather-sweep turn marker under the display name. The lookup misses, no `turn.edn` is written, and a parked subagent turn is never resumed. The same tree swallows bulletin and final-delivery errors, drops resumed child cycle counts, logs raw exception messages, loses an ack to a cancellation race in dispatch (`bridge/dispatch_ack.feature:60` fails 7/40 on pristine 0b8130f, 0/40 patched), and lets child-turn writers race a claim. Three tests were silently never running.
+Deployed isaac-agent `0b8130f26ced8860b2f93228adddea35dc741200` stores sessions under a slug but writes the weather-sweep turn marker under the display name. The lookup misses, no `turn.edn` is written, and a parked subagent turn is never resumed. The same tree swallows bulletin and final-delivery errors, drops resumed child cycle counts, logs raw exception messages, loses an ack to a cancellation race in dispatch (`bridge/dispatch_ack.feature:60` fails 7/40 on pristine 0b8130f, 0/40 patched), and lets child-turn writers race a claim.
 
 ## Change
 
