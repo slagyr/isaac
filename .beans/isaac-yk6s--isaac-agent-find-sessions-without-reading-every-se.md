@@ -1,10 +1,11 @@
 ---
 # isaac-yk6s
 title: 'isaac-agent: find sessions without reading every session, and cache the session index'
-status: todo
+status: in-progress
 type: task
+priority: normal
 created_at: 2026-12-10T14:55:34Z
-updated_at: 2026-12-10T14:55:34Z
+updated_at: 2026-12-10T14:56:16Z
 ---
 
 Finding a session must never read every session on disk. On 2026-12-10, after isaac-ilfg made `sessions list` check each session's turn marker, `isaac sessions list --in-flight` ran for minutes on a store with about 6,000 sessions across 25 crews. The cause is in `isaac.agent.session.store.impl-common/locate-session` and what it calls.
