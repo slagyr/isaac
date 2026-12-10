@@ -1,13 +1,13 @@
 ---
 # isaac-qiva
 title: 'isaac-agent: land turn-writer safety, slug turn markers, dispatch-ack race fix and advisory delivery; bump foundation pin'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
     - agent
 created_at: 2026-12-10T04:46:22Z
-updated_at: 2026-12-10T05:56:04Z
+updated_at: 2026-12-10T14:19:12Z
 blocked_by:
     - isaac-rbwy
 ---
@@ -70,3 +70,9 @@ Next: run 40 repetitions of `bb features features/bridge/dispatch_ack.feature:60
 ## Landing conflict (2026-12-10)
 
 Acceptance green on `bean/isaac-qiva` a525a56: `bb ci` exits 0 (2324 specs, 1035 features with 1 unrelated pending), `bb bean-gate verify isaac-qiva --dir isaac-agent=../isaac-agent-qiva` exits 0, 40/40 `bb features features/bridge/dispatch_ack.feature:60` pass. During landing, agent `origin/main` advanced from d76d0cb to 39105608 (isaac-csq1). Squash into isolated `isaac-agent-qiva-land` from new main conflicted in `src/isaac/agent/session/store/memory.clj` at `get-turn-marker` / new `get-cancellation-marker` adjacent to qiva's session-id normalization. Aborted/reset landing worktree to origin/main; bean branch remains intact and pushed. Planner must resolve overlap/authorize integration per landing conflict protocol; no main push, no completion. Resume at `src/isaac/agent/session/store/memory.clj:526` after planner's decision.
+
+## Landed on main (2026-12-10)
+
+Resolved the planner-authorized csq1 overlap: both memory marker reads normalize the session slug, and the index-only sidecar cancellation poll now uses the slug. Added regression specs for named-session cancellation lookup in both stores. Rebasing on agent main a40edf4 passed `bb ci` (2332 specs, 1035 features, 0 failures; one unrelated pending); prior 40/40 dispatch-ack stress remains green. Gate passed against the squash commit.
+
+main-sha: isaac-agent b7289a1050bc9efbc90c424591b5890177042eeb
