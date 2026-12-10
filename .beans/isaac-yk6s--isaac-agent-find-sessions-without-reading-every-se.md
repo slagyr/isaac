@@ -4,8 +4,10 @@ title: 'isaac-agent: find sessions without reading every session, and cache the 
 status: in-progress
 type: task
 priority: normal
+tags:
+    - unverified
 created_at: 2026-12-10T14:55:34Z
-updated_at: 2026-12-10T14:56:16Z
+updated_at: 2026-12-10T15:18:33Z
 ---
 
 Finding a session must never read every session on disk. On 2026-12-10, after isaac-ilfg made `sessions list` check each session's turn marker, `isaac sessions list --in-flight` ran for minutes on a store with about 6,000 sessions across 25 crews. The cause is in `isaac.agent.session.store.impl-common/locate-session` and what it calls.
@@ -41,5 +43,4 @@ A performance change with unchanged behavior: the specs are the contract, and ve
 
 ## Work checkpoint (2026-12-10)
 
-Done: `bean/isaac-yk6s` at 6b33a18 pushed in isaac-agent. Indexed lookup probes one path, fallback probes crew paths, read-index cached by fs/path mtime+size, writes update cache. Bulk listing and marker checks use index, flat-layout reads remain compatible, `sessions repair-index` explicit. 2,000-session sidecar listing benchmark at `spec/isaac/agent/session/store/sidecar_impl_spec.clj:222` passes JVM; `bb ci` green (2336 specs, 1035 features, one existing pending). Focused index spec green (48 examples). Source grep shows only repair-index! calls scan-session-dirs.
-Next: gate exit 2 (ungated). Verify no further regressions and update `unverified` tag on isaac main, commit and push; resume at `spec/isaac/agent/session/store/impl_common_spec.clj:185` if index parse regression emerges.
+Done: `isaac-agent` branch `bean/isaac-yk6s` at b8cd699 pushed. Indexed lookups check one path; misses probe one path per crew, never scan sidecars. Index cache uses filesystem identity/path + mtime/size; writes refresh cache. Bulk lists and marker checks read index; explicit `sessions repair-index` rebuilds and drops deleted rows. Flat-layout compatibility retained. Tests: `bb ci` green (2337 specs / 5120 assertions; 1035 features / 2588 assertions, one pre-existing pending); JVM 2,000-session listing benchmark <1s at `spec/isaac/agent/session/store/sidecar_impl_spec.clj:222`; grep confirms `scan-session-dirs` has only `repair-index!` as caller. `bb bean-gate verify isaac-yk6s` exits 2: no feature-baseline (ungated). Ready for reviewer; status remains in-progress, tagged unverified. Resume from `spec/isaac/agent/session/store/impl_common_spec.clj:185` if an index regression is identified.
