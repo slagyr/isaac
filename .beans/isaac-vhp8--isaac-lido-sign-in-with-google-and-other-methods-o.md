@@ -12,14 +12,14 @@ updated_at: 2026-12-07T16:10:35Z
 
 ## Why
 
-Lido signs in with one pasted static token. Before Lido goes on Yop for Tonotop, Micah wants people to sign in with their Google accounts, see who is signed in, and know who said what in a chat. Lido should offer several sign-in methods at once (pasted token, Google, later another provider), chosen by config. A sign-in method used in several places (Lido, and later other doors) is defined once and referred to by name.
+Lido signs in with one pasted static token. Before Lido goes on skiff, Micah wants people to sign in with their Google accounts, see who is signed in, and know who said what in a chat. Lido should offer several sign-in methods at once (pasted token, Google, later another provider), chosen by config. A sign-in method used in several places (Lido, and later other doors) is defined once and referred to by name.
 
 Decisions (2026-12-07, Micah):
 - Lido config lists the sign-in methods it allows. There can be more than one.
 - A sign-in method is defined once and reused by name.
 - Every signed-in person has their own identity: Lido knows who is signed in and who is chatting.
 - An email allow-list is part of the sign-in method's config.
-- Google Cloud setup on Yop (Web OAuth client, JavaScript origin) happens when the module is installed there. Not part of this bean.
+- Google Cloud setup on skiff (Web OAuth client, JavaScript origin) happens when the module is installed there. Not part of this bean.
 
 ## What exists (deployed: isaac-http 1dfefc4, isaac-google e50b84f, isaac-lido c70dbf8)
 
@@ -34,24 +34,24 @@ Decisions (2026-12-07, Micah):
 ```clojure
 ;; config/http.edn
 {:auth {:identity
-        {:google-tonotop
+        {:google-harbor
          {:issuer    "https://accounts.google.com"
           :jwks      "https://www.googleapis.com/oauth2/v3/certs"
-          :audience  [:google :tonotop :oauth :web-client-id]   ; config ref
+          :audience  [:google :harbor :oauth :web-client-id]   ; config ref
           :claims    {:email_verified true
-                      :email #{"micah@tonotop.com" "…"}}         ; a set = any of (allow-list)
+                      :email #{"ada@harbor.test" "…"}}         ; a set = any of (allow-list)
           :principal {:name-claim :email                         ; one principal per person
                       :scopes #{:lido}}}}
         :principals {:micah-lido {:hash "sha256:…" :scopes #{:lido}}}}}
 ```
 
-(A domain rule instead of a list would be `:claims {:hd "tonotop.com"}`.)
+(A domain rule instead of a list would be `:claims {:hd "harbor.test"}`.)
 
 **Choose per door.** Lido lists the methods it offers:
 
 ```clojure
 ;; config/lido.edn (or :lido in isaac.edn)
-{:sign-in [:token :google-tonotop]}
+{:sign-in [:token :google-harbor]}
 ```
 
 - `:token`: the paste-a-token box (any `http.auth.principals` entry with the `:lido` scope).
@@ -59,7 +59,7 @@ Decisions (2026-12-07, Micah):
 - A request is accepted only if it was authenticated by one of the listed methods. A Google token that's valid for another door is refused here unless Lido lists that rule.
 
 **Per-person identity.**
-- isaac-http: `:principal {:name-claim :email}` names the principal from the verified token's claim (e.g. `micah@tonotop.com`), instead of one fixed name. Display name and picture come from the token's `name`/`picture` claims. The fixed `:name` form keeps working.
+- isaac-http: `:principal {:name-claim :email}` names the principal from the verified token's claim (e.g. `ada@harbor.test`), instead of one fixed name. Display name and picture come from the token's `name`/`picture` claims. The fixed `:name` form keeps working.
 - isaac-http: a set in `:claims` matches any member (the allow-list). Exact matching is unchanged for other values.
 - Lido shows who is signed in (user menu), and user messages in the transcript and audit log carry the principal who sent them.
 
@@ -75,7 +75,7 @@ Decisions (2026-12-07, Micah):
 
 ## Acceptance (draft, scenarios to be written)
 
-- [ ] Lido with `:sign-in [:token :google-tonotop]` accepts a pasted token and a valid Google ID token, and refuses a Google token whose email isn't on the list.
+- [ ] Lido with `:sign-in [:token :google-harbor]` accepts a pasted token and a valid Google ID token, and refuses a Google token whose email isn't on the list.
 - [ ] A rule not listed in Lido's `:sign-in` is refused at Lido even though the token is valid.
 - [ ] Two people signed in through the same Google rule appear as two principals, named by email, in Lido and in the request log.
 - [ ] `GET /lido/api/sign-in` is public and lists the enabled methods with the Google client ID.
