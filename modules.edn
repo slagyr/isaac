@@ -35,7 +35,7 @@
                                       :git/sha "c54989825c39462c23d7dcbf3c6f5217a32b01eb"}
                               :desc  "Event hooks and inbound webhook routing."}
  :isaac.tool.mcp             {:coord {:git/url "https://github.com/slagyr/isaac-mcp.git"
-                                      :git/sha "a8e1e546e99d27c82b48413b14386738b3c7f7ad"}
+                                      :git/sha "825b929bb7b1701418ac6d538df0c2a060e60c46"}
                               :desc  "MCP client — config-declared servers, tool discovery, register into the agent tool loop."}
  :isaac.google               {:coord {:git/url "https://github.com/slagyr/isaac-google.git"
                                       :git/sha "e50b84f2d4d6fe9e9267f6f4f06b4baab9f4973d"}
