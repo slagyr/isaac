@@ -1,13 +1,13 @@
 ---
 # isaac-qiva
 title: 'isaac-agent: land turn-writer safety, slug turn markers, dispatch-ack race fix and advisory delivery; bump foundation pin'
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
     - agent
 created_at: 2026-12-10T04:46:22Z
-updated_at: 2026-12-10T05:55:11Z
+updated_at: 2026-12-10T05:56:04Z
 blocked_by:
     - isaac-rbwy
 ---
