@@ -1,13 +1,11 @@
 ---
 # isaac-37gm
 title: 'isaac-episodes: binary recall vectors, and no rows for deleted sessions'
-status: in-progress
+status: completed
 type: task
 priority: normal
-tags:
-    - unverified
 created_at: 2026-12-10T04:57:27Z
-updated_at: 2026-12-10T05:32:34Z
+updated_at: 2026-12-10T05:37:56Z
 blocked_by:
     - isaac-7pe8
 ---
@@ -81,3 +79,11 @@ Checks: bb ci green (246 specs, 106 feature examples); JVM clojure -M:spec -D sp
 ## Repair submitted (2026-12-10)
 
 Migrated episodes now use :migrated-from as their backing session in recall pruning. Regression recreates the deleted-session case and asserts two rows dropped, zero newly embedded, and an empty index. Red before fix (expected 2 dropped, got 0); green after. isaac-episodes bean/isaac-37gm b406390; JVM focused spec 19 examples, bb ci 247 specs and 106 feature examples green. bb bean-gate verify isaac-37gm exits 2 (no feature-baseline); awaiting reviewer verification.
+
+
+
+## Landed on main (2026-12-10)
+
+main-sha: isaac-episodes 0281dfe865a18df3362affa62154625ce5d00730
+
+Verification: bb ci green (247 specs, 106 feature examples); JVM focused suite green (247 examples); Babashka 1.13.229 binary round-trip green. Confirmed migrated-session and missing-scene pruning regressions, unchanged feature files, and sibling pins reachable from origin/main.
