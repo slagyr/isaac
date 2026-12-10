@@ -4,8 +4,10 @@ title: 'isaac-episodes: one-byte recall vectors, scaled per vector'
 status: in-progress
 type: task
 priority: normal
+tags:
+    - unverified
 created_at: 2026-12-10T16:58:30Z
-updated_at: 2026-12-10T17:14:10Z
+updated_at: 2026-12-10T17:36:27Z
 ---
 
 Store recall vectors as one byte per value, with a scale per vector. isaac-hkum kept 16-bit vectors (`short[]` in memory) as its fallback, without measuring 8-bit ranking.
@@ -67,3 +69,7 @@ Working tree: clean (review/isaac-ulmc worktree, before verification)
 Acceptance requires conversion from :short-le, hkum segments, and vectors.json **with recall results within the parity bar**. The replacement specs do not establish this: spec/isaac/session/episodes/recall/index_spec.clj:89-106 removes the preexisting equality assertion on [:hits :scene-count :warning] after JSON conversion and checks only :scene-count; lines 57-67 and 153-172 check short/segment conversion only by byte type, format, count and file size. A loss of ranking, hit identity, or score after any conversion can pass these tests. The 100-query parity spec (lines 251-276) writes fresh int8 rows, not conversion fixtures, and queries the first 100 indexed vectors themselves, so it cannot stand in for these migration checks. Restore meaningful recall comparisons within the stated bar for all three legacy formats and use independent random queries to exercise nontrivial top-1 ranking; keep the migration test grounded in actual pre-conversion short/JSON data.
 
 Reviewer ran bb ci: 259 specs, 106 features, 0 failures; Babashka cosine smoke check passed. No feature file changed, no @wip found. Pins for isaac-agent, isaac-foundation, isaac-http are reachable from origin/main. The green suite does not cover the missing migration acceptance.
+
+## Repair (2026-12-10)
+
+Implementation branch `isaac-episodes bean/isaac-ulmc` at `e81e885` (pushed). Restored pre/post migration recall comparison for JSON: actual query hit identity, rank, scene count, warning and blended score tolerance <0.005 against original source-derived quantized vectors; cosine checks per scene and channel. `:short-le` now compares two source short rows against converted ranked recall, not only format; old hkum segment compares source short row against converted segment in ranking and cosine. The 1,000 × 1,536 unit-vector parity fixture now uses 100 independently generated Gaussian queries (seed 271828): top-1 98/100, top-10 overlap 9.82, all 16-bit top-5 retained, max cosine error 0.00113. `bb ci`: 259 specs / 865 assertions, 106 features / 576 assertions, zero failures. `bb bean-gate verify isaac-ulmc`: exit 2 (no feature-baseline); reviewer verification required.
