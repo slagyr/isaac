@@ -4,8 +4,10 @@ title: 'isaac-episodes: binary recall vectors, and no rows for deleted sessions'
 status: in-progress
 type: task
 priority: normal
+tags:
+    - unverified
 created_at: 2026-12-10T04:57:27Z
-updated_at: 2026-12-10T05:22:00Z
+updated_at: 2026-12-10T05:25:31Z
 blocked_by:
     - isaac-7pe8
 ---
@@ -57,3 +59,9 @@ Working tree: clean in both repositories and detached review worktree.
 Acceptance failure: missing scene files are not reliably pruned. `store/list-scenes` maps declared `:scene-ids` through `read-scene`, yielding nil when the file is gone. `list-closed-scenes` retains this nil scene; `valid?` omits its old scene-id, so the old rows drop, but `indexable` then embeds two payloads for the nil scene and writes two new rows with `:scene-id nil`. Reproduce in the bean branch with a nested closed episode whose `:scene-ids ["s1"]` and valid session.edn, index once, remove the scene markdown, then `index-crew!` again with a stub embedder: result is `{:new 2 :dropped 2}` and read-index still contains two rows with nil scene-id. The new pruning spec at `spec/isaac/session/episodes/recall/index_spec.clj` deletes a scene file but only asserts that `s1` remains; it does not assert absence of nil rows. Filter missing scenes before forming `pairs` and add an assertion that no new rows are embedded after the removal.
 
 Checks: `bb ci` green (245 specs, 106 feature examples); Babashka 1.13.229 binary round trip green; sibling pins reachable from origin/main. These do not override the failing acceptance case.
+
+
+
+## Repair submitted (2026-12-10)
+
+Fixed missing-scene re-embedding on isaac-episodes bean/isaac-37gm at 1d1af2e. A declared scene with a deleted file now cannot form a pair; added focused regression proving two rows drop, zero new rows, an empty index, and no embed call beyond the capability probe. Red before fix, green after. bb ci: 246 specs, 106 feature examples passing. bb bean-gate verify isaac-37gm exits 2 (no feature-baseline). Await reviewer verification and landing.
