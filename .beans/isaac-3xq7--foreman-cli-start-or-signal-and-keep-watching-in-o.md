@@ -1,10 +1,11 @@
 ---
 # isaac-3xq7
 title: 'Foreman CLI: start or signal and keep watching in one command'
-status: todo
+status: in-progress
 type: feature
+priority: normal
 created_at: 2026-12-10T20:40:07Z
-updated_at: 2026-12-10T20:40:07Z
+updated_at: 2026-12-10T20:40:42Z
 ---
 
 Repo: **isaac-foreman** (`src/isaac/foreman/cli.clj`, `resources/isaac/foreman/handbook.md`).
