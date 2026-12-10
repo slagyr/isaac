@@ -1,0 +1,46 @@
+---
+# isaac-qiva
+title: 'isaac-agent: land turn-writer safety, slug turn markers, dispatch-ack race fix and advisory delivery; bump foundation pin'
+status: draft
+type: bug
+priority: normal
+tags:
+    - agent
+created_at: 2026-12-10T04:46:22Z
+updated_at: 2026-12-10T04:46:22Z
+blocked_by:
+    - isaac-rbwy
+---
+
+## Problem
+
+Deployed isaac-agent `0b8130f26ced8860b2f93228adddea35dc741200` stores sessions under a slug but writes the weather-sweep turn marker under the display name. The lookup misses, no `turn.edn` is written, and a parked subagent turn is never resumed. The same tree swallows bulletin and final-delivery errors, drops resumed child cycle counts, logs raw exception messages, loses an ack to a cancellation race in dispatch (`bridge/dispatch_ack.feature:60` fails 7/40 on pristine 0b8130f, 0/40 patched), and lets child-turn writers race a claim. Three tests were silently never running.
+
+## Change
+
+Apply `experiments/turn-writer-cas/landing-v9.patch` from the lab repo (`~/agents/zane-lab`) alone on `0b8130f`. SHA-256 `8dd9fabc07f18ada0b635bf991494f7475c0b8bba396e4a1d14e524e7c9160d9`. Do not replay the eighteen folded inputs (several do not apply to the bare base); order and input hashes are in `experiments/turn-writer-cas/LANDING.md`. If main has moved past 0b8130f, rebase and re-run; the patch is not guaranteed to apply to newer main.
+
+Then bump the isaac-foundation pin to the SHA that the foundation bean lands, and re-run the agent suites.
+
+## Depends on
+
+The foundation bean (scoped exception logging). Pin bump happens after its SHA exists.
+
+## Acceptance
+
+- `git apply --check` then `git apply` on clean `0b8130f` succeeds, no fuzz.
+- `bb spec` and `bb features` exit 0.
+- A named session (`Quiet Llama`) gets a durable turn marker under `quiet-llama`, and the sweep re-drives the original handle.
+- A structured refusal 403 is `:reason :refused` and is not retried; a plain 403 stays `:auth`.
+- Cancel between a claim and a child write does not deliver twice and does not resurrect a cancelled replacement.
+- `bridge/dispatch_ack.feature` stress (40 runs) shows no `:60` failures.
+
+## Evidence (the lab worker's reports, not verified by the planner)
+
+`experiments/turn-writer-cas/README.md` (spec 2299/0, features 1028/0, flagged-ours=0), `experiments/landing-v9-review/README.md` (no blockers, prior 12 findings fixed), `experiments/agent-rebase-features/README.md` (A1-A8 on 0b8130f: features 1024/0, :60 stress 0/40 vs 7/40 pristine), `experiments/weather-sweep-trace/README.md`, `experiments/session-slug-audit/README.md`.
+
+## Not covered
+
+- `src/isaac/agent/tool/timer.clj:65-74` cancel-tool can report a timer cancelled and still let it fire once. No child delivery is lost or doubled. Follow-up: `experiments/landing-v10-timer` (in progress at last report).
+- The pick-A reply leak (injection-reply-sink-seq failed; neither artifact touches it).
+- The 2026-12-09 Grok 403s: historical cause unknown (bodies were never logged); the refusal classifier only covers future ones.

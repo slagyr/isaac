@@ -1,0 +1,45 @@
+---
+# isaac-rbwy
+title: 'isaac-foundation: nine catch sites log the full exception class, public log/ex unchanged'
+status: draft
+type: bug
+priority: normal
+tags:
+    - foundation
+    - logging
+created_at: 2026-12-10T04:46:21Z
+updated_at: 2026-12-10T04:46:21Z
+---
+
+## Problem
+
+Nine foundation catch sites put a raw exception message on the log event (`:error-message`), and some exceptions have a nil message, so the log says nothing about what failed. Earlier attempts changed the public `log/ex`, which isaac-discord and isaac-http specs assert still emits a simple `:ex-class` and a present `:error-message`. This bean scopes the change to the nine internal sites and leaves the public logger alone.
+
+## Change
+
+Apply `experiments/foundation-landing-scoped/combined.patch` from the lab repo (`~/agents/zane-lab`, slagyr-side lab, pushed on main) alone on isaac-foundation `223c477d92518f2d1ef9de1b635cdcc58110813c`. SHA-256 `8c80d992f6a58b436588fdfb7036c44bd6ab0922568f53b3a66845462069df23`.
+
+- New internal helper `log/site-ex-context`; public `ex-context` and the `ex` macro stay byte-for-byte the base.
+- Nine sites call it: `component/factory.clj:34`, `component/runtime.clj:78`, `component/supervisor.clj:96,120`, `config/configurator.clj:91`, `module/berths.clj:165`, `module/classpath.clj:72`, `module/lifecycle.clj:127,241`.
+- Each emits the fully qualified `:ex-class`, keeps its existing legacy `:error`, and omits `:error-message`.
+
+## Acceptance
+
+- `git apply --check` on a clean `223c477` succeeds.
+- `ex-context` and `log/ex` match the base byte-for-byte; public `log/ex` keeps a simple `:ex-class` and `:error-message`.
+- A throwable with a nil message at any of the nine sites yields the full class name in the event.
+- Foundation `bb spec` passes.
+- isaac-discord gateway_spec and discord_spec, isaac-http http_spec, and an isaac-agent logging spec pass against the patched foundation with the same results as unpatched.
+
+## Evidence (the lab worker's reports, not verified by the planner)
+
+- `experiments/foundation-landing-scoped/README.md`: RED 10/10 failing, GREEN 10/0, seven targeted files 59/0, mutation (a site back to `log/ex`) fails 1/9, full `bb spec` 1385/0 with bindwatch flagged-ours=0.
+- `experiments/foundation-consumer-proof/README.md` and `BEAN-ADDENDUM.md`, fresh GitHub clones of discord, http (server redirects to http) and agent, each run on pinned, unpatched-223c477 and patched foundation: discord 90/0, http 20/0, agent 41/0 in all three cells; native full discord suite on patched foundation 56/0; mutating public `ex-context` to the full class name fails discord's gateway assertion. The lead re-checked saved logs only.
+
+## Not covered
+
+- Full JVM discord suite, and full http and agent suites against patched foundation, were not run. Run them against the landed SHA.
+- Other raw-text sites remain (supervisor.clj:67,70; scheduler/runtime.clj:214,300-304; config/install.clj:89; config/cli/mutate_common.clj:149,228; logger.clj:104). Follow-ups.
+- Removing the raw message from public `log/ex` is a separate bean (needs discord/http spec updates).
+- Fresh-JVM isolation CI task (`experiments/foundation-composed-suite/ci-isolation-proposal.patch`, SHA-256 `9d1487e8bb8eb22f457adad287b9a9aeb20a25e0dd6b9c39fe44eb8cfa273513`): file next or fold in; planner's call.
+- isaac-agent needs a foundation pin bump after this lands (see the agent bean).
