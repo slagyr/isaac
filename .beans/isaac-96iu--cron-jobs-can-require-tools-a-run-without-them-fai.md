@@ -1,11 +1,11 @@
 ---
 # isaac-96iu
 title: 'Cron jobs can require tools: a run without them fails instead of reporting success'
-status: todo
+status: in-progress
 type: feature
 priority: high
 created_at: 2026-12-10T16:25:51Z
-updated_at: 2026-12-10T16:25:51Z
+updated_at: 2026-12-10T16:27:20Z
 ---
 
 Repo: **isaac-cron** (`src/isaac/cron/service.clj`, `resources/isaac-manifest.edn`, `resources/isaac/cron/handbook.md`).
