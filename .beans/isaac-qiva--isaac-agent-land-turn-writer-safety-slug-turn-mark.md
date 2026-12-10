@@ -47,3 +47,9 @@ The foundation bean (scoped exception logging). Pin bump happens after its SHA e
 
 feature-baseline: isaac-agent 4745943fce431b300723218c9e6628964cb9ee88
 feature-blob: isaac-agent features/session/turn_safety.feature 679c465a94dcfe3e72d34c5f520096248c9fddb2
+
+## Worker checkpoint (2026-12-10)
+
+Done: verified landing-v9.patch SHA-256 and clean `git apply --check`/`git apply` on isolated 0b8130f; ported its two rejected hunks onto agent 4745943, bumped all foundation pins to 8658ba9, removed duplicate bulletin feature, and removed only @wip from the baselined feature. Branch `bean/isaac-qiva` at d7d41ca is pushed. `bb spec`: 2323 examples, 0 failures. Focused store/registry specs: 101/0. Gate initially failed because the patch edited two unbaselined features; both have since been restored to origin/main locally.
+
+Red: `bb features` 1038 examples, 3 failures (CLI host_embed:23 and turn_safety:49, :73), 4 pending (three turn_safety undefined steps). Focused host_embed reproduces; tracing under native Babashka exposed `MissingReflectionRegistrationError` from the embedded prompt before any turn is driven. `bb features features/session/turn_safety.feature` is 6 examples, 2 failures, 3 pending. Next: isolate/fix native host_embed regression from foundation 8658ba9; wire turn_safety steps and fixture accurately (default Grover setup has 32768-token model, bulletin needs 200); check gate, run spec/features and 40 dispatch-ack runs. Resume at `spec/isaac/agent/session/session_steps.clj:1007` (embedded host CLI trace), then `features/session/turn_safety.feature:33` and `src/isaac/agent/drive/dispatch.clj:111` (structured 403 log). Do not land with red suites or pending scenarios.
