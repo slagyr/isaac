@@ -4,8 +4,10 @@ title: 'isaac-agent: a running-turns folder every process can read'
 status: in-progress
 type: task
 priority: normal
+tags:
+    - unverified
 created_at: 2026-12-10T14:55:35Z
-updated_at: 2026-12-10T15:26:52Z
+updated_at: 2026-12-10T16:17:06Z
 blocked_by:
     - isaac-yk6s
 ---
@@ -44,4 +46,4 @@ Blocked by isaac-yk6s (same store code).
 
 ## Work checkpoint (2026-12-10)
 
-Done: isaac-agent `bean/isaac-i0uc` pushed at 0d31236: exclusive cross-process `.running` claims, pid/host filtering, boot prune, one-list CLI view, cancel signals only the local running owner. Agent `bb ci`: 2347 specs/5151 assertions and 1035 features/2588 assertions (one unrelated pending), green. isaac-lido `bean/isaac-i0uc` pushed at 63d5d18: fresh store agrees with Lido busy state on running fixture; `bb ci`: 196 specs/725 assertions, 105 features/290 assertions, 187 browser examples/516 assertions green. Focused Lido spec against agent worktree: 25/91 green. Next: harden stale cross-process claim/release races, add boot-prune and failure/suspend lifecycle assertions, ensure Lido spec exercises new agent rather than only its pinned agent in CI, then `bb bean-gate verify isaac-i0uc` and ungated handoff if exit 2. Resume from `src/isaac/agent/session/store/running.clj:50` and `spec/isaac/agent/bridge/resume_spec.clj:190`.
+Done: isaac-agent `bean/isaac-i0uc` at 9d333a5 pushed. Exclusive per-turn `.running` records, owner pid/host/turn-id checks, boot pruning alongside marker resume, one directory read for CLI filtering and badge (2,000-session fixture), owner-aware cancel, and specs for end, failure, cancellation, suspension and cross-store visibility. Full `bb ci` green: 2354 specs / 5166 assertions; 1035 features / 2588 assertions (one unrelated pending). isaac-lido `bean/isaac-i0uc` at 63d5d18 pushed: busy state and fresh store agree on one running fixture; full `bb ci` green: 196 specs / 725 assertions; 105 features / 290 assertions; 187 browser examples / 516 assertions. Focused Lido spec against the agent worktree: 25 examples / 91 assertions green. `bb bean-gate verify isaac-i0uc` exits 2, no feature-baseline (ungated), so the bean stays in-progress with unverified tag for reviewer. Next: verifier reviews agent + Lido branches, lands upstream agent first, and checks Lido's pinned-agent compatibility before landing its branch; resume review from `src/isaac/agent/session/store/running.clj:42`, `src/isaac/agent/session/cli.clj:338` and `spec/isaac/lido/sessions_spec.clj:41`.
