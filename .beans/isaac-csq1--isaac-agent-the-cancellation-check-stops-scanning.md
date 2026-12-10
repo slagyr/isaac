@@ -4,8 +4,10 @@ title: 'isaac-agent: the cancellation check stops scanning every session folder'
 status: in-progress
 type: bug
 priority: normal
+tags:
+    - unverified
 created_at: 2026-12-10T04:37:19Z
-updated_at: 2026-12-10T05:40:27Z
+updated_at: 2026-12-10T05:48:01Z
 ---
 
 `isaac.agent.llm.http/cancellable-call` checks `bridge/cancelled?` every 50 ms while a model call streams. When there is no real session key, each check scans every session folder and reads its `session.edn`. The episode worker's segmentation calls do exactly that. On 2026-12-10 one segmentation thread had used 10 minutes of CPU in 3 hours scanning about 6,000 session folders, 20 times a second.
@@ -34,3 +36,10 @@ updated_at: 2026-12-10T05:40:27Z
 ## Ungated
 
 A performance fix with unchanged cancel behavior: the specs are the contract, and verification is by reviewer.
+
+
+## Implementation notes (2026-12-10)
+
+isaac-agent branch `bean/isaac-csq1`, commit `ef99c78`: cancellation polling uses index-only marker lookup (no directory scan for nil, blank, or unknown keys); regular session lookup throttles negative scans per filesystem/root/id to one every 5 seconds. Episode segmentation already omits `:session-key`, so it explicitly has no session to cancel; the nil-key poll now skips the store. In-memory cancellation still takes the existing 50 ms polling path; remote disk cancellation remains available for indexed sessions.
+
+TDD: cancellation directory-scan spy failed before fix and passed after; repeated unknown lookup failed at 40 scans and passed at one; 2 s HTTP call with unknown key and prompt in-memory cancel specs pass. `bb ci`: 2229 specs, 0 failures; 1029 feature examples, 0 failures, 1 pre-existing pending. `bb bean-gate verify isaac-csq1`: exit 2, no feature-baseline. Implementation remains on branch for reviewer.
