@@ -4,10 +4,8 @@ title: 'isaac-episodes: binary recall vectors, and no rows for deleted sessions'
 status: in-progress
 type: task
 priority: normal
-tags:
-    - unverified
 created_at: 2026-12-10T04:57:27Z
-updated_at: 2026-12-10T05:25:31Z
+updated_at: 2026-12-10T05:29:27Z
 blocked_by:
     - isaac-7pe8
 ---
@@ -65,3 +63,14 @@ Checks: `bb ci` green (245 specs, 106 feature examples); Babashka 1.13.229 binar
 ## Repair submitted (2026-12-10)
 
 Fixed missing-scene re-embedding on isaac-episodes bean/isaac-37gm at 1d1af2e. A declared scene with a deleted file now cannot form a pair; added focused regression proving two rows drop, zero new rows, an empty index, and no embed call beyond the capability probe. Red before fix, green after. bb ci: 246 specs, 106 feature examples passing. bb bean-gate verify isaac-37gm exits 2 (no feature-baseline). Await reviewer verification and landing.
+
+
+
+## Verification failed (2026-12-09)
+
+HEAD: isaac-episodes 1d1af2e60363c60fe37ac0930653535327ac784c (origin/bean/isaac-37gm); isaac beans c2315f6f0195d6346dde1ab4e7c62f3cb134592e.
+Working tree: clean in both repositories and detached verification worktree.
+
+Acceptance failure: migrated legacy episodes remain indexed after their backing session is deleted. In src/isaac/session/episodes/recall/index.clj, list-closed-scenes sets :backing-session only from :session-id or :thread; migration writes episodes with :migrated-from but neither of these (src/isaac/session/episodes/migrate.clj). The (nil? backing-session) branch then admits the orphan. Reproduced with fs/mem-fs: create a closed legacy episode with :migrated-from "deleted-session" and a scene, create sessions/cordelia/deleted-session/session.edn, run index-crew! with stub embeddings, delete that session.edn, run index-crew! again: first {:new 2, :dropped 0}; after deletion {:new 0, :dropped 0}, with both stale rows still present in read-index. The previous missing-scene regression is fixed, but this violates "no rows for deleted sessions". Track :migrated-from as the backing session and cover this case with a deletion/pruning spec.
+
+Checks: bb ci green (246 specs, 106 feature examples); JVM clojure -M:spec -D spec/isaac/session/episodes/recall/index_spec.clj green (246 examples); foundation and agent pins reachable from origin/main; no feature-file changes. The green suites do not cover this migration case.
