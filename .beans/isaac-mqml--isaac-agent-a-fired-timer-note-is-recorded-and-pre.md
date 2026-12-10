@@ -55,3 +55,8 @@ feature-baseline: isaac-agent 119a01a00b065539dd2b206f145a2127fc6e6003
 feature-baseline: isaac-lido ab3ccffcd50c1f2125fbd0045f11ea6aaa77edf9
 feature-blob: isaac-agent features/tool/timer_origin.feature ceccbd73f98ac8ea69095d74d56b0039ac33cf23
 feature-blob: isaac-lido features/system_lines.feature aee337bb2b18cbde316c4a3b2b82f22143548d06
+
+## Worker checkpoint (2026-12-10)
+
+Done: agent timer transcript provenance and reminder framing committed/pushed on `bean/isaac-mqml` (099db29); Lido history renders non-user-origin entries as system lines, committed/pushed (f9bb634). All six acceptance scenarios pass (Lido scenario with agent worktree dependency override). Agent full specs green (2356 examples), Lido specs (198), features (106 with local agent), browser (187) green. Gate PASS on branch heads.
+Next: await completion of agent full features (`/tmp/mqml-agent-features-only.log`, `/tmp/mqml-agent-features-exit`); land agent upstream first. Agent `main` is checked out at `../isaac-agent-kleb` (clean, behind origin); `../isaac-agent` is detached and has unrelated dirty changes, do not switch it. Resume at `src/isaac/agent/drive/turn.clj:1010` for provenance and `src/isaac/lido/sessions.clj:104` for history rendering. Then rebase/CI Lido, repin agent main SHA, gate, squash, complete.
