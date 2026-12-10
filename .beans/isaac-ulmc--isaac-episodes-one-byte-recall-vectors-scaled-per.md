@@ -1,10 +1,11 @@
 ---
 # isaac-ulmc
 title: 'isaac-episodes: one-byte recall vectors, scaled per vector'
-status: todo
+status: in-progress
 type: task
+priority: normal
 created_at: 2026-12-10T16:58:30Z
-updated_at: 2026-12-10T16:58:30Z
+updated_at: 2026-12-10T16:59:03Z
 ---
 
 Store recall vectors as one byte per value, with a scale per vector. isaac-hkum kept 16-bit vectors (`short[]` in memory) as its fallback, without measuring 8-bit ranking.
