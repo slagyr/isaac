@@ -60,3 +60,9 @@ The frozen feature contract cannot honestly pass as written. Gate PASS checks te
 
 feature-baseline: isaac-agent d76d0cbaf971a44cd8e02f1cb083f10ca1a99e03
 feature-blob: isaac-agent features/session/turn_safety.feature c8f2f261aad6eabce7aa1e9253cb1e3d09d35589
+
+## Worker checkpoint (2026-12-10, resumed after rebaseline)
+
+Done: planner rebaselined corrected `turn_safety.feature` on d76d0cb; resumed agent branch on top of it, implemented all six scenarios and added Grover 403 error-code fixture plus original resume delivery handle propagation. Pushed `bean/isaac-qiva` at a525a56. `bb spec`: 2324 examples, 0 failures; `bb features`: 1035 examples, 0 failures, 1 unrelated pending in `session/compaction_mid_turn.feature`; targeted `turn_safety.feature`: 6/0, 17 assertions, no pending. `bb bean-gate verify isaac-qiva --dir isaac-agent=../isaac-agent-qiva`: PASS (exit 0). All foundation pins point to landed main 8658ba9.
+
+Next: run 40 repetitions of `bb features features/bridge/dispatch_ack.feature:60`, inspect the first failure if any, then rebase onto current agent main, run `bb ci`, rerun gate and squash-land on main. Resume at `features/bridge/dispatch_ack.feature:60` and `spec/isaac/agent/session/session_steps.clj:2270`. The earlier Held note was answered by planner rebaseline and is no longer blocking.
