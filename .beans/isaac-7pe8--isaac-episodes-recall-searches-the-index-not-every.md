@@ -1,11 +1,11 @@
 ---
 # isaac-7pe8
 title: 'isaac-episodes: recall searches the index, not every scene file'
-status: todo
+status: in-progress
 type: bug
 priority: normal
 created_at: 2026-12-10T04:37:19Z
-updated_at: 2026-12-10T04:47:29Z
+updated_at: 2026-12-10T04:48:11Z
 ---
 
 Every recall search reads every scene file the crew has. Recall runs whenever a session opens or chains, so a burst of new sessions, such as an orchestrator spawning sub-agents, multiplies that work. On 2026-12-10, 16 concurrent openings drove the server past 600% CPU. The largest crew had 5,893 scenes, about 10,000 files under `episodes/`.
