@@ -60,3 +60,13 @@ feature-blob: isaac-lido features/system_lines.feature aee337bb2b18cbde316c4a3b2
 
 Done: agent timer transcript provenance and reminder framing committed/pushed on `bean/isaac-mqml` (099db29); Lido history renders non-user-origin entries as system lines, committed/pushed (f9bb634). All six acceptance scenarios pass (Lido scenario with agent worktree dependency override). Agent full specs green (2356 examples), Lido specs (198), features (106 with local agent), browser (187) green. Gate PASS on branch heads.
 Next: await completion of agent full features (`/tmp/mqml-agent-features-only.log`, `/tmp/mqml-agent-features-exit`); land agent upstream first. Agent `main` is checked out at `../isaac-agent-kleb` (clean, behind origin); `../isaac-agent` is detached and has unrelated dirty changes, do not switch it. Resume at `src/isaac/agent/drive/turn.clj:1010` for provenance and `src/isaac/lido/sessions.clj:104` for history rendering. Then rebase/CI Lido, repin agent main SHA, gate, squash, complete.
+
+## Landed on main (2026-12-10)
+
+main-sha: isaac-agent df1ba456c4640b44dd041158e308566408700bfc
+main-sha: isaac-lido 4ef6760024a889773a887bd454b0d49705b7ac97
+
+## Worker checkpoint (landing complete, 2026-12-10)
+
+Done: both repos landed and pushed on main, downstream agent pins point to landed SHA. Agent specs: 2356 examples, 0 failures; agent features: 1040 examples, 0 failures (1 pre-existing pending); Lido `bb ci`: 198 specs, 106 features, 187 browser specs, all green. Gate PASS on both squash commits.
+Next: delete `bean/isaac-mqml` branches and complete bean. Resume at `.beans/isaac-mqml--isaac-agent-a-fired-timer-note-is-recorded-and-pre.md:1` with `beans update isaac-mqml --status=completed` after branch cleanup.
