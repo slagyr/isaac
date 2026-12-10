@@ -66,3 +66,9 @@ and what a failed run looks like in `cron.edn`.
 
 feature-baseline: isaac-cron e700a0f5de1fb334127d2b6cf4101bd69f38df74
 feature-blob: isaac-cron features/requires.feature c20e527162cab6016955a056ac732c35cc1033aa
+
+## Landed on main (2026-12-10)
+
+main-sha: isaac-cron 1b1e95619e74dec9c93f986744f0b8591ab17b97
+
+Verified: `bb ci` (37 specs, 33 feature examples) and `bb bean-gate verify isaac-96iu` (PASS). Required tokens are matched against registered, policy-permitted tools before session creation; unavailable tokens fail the scheduled run. Schema, frontmatter, and handbook covered.
