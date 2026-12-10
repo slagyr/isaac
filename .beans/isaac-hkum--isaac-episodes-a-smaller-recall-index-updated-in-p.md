@@ -1,13 +1,11 @@
 ---
 # isaac-hkum
 title: 'isaac-episodes: a smaller recall index, updated in place when an episode closes'
-status: in-progress
+status: completed
 type: task
 priority: normal
-tags:
-    - unverified
 created_at: 2026-12-10T14:49:25Z
-updated_at: 2026-12-10T15:24:24Z
+updated_at: 2026-12-10T15:28:18Z
 ---
 
 After isaac-7pe8 and isaac-37gm, recall reads only the index, but the index is still larger than it needs to be in memory, and it is rebuilt whole whenever an episode closes. Measured on 2026-12-10 for the largest crew: 4,308 vector rows (2,154 scenes) and a word index over 3,254 scenes. That's 19 MB on disk (5.7 MB `index.edn`, 13 MB `vectors.bin`) and an estimated 75 MB in memory.
@@ -76,3 +74,11 @@ Fresh `bb ci` on b040c00: first attempt hit transient JDK 27 Maven HashMap Class
 • Fixed production :short-le index migration: old string-set scenes and map df are normalized to primitive term ids and df on cold load, before warm-cache episode extension. A missing lexical index remains stale pending manual rebuild.
 • Regression covers old recall, new episode close, warm cache without index reread, and both old/new recall. bb ci green: 258 unit examples, 106 feature examples, zero failures. bb bean-gate verify isaac-hkum exit 2 (no feature-baseline).
 • isaac-episodes bean/isaac-hkum commit 6cba476 pushed; implementation remains on bean branch for reviewer. No main-sha yet.
+
+
+
+## Landed on main (2026-12-10)
+
+main-sha: isaac-episodes 476be71311a931188758784d2bc570f94ba737cf
+
+Verification: reviewed six implementation commits and repair at 6cba476; no feature changes or @wip; fresh bb ci green (lint, 258 unit examples/689 assertions, 106 feature examples/576 assertions, zero failures). Verified short[] fallback, primitive lexical ids and old packed-index migration regression, episode-only reads, manifest crash test, cache reuse, and manual rebuild/prune specs. Fixture cold-load heap delta reported by worker: 8,789,008 -> 5,263,040 bytes (40.1% less). Squash tree matches verified branch.
