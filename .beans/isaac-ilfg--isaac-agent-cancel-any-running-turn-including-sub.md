@@ -1,10 +1,11 @@
 ---
 # isaac-ilfg
 title: 'isaac-agent: cancel any running turn, including sub-agents and other crews'
-status: draft
+status: todo
 type: bug
+priority: normal
 created_at: 2026-12-10T04:31:54Z
-updated_at: 2026-12-10T04:31:54Z
+updated_at: 2026-12-10T04:36:20Z
 ---
 
 An operator can't stop a running turn unless it belongs to a top-level session in the default crew. Seen on 2026-12-10 while stopping a night of lab work.
@@ -29,3 +30,7 @@ An operator can't stop a running turn unless it belongs to a top-level session i
 ## Notes
 
 - Related: the episode worker's cancellation check (`isaac.agent.bridge.cancellation/cancelled?`, then `get-turn-marker`, then `locate-session`, then `scan-session-dirs`) scans every session folder on each poll. Locating sessions properly may fix both.
+
+## Ungated
+
+Dispatched without a feature baseline: the failure is about which process can see a running turn (local CLI, the server's `/cli`, sub-agent sessions, non-default crews), and isaac-agent's feature steps don't drive a second process or a sub-agent mid-turn. The worker adds specs for each case in Wanted, plus scenarios where the existing steps reach; verification is by reviewer.
