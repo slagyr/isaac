@@ -1,14 +1,14 @@
 ---
 # isaac-rbwy
 title: 'isaac-foundation: nine catch sites log the full exception class, public log/ex unchanged'
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
     - foundation
     - logging
 created_at: 2026-12-10T04:46:21Z
-updated_at: 2026-12-10T04:46:21Z
+updated_at: 2026-12-10T05:07:37Z
 ---
 
 ## Problem
