@@ -1,7 +1,7 @@
 ---
 # isaac-mqml
 title: 'isaac-agent: a fired timer note is recorded and presented as a timer, not as the user''s own message'
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - timer
     - security
 created_at: 2026-12-10T14:16:32Z
-updated_at: 2026-12-10T14:16:32Z
+updated_at: 2026-12-10T22:27:54Z
 ---
 
 ## Problem
