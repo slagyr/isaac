@@ -1,11 +1,11 @@
 ---
 # isaac-ilfg
 title: 'isaac-agent: cancel any running turn, including sub-agents and other crews'
-status: todo
+status: in-progress
 type: bug
 priority: normal
 created_at: 2026-12-10T04:31:54Z
-updated_at: 2026-12-10T04:36:20Z
+updated_at: 2026-12-10T04:37:45Z
 ---
 
 An operator can't stop a running turn unless it belongs to a top-level session in the default crew. Seen on 2026-12-10 while stopping a night of lab work.
