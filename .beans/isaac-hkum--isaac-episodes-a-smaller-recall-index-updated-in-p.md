@@ -4,8 +4,10 @@ title: 'isaac-episodes: a smaller recall index, updated in place when an episode
 status: in-progress
 type: task
 priority: normal
+tags:
+    - unverified
 created_at: 2026-12-10T14:49:25Z
-updated_at: 2026-12-10T14:56:11Z
+updated_at: 2026-12-10T15:16:06Z
 ---
 
 After isaac-7pe8 and isaac-37gm, recall reads only the index, but the index is still larger than it needs to be in memory, and it is rebuilt whole whenever an episode closes. Measured on 2026-12-10 for the largest crew: 4,308 vector rows (2,154 scenes) and a word index over 3,254 scenes. That's 19 MB on disk (5.7 MB `index.edn`, 13 MB `vectors.bin`) and an estimated 75 MB in memory.
@@ -49,7 +51,10 @@ After isaac-7pe8 and isaac-37gm, recall reads only the index, but the index is s
 
 A performance and storage change with unchanged results (within the stated parity): the specs are the contract, and verification is by reviewer.
 
-## Work checkpoint (2026-12-10)
+## Implementation and measurement (2026-12-10)
 
-Done: branch `isaac-episodes/bean/isaac-hkum` pushed at `a512b6d`. Short-array vectors, integer vocabulary/DF, per-episode atomic segments, incremental cache, missing-scene skip, full rebuild/prune; focused `bb spec --focus spec/isaac/session/episodes/recall/query_spec.clj` green (256 examples); previous `bb ci` green (before final missing-scene change).
-Next: run `bb ci`, add a cold-load heap delta fixture measurement and verify the int8 fallback contract; review segment publication/crash and scene existence rules; close with `bb bean-gate verify isaac-hkum` (ungated, exit 2 expected). Resume at `src/isaac/session/episodes/recall/query.clj:155` and `spec/isaac/session/episodes/recall/index_spec.clj:190`.
+- Branch `isaac-episodes/bean/isaac-hkum` at `b040c00` (pushed). Per-crew lexical vocabulary with primitive int[] scene ids and df; 16-bit vectors now stay short[] in memory (the allowed fallback to int8: retains exact 16-bit scores and top-ten order, rather than quantization reordering). Short storage costs 2 bytes/component vs the previous 4-byte int[] heap; no int8 round-trip because the fallback was selected.
+- Episode close/seal only reads the named episode and writes an immutable segment plus atomic manifest swap; warm cache extends vocabulary, df, scenes, rows without rereading index. Missing scene files are skipped in recall. Manual `isaac episodes index` still rebuilds, prunes, and clears segments. Legacy JSON remains readable and convertible.
+- Tests: `bb ci` green (257 unit examples, 106 feature examples, 0 failures); crash-before-manifest, no old-scene reads, no base-file rewrite, cache reuse, lexical ids/frequency and 16-bit top-ten parity covered. `bb bean-gate verify isaac-hkum` exit 2: no feature-baseline (explicitly ungated).
+- Cold-load heap delta, fixture of 2,000 rows × 384 dimensions and 1,000 scenes × 26 terms; explicit GC before/after each load in a fresh `clojure -M` invocation with memory Fs: legacy JSON int[] + string-set tokens **8,789,008 bytes**; packed short[] + int[] term ids **5,263,040 bytes** (40.1% less). Vector payload 3,072,000 → 1,536,000 bytes. Measurement script: `/tmp/hkum-heap.clj` (local, not committed); figures are approximate heap deltas and include index-object overhead.
+- Verification handoff: implementation stays on `bean/isaac-hkum`; no main-sha yet. Reviewer should evaluate the short[] fallback and segment crash behavior before landing.
