@@ -41,3 +41,7 @@ The specs are the contract, and verification is by reviewer.
 ## Order
 
 Blocked by isaac-yk6s (same store code).
+
+## Work checkpoint (2026-12-10)
+
+Done: isaac-agent `bean/isaac-i0uc` at aee6a20 pushed. Cross-process `.running` directory with exclusive creates, pid filtering and pruning; store APIs and bulk CLI listing implemented. Focused store, sidecar, CLI and resume specs green. Next: full `bb ci` was red (2343 examples, 1 failure) in `spec/isaac/agent/session/cli_spec.clj:304`, child cancel hook fired twice in combined suite (focused CLI run green). Investigate cancellation fixture isolation at that line; then add Lido busy/CLI shared-fixture spec and wire Lido, verify cancellation owner lookup and boot prune, rerun full CI. Resume from `spec/isaac/agent/session/cli_spec.clj:304`.
