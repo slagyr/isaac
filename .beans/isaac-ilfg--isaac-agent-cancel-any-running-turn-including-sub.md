@@ -4,8 +4,10 @@ title: 'isaac-agent: cancel any running turn, including sub-agents and other cre
 status: in-progress
 type: bug
 priority: normal
+tags:
+    - unverified
 created_at: 2026-12-10T04:31:54Z
-updated_at: 2026-12-10T04:37:45Z
+updated_at: 2026-12-10T05:16:18Z
 ---
 
 An operator can't stop a running turn unless it belongs to a top-level session in the default crew. Seen on 2026-12-10 while stopping a night of lab work.
@@ -35,7 +37,13 @@ An operator can't stop a running turn unless it belongs to a top-level session i
 
 Dispatched without a feature baseline: the failure is about which process can see a running turn (local CLI, the server's `/cli`, sub-agent sessions, non-default crews), and isaac-agent's feature steps don't drive a second process or a sub-agent mid-turn. The worker adds specs for each case in Wanted, plus scenarios where the existing steps reach; verification is by reviewer.
 
-## Work checkpoint (2026-12-10)
+## Implementation and verification handoff (2026-12-10)
 
-Done: pushed `isaac-agent:bean/isaac-ilfg` eb6c6a1 (rebased on ba08774) and `isaac-lido:bean/isaac-ilfg` bd43ac3. Cancel stamps durable markers, cascades across crews/children, interrupts local hooks and polls markers in exec/tool loops for remote stops; CLI list + Lido busy report marker-backed running state. Agent full `bb spec` 2225 / 0 / 4673; focused cancel/suspend/CLI `bb features` 48 / 0 / 149; Lido targeted specs 24 / 0 and busy feature 3 / 0 (local agent override). Agent lints pass. Gate exits 2 (ungated).
-Next: a second full feature suite is running in background, log `/tmp/ilfg-rebased-full-features.log`, exit `/tmp/ilfg-rebased-full-features.exit`. First run (before suspend fix) was 1029 / 4: suspend is fixed (focused green), ack/router flakes reproduced on clean main and passed on both trees in isolation. Diagnose any further red in second run, then hand off ungated. Resume at `isaac-agent-isaac-ilfg/src/isaac/agent/tool/registry.clj:210` and `isaac-lido-isaac-ilfg/src/isaac/lido/sessions.clj:155`. Downstream pin stays on main until verifier lands agent.
+Implementation branches: `isaac-agent:bean/isaac-ilfg` at eb6c6a1 (rebased on ba08774) and `isaac-lido:bean/isaac-ilfg` at bd43ac3. No branch SHA is pinned downstream: verifier lands agent first, then repins Lido to the landed main SHA.
+
+- `sessions cancel` stamps the durable marker (also when called from another store/process), interrupts local hooks promptly, and cancels running child sessions across crews; direct child cancellation works. Tool/exec waits poll the marker for external stops without treating shutdown suspension as an operator stop.
+- `sessions list --in-flight`/flight badge and Lido `open-session` busy flag read durable markers (excluding parked/suspended markers), not only local reservations. Local admission remains controlled by the existing in-process registry.
+- Specs cover separate owner/CLI stores, cross-crew cron/hail/subagent turns, parent-child cascade, direct child cancel, indexed marker lookup, remote mid-tool/exec interruption, and Lido busy after a fresh read.
+- Agent `bb spec`: 2225 examples, 0 failures, 4673 assertions. Agent full `bb features`: 1029 examples, 0 failures, 2571 assertions, 1 existing pending (215.5s). Focused cancel/suspend/CLI suite: 48/0/149; Lido targeted spec: 24/0/86 and `features/busy_on_open.feature`: 3/0/4 against local agent checkout. `bb config-bypass-lint`, `bb lint-cli-host`, diff checks clean. An earlier full feature run had four failures: three ack/router order-dependent failures reproduced on clean `origin/main`; the fourth suspend failure was repaired. Full rerun is green.
+
+Gate: `bb bean-gate verify isaac-ilfg` exits 2 (`no feature-baseline`). Leave in-progress and mark unverified for reviewer. Resume in `isaac-agent/src/isaac/agent/session/cli.clj:338` or `isaac-lido/src/isaac/lido/sessions.clj:155` if verification finds a defect.
