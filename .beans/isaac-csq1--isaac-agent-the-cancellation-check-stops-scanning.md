@@ -1,13 +1,11 @@
 ---
 # isaac-csq1
 title: 'isaac-agent: the cancellation check stops scanning every session folder'
-status: in-progress
+status: completed
 type: bug
 priority: normal
-tags:
-    - unverified
 created_at: 2026-12-10T04:37:19Z
-updated_at: 2026-12-10T05:58:59Z
+updated_at: 2026-12-10T06:09:50Z
 ---
 
 `isaac.agent.llm.http/cancellable-call` checks `bridge/cancelled?` every 50 ms while a model call streams. When there is no real session key, each check scans every session folder and reads its `session.edn`. The episode worker's segmentation calls do exactly that. On 2026-12-10 one segmentation thread had used 10 minutes of CPU in 3 hours scanning about 6,000 session folders, 20 times a second.
@@ -58,3 +56,11 @@ Working tree: clean in isolated isaac-agent review worktree and isaac beans chec
 Blocking test-quality smell: new scan-for-session in src/isaac/agent/session/store/impl_common.clj:439 reads System/currentTimeMillis directly without an injectable clock; the new spec in spec/isaac/agent/session/store/impl_common_spec.clj:136-146 only asserts immediate consecutive misses, and cannot exercise expiry/retry after five seconds deterministically. This is the verify command Pass A hidden-time-dependence pattern with no inline justification or bean ## Exceptions. Inject time or document a justified exception; cover expiry/retry (and ideally successful recovery after a miss).
 
 Evidence: bb ci on ef99c78 exit 0 (2229 specs, 0 failures; 1029 features, 0 failures, 1 pre-existing pending). No feature files in implementation diff; new tests have assertions. No implementation was landed on main because verification failed. Full suite output includes existing structured logs and CLI greeting; no new stray println identified in the implementation diff. Historical informational Thread/sleep matches: spec/isaac/agent/tool/registry_spec.clj:241, spec/isaac/agent/tool/tools_steps.clj:244,678, spec/isaac/agent/bridge/dispatch_spec.clj:87.
+
+
+
+## Landed on main (2026-12-10)
+
+main-sha: isaac-agent 39105608db5070c25544cd155e8d0bfdca0ffca9
+
+Verification: rebased bean/isaac-csq1 onto origin/main d76d0cb; bb ci green on rebased tree (2231 specs, 0 failures; 1029 feature examples, 0 failures, 1 pre-existing pending). Cancellation/unknown-key scan specs and deterministic five-second retry/index repair specs pass. No feature changes; foundation pins reachable from origin/main. Ignored .verify-baseline.edn seeded with this run for subsequent local comparisons. Historical Thread/sleep smells outside diff: registry_spec.clj:241, tools_steps.clj:244,678, dispatch_spec.clj:87.
