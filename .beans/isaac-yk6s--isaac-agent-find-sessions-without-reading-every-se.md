@@ -41,5 +41,5 @@ A performance change with unchanged behavior: the specs are the contract, and ve
 
 ## Work checkpoint (2026-12-10)
 
-Done: `bean/isaac-yk6s` c05bcd9 pushed in isaac-agent. `locate-session` probes crew paths without scans, index cached by mtime/size with writer updates; list, markers and memory hydration use the index; explicit `sessions repair-index` added. Focused impl-common, sidecar implementation and CLI specs green.
-Next: add a real 2,000-session sidecar-list benchmark with index read spy at `spec/isaac/agent/session/store/sidecar_impl_spec.clj:217`, and no-scan caller lint; run JVM specs and `bb ci`, address failures. CLI repair spec currently green at `spec/isaac/agent/session/cli_spec.clj:35`.
+Done: `bean/isaac-yk6s` at 6b33a18 pushed in isaac-agent. Indexed lookup probes one path, fallback probes crew paths, read-index cached by fs/path mtime+size, writes update cache. Bulk listing and marker checks use index, flat-layout reads remain compatible, `sessions repair-index` explicit. 2,000-session sidecar listing benchmark at `spec/isaac/agent/session/store/sidecar_impl_spec.clj:222` passes JVM; `bb ci` green (2336 specs, 1035 features, one existing pending). Focused index spec green (48 examples). Source grep shows only repair-index! calls scan-session-dirs.
+Next: gate exit 2 (ungated). Verify no further regressions and update `unverified` tag on isaac main, commit and push; resume at `spec/isaac/agent/session/store/impl_common_spec.clj:185` if index parse regression emerges.
