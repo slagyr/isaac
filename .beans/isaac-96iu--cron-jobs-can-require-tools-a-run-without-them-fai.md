@@ -1,11 +1,11 @@
 ---
 # isaac-96iu
 title: 'Cron jobs can require tools: a run without them fails instead of reporting success'
-status: completed
+status: scrapped
 type: feature
 priority: high
 created_at: 2026-12-10T16:25:51Z
-updated_at: 2026-12-10T16:34:47Z
+updated_at: 2026-12-10T17:08:08Z
 ---
 
 Repo: **isaac-cron** (`src/isaac/cron/service.clj`, `resources/isaac-manifest.edn`, `resources/isaac/cron/handbook.md`).
@@ -72,3 +72,9 @@ feature-blob: isaac-cron features/requires.feature c20e527162cab6016955a056ac732
 main-sha: isaac-cron 1b1e95619e74dec9c93f986744f0b8591ab17b97
 
 Verified: `bb ci` (37 specs, 33 feature examples) and `bb bean-gate verify isaac-96iu` (PASS). Required tokens are matched against registered, policy-permitted tools before session creation; unavailable tokens fail the scheduled run. Schema, frontmatter, and handbook covered.
+
+## Reasons for Scrapping
+
+Micah's ruling (2026-12-10): a job should not have to demand a tool its crew is already configured with. Isaac should notice by itself when a tool server the crew is allowed is not connected, tell the turn, and have cron record the run as degraded. A new bean will cover that.
+
+The landed work (isaac-cron 1b1e956) and its scenarios (e700a0f) were reverted on isaac-cron main; the tree is back to d13d04e. It was never released or deployed.
