@@ -1,10 +1,11 @@
 ---
 # isaac-37gm
 title: 'isaac-episodes: binary recall vectors, and no rows for deleted sessions'
-status: todo
+status: in-progress
 type: task
+priority: normal
 created_at: 2026-12-10T04:57:27Z
-updated_at: 2026-12-10T04:57:27Z
+updated_at: 2026-12-10T05:09:09Z
 blocked_by:
     - isaac-7pe8
 ---
