@@ -34,3 +34,8 @@ An operator can't stop a running turn unless it belongs to a top-level session i
 ## Ungated
 
 Dispatched without a feature baseline: the failure is about which process can see a running turn (local CLI, the server's `/cli`, sub-agent sessions, non-default crews), and isaac-agent's feature steps don't drive a second process or a sub-agent mid-turn. The worker adds specs for each case in Wanted, plus scenarios where the existing steps reach; verification is by reviewer.
+
+## Work checkpoint (2026-12-10)
+
+Done: implementation branch `isaac-agent:bean/isaac-ilfg` pushed through e280f55. CLI cancel stamps durable markers and interrupts local hooks for parent/children across crews; CLI list uses durable markers; exec/tool registry poll externally stamped cancellation. Focused `bb spec` and `bb features features/session/cli.feature` green; `bb bean-gate verify isaac-ilfg` exited 2 (ungated).
+Next: review cross-process store hydration and Lido busy behavior, add acceptance coverage where possible, then run full `bb ci` and hand off. Resume at `isaac-agent/src/isaac/agent/session/cli.clj:335` and `isaac-lido/src/isaac/lido/sessions.clj:139`.
