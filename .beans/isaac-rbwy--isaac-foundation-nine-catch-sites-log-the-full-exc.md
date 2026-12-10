@@ -1,14 +1,14 @@
 ---
 # isaac-rbwy
 title: 'isaac-foundation: nine catch sites log the full exception class, public log/ex unchanged'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
     - foundation
     - logging
 created_at: 2026-12-10T04:46:21Z
-updated_at: 2026-12-10T05:07:37Z
+updated_at: 2026-12-10T05:15:27Z
 ---
 
 ## Problem
@@ -46,3 +46,14 @@ Apply `experiments/foundation-landing-scoped/combined.patch` from the lab repo (
 
 feature-baseline: isaac-foundation 39b7acf602ceb57309f571ada43cca8163776f8e
 feature-blob: isaac-foundation features/component/failure_logging.feature 6fe88bc5e65c3d586db0dbe182eb6f8835d4e168
+
+## Implementation verification (2026-12-09)
+
+- Verified the lab patch SHA-256 `8c80d992f6a58b436588fdfb7036c44bd6ab0922568f53b3a66845462069df23`, checked clean application against `223c477`, and applied it atop the planner's feature baseline. The only additional feature edit removes `@wip`; new step fixtures exercise actual component shutdown and manifest-berth activation failures.
+- RED on the base: nine of ten new nil-message/public-API examples fail. GREEN: 43 examples/0 failures (including logger spec); `bb ci` on the rebased branch: foundation 1385 specs/0 failures/2483 assertions; 379 features/0 failures/1082 assertions (two unrelated pending). The scoped feature passes 2/0 with 2 assertions. Public `ex-context` and `log/ex` remain byte-for-byte the base; the new spec asserts their existing shape.
+- Consumer targeted matrix from the lab's fresh clone proof (recorded in `experiments/foundation-consumer-proof/README.md`) passed unchanged on patched and unpatched foundation: discord gateway+discord 90/0, HTTP 20/0, agent logging 41/0. Full downstream suites remain outside this bean's acceptance.
+- `bb bean-gate verify isaac-rbwy --dir isaac-foundation=../isaac-foundation-rbwy` PASS on the bean branch and PASS again against the squash commit on main.
+
+## Landed on main (2026-12-09)
+
+main-sha: isaac-foundation 8658ba92e96f6c969ec8b8b8790ccebfd56ba3f1
