@@ -1,10 +1,11 @@
 ---
 # isaac-i0uc
 title: 'isaac-agent: a running-turns folder every process can read'
-status: todo
+status: in-progress
 type: task
+priority: normal
 created_at: 2026-12-10T14:55:35Z
-updated_at: 2026-12-10T14:55:35Z
+updated_at: 2026-12-10T15:26:52Z
 blocked_by:
     - isaac-yk6s
 ---
