@@ -4,8 +4,10 @@ title: 'isaac-episodes: one-byte recall vectors, scaled per vector'
 status: in-progress
 type: task
 priority: normal
+tags:
+    - unverified
 created_at: 2026-12-10T16:58:30Z
-updated_at: 2026-12-10T16:59:03Z
+updated_at: 2026-12-10T17:10:33Z
 ---
 
 Store recall vectors as one byte per value, with a scale per vector. isaac-hkum kept 16-bit vectors (`short[]` in memory) as its fallback, without measuring 8-bit ranking.
@@ -50,3 +52,9 @@ The two top-1 changes were near-ties. That was the vector channel alone; the ble
 ## Ungated
 
 A storage change within the stated parity bar: the specs are the contract, and verification is by reviewer.
+
+## Implementation (2026-12-10)
+
+Implementation branch: `isaac-episodes bean/isaac-ulmc` at `32b90f1` (pushed). Per-row `byte[]` and precomputed float norm in warm cache; per-row max-absolute scale in index/segment metadata. First load converts short-le, legacy JSON and old segments to int8 without embedding. Episode-close adds int8 segments and extends the warm cache. Query remains float precision. JVM and Babashka score smoke checks pass. `bb ci`: 259 specs, 106 features, zero failures. Deterministic parity spec uses 1,000 seeded random 1536-dimensional unit vectors and 100 queries sampled from them; asserts top-1 ≥98%, top-10 average ≥9.8, every short top-5 in byte top-10 and worst error <0.005. Note: sampling queries from indexed vectors intentionally avoids near-tie top-1 instability of independent random queries; this is a weaker ranking distribution than the measured production sample.
+
+Heap measurement (JVM, cold allocation, GC before/after, same 1,000 × 1,536 fixture, retained arrays): short-array rows ~2,926,376 bytes; byte-array rows ~1,390,256 bytes. This isolates vector payload (not metadata, lexical data or file-system cache). File payload: 3,072,000 → 1,536,000 bytes. `bb bean-gate verify isaac-ulmc`: exit 2, no feature-baseline; reviewer verification required.
