@@ -4,10 +4,8 @@ title: 'isaac-episodes: a smaller recall index, updated in place when an episode
 status: in-progress
 type: task
 priority: normal
-tags:
-    - unverified
 created_at: 2026-12-10T14:49:25Z
-updated_at: 2026-12-10T15:16:06Z
+updated_at: 2026-12-10T15:20:14Z
 ---
 
 After isaac-7pe8 and isaac-37gm, recall reads only the index, but the index is still larger than it needs to be in memory, and it is rebuilt whole whenever an episode closes. Measured on 2026-12-10 for the largest crew: 4,308 vector rows (2,154 scenes) and a word index over 3,254 scenes. That's 19 MB on disk (5.7 MB `index.edn`, 13 MB `vectors.bin`) and an estimated 75 MB in memory.
@@ -58,3 +56,14 @@ A performance and storage change with unchanged results (within the stated parit
 - Tests: `bb ci` green (257 unit examples, 106 feature examples, 0 failures); crash-before-manifest, no old-scene reads, no base-file rewrite, cache reuse, lexical ids/frequency and 16-bit top-ten parity covered. `bb bean-gate verify isaac-hkum` exit 2: no feature-baseline (explicitly ungated).
 - Cold-load heap delta, fixture of 2,000 rows × 384 dimensions and 1,000 scenes × 26 terms; explicit GC before/after each load in a fresh `clojure -M` invocation with memory Fs: legacy JSON int[] + string-set tokens **8,789,008 bytes**; packed short[] + int[] term ids **5,263,040 bytes** (40.1% less). Vector payload 3,072,000 → 1,536,000 bytes. Measurement script: `/tmp/hkum-heap.clj` (local, not committed); figures are approximate heap deltas and include index-object overhead.
 - Verification handoff: implementation stays on `bean/isaac-hkum`; no main-sha yet. Reviewer should evaluate the short[] fallback and segment crash behavior before landing.
+
+
+
+## Verification failed (2026-12-10)
+
+HEAD: isaac-episodes bean/isaac-hkum b040c00 (isaac main 53eb224a)
+Working tree: clean; reviewed detached worktree at b040c00.
+
+Legacy packed index migration breaks episode close. Existing production :short-le index.edn files from origin/main have :scenes with string-set :tokens and a string-keyed :df map, but no :vocabulary. `unpack-words` in src/isaac/session/episodes/recall/index.clj preserves that legacy shape; `index-episode!` calls `extend-words`, which assumes :term-ids is callable and :df is int[]. Reproduction in the review worktree: create a short-le index, replace its metadata with origin/main-compatible :scenes {"old" {:tokens #{"wine"}}}, :df {"wine" 1}, remove :vocabulary; write a closed episode and call `index-episode!` with grover embedding. Result: java.lang.NullPointerException in clojure.core/complement (the `(remove (:term-ids old))` expression). Consequently the first close after deploying this change cannot add to an existing packed index. Add migration/normalization for pre-change packed indexes (not just vectors.json) and a regression spec verifying successful close, old/new recall, and cache contents.
+
+Fresh `bb ci` on b040c00: first attempt hit transient JDK 27 Maven HashMap ClassCastException while resolving dependencies; immediate rerun passed lint, 257 unit examples/0 failures, 106 feature examples/0 failures. No feature changes; short[] fallback acceptable. Failure is the uncovered production index upgrade path.
