@@ -1,11 +1,11 @@
 ---
 # isaac-3xq7
 title: 'Foreman CLI: start or signal and keep watching in one command'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 created_at: 2026-12-10T20:40:07Z
-updated_at: 2026-12-10T20:40:42Z
+updated_at: 2026-12-10T20:47:19Z
 ---
 
 Repo: **isaac-foreman** (`src/isaac/foreman/cli.clj`, `resources/isaac/foreman/handbook.md`).
@@ -52,3 +52,9 @@ with the feed.
 
 feature-baseline: isaac-foreman 3fde506b980ad4add0bef11367772dffc29c48a7
 feature-blob: isaac-foreman features/foreman/start_and_watch.feature ec54aa356c410f4705a482a934a18edc4cc1fb3e
+
+## Landed on main (2026-12-10)
+
+main-sha: isaac-foreman cb29466471da48218ab3f1ebef66e4baffb5122e
+
+Implementation: `start --event` births and fires in one call; `--watch` and `--until` follow from a pre-event bus subscription, with JSON/text event output and no duplicated transition. The handbook documents the one-command remote form. `bb ci` passed (specs and 84 feature examples); `bb bean-gate verify isaac-3xq7 --ref isaac-foreman=cb29466471da48218ab3f1ebef66e4baffb5122e` passed.
