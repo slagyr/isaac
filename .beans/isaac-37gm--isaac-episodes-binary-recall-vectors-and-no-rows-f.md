@@ -4,8 +4,10 @@ title: 'isaac-episodes: binary recall vectors, and no rows for deleted sessions'
 status: in-progress
 type: task
 priority: normal
+tags:
+    - unverified
 created_at: 2026-12-10T04:57:27Z
-updated_at: 2026-12-10T05:29:27Z
+updated_at: 2026-12-10T05:32:34Z
 blocked_by:
     - isaac-7pe8
 ---
@@ -74,3 +76,8 @@ Working tree: clean in both repositories and detached verification worktree.
 Acceptance failure: migrated legacy episodes remain indexed after their backing session is deleted. In src/isaac/session/episodes/recall/index.clj, list-closed-scenes sets :backing-session only from :session-id or :thread; migration writes episodes with :migrated-from but neither of these (src/isaac/session/episodes/migrate.clj). The (nil? backing-session) branch then admits the orphan. Reproduced with fs/mem-fs: create a closed legacy episode with :migrated-from "deleted-session" and a scene, create sessions/cordelia/deleted-session/session.edn, run index-crew! with stub embeddings, delete that session.edn, run index-crew! again: first {:new 2, :dropped 0}; after deletion {:new 0, :dropped 0}, with both stale rows still present in read-index. The previous missing-scene regression is fixed, but this violates "no rows for deleted sessions". Track :migrated-from as the backing session and cover this case with a deletion/pruning spec.
 
 Checks: bb ci green (246 specs, 106 feature examples); JVM clojure -M:spec -D spec/isaac/session/episodes/recall/index_spec.clj green (246 examples); foundation and agent pins reachable from origin/main; no feature-file changes. The green suites do not cover this migration case.
+
+
+## Repair submitted (2026-12-10)
+
+Migrated episodes now use :migrated-from as their backing session in recall pruning. Regression recreates the deleted-session case and asserts two rows dropped, zero newly embedded, and an empty index. Red before fix (expected 2 dropped, got 0); green after. isaac-episodes bean/isaac-37gm b406390; JVM focused spec 19 examples, bb ci 247 specs and 106 feature examples green. bb bean-gate verify isaac-37gm exits 2 (no feature-baseline); awaiting reviewer verification.
