@@ -1,13 +1,11 @@
 ---
 # isaac-yk6s
 title: 'isaac-agent: find sessions without reading every session, and cache the session index'
-status: in-progress
+status: completed
 type: task
 priority: normal
-tags:
-    - unverified
 created_at: 2026-12-10T14:55:34Z
-updated_at: 2026-12-10T15:18:33Z
+updated_at: 2026-12-10T15:25:20Z
 ---
 
 Finding a session must never read every session on disk. On 2026-12-10, after isaac-ilfg made `sessions list` check each session's turn marker, `isaac sessions list --in-flight` ran for minutes on a store with about 6,000 sessions across 25 crews. The cause is in `isaac.agent.session.store.impl-common/locate-session` and what it calls.
@@ -44,3 +42,11 @@ A performance change with unchanged behavior: the specs are the contract, and ve
 ## Work checkpoint (2026-12-10)
 
 Done: `isaac-agent` branch `bean/isaac-yk6s` at b8cd699 pushed. Indexed lookups check one path; misses probe one path per crew, never scan sidecars. Index cache uses filesystem identity/path + mtime/size; writes refresh cache. Bulk lists and marker checks read index; explicit `sessions repair-index` rebuilds and drops deleted rows. Flat-layout compatibility retained. Tests: `bb ci` green (2337 specs / 5120 assertions; 1035 features / 2588 assertions, one pre-existing pending); JVM 2,000-session listing benchmark <1s at `spec/isaac/agent/session/store/sidecar_impl_spec.clj:222`; grep confirms `scan-session-dirs` has only `repair-index!` as caller. `bb bean-gate verify isaac-yk6s` exits 2: no feature-baseline (ungated). Ready for reviewer; status remains in-progress, tagged unverified. Resume from `spec/isaac/agent/session/store/impl_common_spec.clj:185` if an index regression is identified.
+
+
+
+## Landed on main (2026-12-10)
+
+main-sha: isaac-agent 49a92c60bbc5f10c112ede9e14f0e113a6434d9f
+
+Verification: clean review worktree at b8cd699; bb ci 2337 specs/5120 assertions and 1035 features/2588 assertions (one unrelated pending), all zero failures. JVM sidecar spec: 47 examples/133 assertions, zero failures; 2,000-session list timing assertion passed. No feature edits; scan-session-dirs has only repair-index! caller in src. Foundation pin 8658ba9 reachable from origin/main.
