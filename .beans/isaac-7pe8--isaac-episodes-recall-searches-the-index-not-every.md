@@ -4,8 +4,10 @@ title: 'isaac-episodes: recall searches the index, not every scene file'
 status: in-progress
 type: bug
 priority: normal
+tags:
+    - unverified
 created_at: 2026-12-10T04:37:19Z
-updated_at: 2026-12-10T04:57:54Z
+updated_at: 2026-12-10T05:02:15Z
 ---
 
 Every recall search reads every scene file the crew has. Recall runs whenever a session opens or chains, so a burst of new sessions, such as an orchestrator spawning sub-agents, multiplies that work. On 2026-12-10, 16 concurrent openings drove the server past 600% CPU. The largest crew had 5,893 scenes, about 10,000 files under `episodes/`.
@@ -71,3 +73,8 @@ Working tree: clean in both repositories before review; implementation branch re
 Acceptance not met: the required spec comparing *old and new recall results* on the same fixture crew is missing. `spec/isaac/session/episodes/recall/query_spec.clj:67-85` checks a hard-coded order and recomputes only the lexical channel plus terms and gist against `score/lexical`; it neither invokes the old scene-based query/scorer as an independent oracle nor compares complete hits, blended scores, vector scores, recency, or warnings. A change to :score / :text / :gist / :rec could pass this test despite violating the explicit same-hits/scores/order criterion. Please add an independent legacy scene-based reference on the fixture and assert full comparable results (excluding instrumentation timings), including ordering and all score channels; then rerun `bb ci`.
 
 Additional scope note: `src/isaac/session/episodes/recall/tools.clj:76-80` still reads each returned scene for the explicit recall/search tool, so the no-scene-read claim is verified only for query itself; this was not used as the blocking reason.
+
+## Rework after verification (2026-12-10)
+
+- `isaac-episodes` `bean/isaac-7pe8` commit `81dc2f1` adds an independent scene-based reference in `query_spec.clj`. It reads episodes and scenes and computes document frequency, vectors, all score channels, ranking, stale warning, and top limit without using indexed lexical metadata. The fixture covers two episodes, routine scenes, mixed models and differing recency; compares complete hits, model, scene count and warning (excluding timings/stats).
+- Mutation check: forcing returned `:rec` to zero caused the parity example to fail. Restored source; `bb ci` passed (241 specs, 106 feature examples, zero failures). `bb bean-gate verify isaac-7pe8` exited 2: no feature baseline. Ready for independent review; implementation stays on the bean branch.
