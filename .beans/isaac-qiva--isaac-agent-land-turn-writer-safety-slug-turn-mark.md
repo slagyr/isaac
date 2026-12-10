@@ -1,7 +1,7 @@
 ---
 # isaac-qiva
 title: 'isaac-agent: land turn-writer safety, slug turn markers, dispatch-ack race fix and advisory delivery; bump foundation pin'
-status: draft
+status: todo
 type: bug
 priority: normal
 tags:
@@ -44,3 +44,6 @@ The foundation bean (scoped exception logging). Pin bump happens after its SHA e
 - `src/isaac/agent/tool/timer.clj:65-74` cancel-tool can report a timer cancelled and still let it fire once. No child delivery is lost or doubled. Follow-up: `experiments/landing-v10-timer` (in progress at last report).
 - The pick-A reply leak (injection-reply-sink-seq failed; neither artifact touches it).
 - The 2026-12-09 Grok 403s: historical cause unknown (bodies were never logged); the refusal classifier only covers future ones.
+
+feature-baseline: isaac-agent 4745943fce431b300723218c9e6628964cb9ee88
+feature-blob: isaac-agent features/session/turn_safety.feature 679c465a94dcfe3e72d34c5f520096248c9fddb2
