@@ -3,8 +3,9 @@
 title: 'isaac-episodes: recall searches the index, not every scene file'
 status: todo
 type: bug
+priority: normal
 created_at: 2026-12-10T04:37:19Z
-updated_at: 2026-12-10T04:37:19Z
+updated_at: 2026-12-10T04:47:29Z
 ---
 
 Every recall search reads every scene file the crew has. Recall runs whenever a session opens or chains, so a burst of new sessions, such as an orchestrator spawning sub-agents, multiplies that work. On 2026-12-10, 16 concurrent openings drove the server past 600% CPU. The largest crew had 5,893 scenes, about 10,000 files under `episodes/`.
@@ -42,3 +43,11 @@ So the vector half of the search is indexed, but the lexical and recency half go
 ## Ungated
 
 A performance change with unchanged behavior: there's no feature scenario to baseline. The specs above are the contract, and verification is by reviewer.
+
+## Sizes measured (2026-12-10)
+
+Largest crew: 5,893 scenes, 10 MB of scene text, about 104 distinct words per scene, a 29,000-word vocabulary. Its index today is 1.3 MB of `index.edn` plus 58.6 MB of `vectors.json` (9,180 rows × 1,536 dims), and every recall re-parses all of it.
+
+- **Adding words:** a per-scene word set is about 600k entries. As term ids against a shared vocabulary that's about 3 MB; as strings, 5–6 MB. Gist and end time add about 1 MB. So roughly +5–10% on the index, and much less than the 10 MB of scene files it stops reading.
+- **The bigger cost is the vectors.** Parsing 58.6 MB of JSON on every recall is likely the largest single cost. The in-memory cache matters as much as dropping the scene reads. Prefer a compact vector format (binary ints, or JSON written once and cached parsed) over adding to the JSON.
+- **Memory:** the cached vectors for that crew are about 56 MB of int arrays. Cache per crew, keyed to the index files.
