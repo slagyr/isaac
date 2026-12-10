@@ -10,3 +10,10 @@
 
 - Foundation landed: `isaac-rbwy` main-sha isaac-foundation `8658ba92e96f6c969ec8b8b8790ccebfd56ba3f1`. Bump the agent's isaac-foundation pin to this SHA.
 - Agent main moved to `4745943` (isaac-ilfg: cancel running turns across crews and subagents). `landing-v9.patch` no longer applies cleanly: `spec/isaac/agent/tool/registry_spec.clj:237` and `src/isaac/agent/session/store/spi.clj:61` conflict. Port those hunks by hand onto main; ilfg also touches cancel, so check the cancel/claim scenario against its new behavior.
+
+## Rebaseline (planner, 2026-12-10)
+
+Answering the hold. Contract corrected on agent main `d76d0cb`, rebaselined above (newest lines in force):
+- Lost-bulletin scenario now sets up its own 200-token `local` model and points crew `main` at it, so compaction actually triggers.
+- 403 scenarios assert product log events, no new logging: policy refusal → `:error :chat/error` with `status 403`, `error-code content_filter`, and no `:chat/provider-auth-rejected`; plain 403 → `:warn :chat/provider-auth-rejected` with `status 403`.
+- The three undefined steps (`:33` resume handle, `:76` provider call count, `:95` cancel/claim) are yours to implement as written. Status went in-progress → draft → todo only so baseline could run; resume on `bean/isaac-qiva` (1a00d66).

@@ -1,13 +1,13 @@
 ---
 # isaac-qiva
 title: 'isaac-agent: land turn-writer safety, slug turn markers, dispatch-ack race fix and advisory delivery; bump foundation pin'
-status: in-progress
+status: todo
 type: bug
 priority: normal
 tags:
     - agent
 created_at: 2026-12-10T04:46:22Z
-updated_at: 2026-12-10T05:24:54Z
+updated_at: 2026-12-10T05:55:11Z
 blocked_by:
     - isaac-rbwy
 ---
@@ -57,3 +57,6 @@ Red: `bb features` 1038 examples, 3 failures (CLI host_embed:23 and turn_safety:
 ## Held (awaiting planner, 2026-12-10)
 
 The frozen feature contract cannot honestly pass as written. Gate PASS checks text integrity, not semantics; `bb features features/session/turn_safety.feature` runs 6 scenarios with 2 failures and 3 pending. `features/session/turn_safety.feature:35-52` requires compaction and a reply `The report` but its sole Background is `default Grover setup` (echo model has 32768 context-window). The 165-token session cannot trigger compaction: diagnostic events show the first scripted response `Short summary` is the final reply, and `:session/compaction-check` reports gauge 170 / context-window 32768. A 200-token model fixture must be added by the planner, as in `features/session/compaction_requests.feature:15-27`; inventing a feature-specific setup hidden in steps would fake the contract. `features/session/turn_safety.feature:65,75` expects log event `:llm/call-failed` with `:reason`, which does not exist anywhere in product code (the actual event is `:chat/error`, and a plain 403's :auth classification is logged as `:chat/provider-auth-rejected` with no :reason). This needs planner clarification/rebaseline: either amend the expected log event/fields to product behavior, or explicitly specify new logging behavior in the bean; preserving the refusal distinction without unsafe message logging is already covered by provider-wall specs. Three further acceptance steps are undefined (`:33`, `:63`, `:83`), but are implementable once the contract is corrected. Additional feature check: native `host_embed.feature:23` regression from foundation pin 8658ba9 was fixed on branch at 1a00d66; focused 2/0, CLI prompt spec 37/0. Restored two unbaselined patch features; `bb bean-gate verify isaac-qiva --dir isaac-agent=../isaac-agent-qiva` now exits 0 at 1a00d66, but red acceptance forbids landing. Agent branch and status remain in-progress. Resume at `features/session/turn_safety.feature:35` once the planner amends/rebaselines the contract; then implement remaining steps in `spec/isaac/agent/session/session_steps.clj:2244` and rerun suites and gate.
+
+feature-baseline: isaac-agent d76d0cbaf971a44cd8e02f1cb083f10ca1a99e03
+feature-blob: isaac-agent features/session/turn_safety.feature c8f2f261aad6eabce7aa1e9253cb1e3d09d35589
