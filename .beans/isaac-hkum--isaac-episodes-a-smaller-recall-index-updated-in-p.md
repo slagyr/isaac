@@ -1,10 +1,11 @@
 ---
 # isaac-hkum
 title: 'isaac-episodes: a smaller recall index, updated in place when an episode closes'
-status: todo
+status: in-progress
 type: task
+priority: normal
 created_at: 2026-12-10T14:49:25Z
-updated_at: 2026-12-10T14:49:25Z
+updated_at: 2026-12-10T14:56:11Z
 ---
 
 After isaac-7pe8 and isaac-37gm, recall reads only the index, but the index is still larger than it needs to be in memory, and it is rebuilt whole whenever an episode closes. Measured on 2026-12-10 for the largest crew: 4,308 vector rows (2,154 scenes) and a word index over 3,254 scenes. That's 19 MB on disk (5.7 MB `index.edn`, 13 MB `vectors.bin`) and an estimated 75 MB in memory.
