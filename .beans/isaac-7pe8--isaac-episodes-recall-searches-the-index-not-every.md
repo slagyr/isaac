@@ -4,10 +4,8 @@ title: 'isaac-episodes: recall searches the index, not every scene file'
 status: in-progress
 type: bug
 priority: normal
-tags:
-    - unverified
 created_at: 2026-12-10T04:37:19Z
-updated_at: 2026-12-10T04:53:40Z
+updated_at: 2026-12-10T04:57:54Z
 ---
 
 Every recall search reads every scene file the crew has. Recall runs whenever a session opens or chains, so a burst of new sessions, such as an orchestrator spawning sub-agents, multiplies that work. On 2026-12-10, 16 concurrent openings drove the server past 600% CPU. The largest crew had 5,893 scenes, about 10,000 files under `episodes/`.
@@ -60,3 +58,16 @@ Largest crew: 5,893 scenes, 10 MB of scene text, about 104 distinct words per sc
 - `isaac-episodes` branch `bean/isaac-7pe8`, commit `1a2d5e6`: index stores all sealed scenes (including routine), token sets, document frequencies, gist, episode id and end time; query scores from index only. Parsed vector/lexical data cached by filesystem/root/crew with both files' modification stamps and sizes; writer invalidates cache. Old index reports `:stale-index` with `isaac episodes index --rebuild` guidance.
 - Specs cover zero episode reads, cache reuse and rewrite invalidation, lexical scoring/ranking parity (including routine scenes), seal updates and legacy index. `bb ci` passed (106 feature examples, 0 failures); `bb bean-gate verify isaac-7pe8` exited 2: no feature baseline.
 - Ready for independent review. Implementation remains on bean branch; no isaac source changes.
+
+
+
+## Verification failed (2026-12-10)
+
+HEAD: isaac-episodes bean/isaac-7pe8 1a2d5e6 (origin/main 0e75f07); isaac main 57a1d537.
+Working tree: clean in both repositories before review; implementation branch remains unlanded.
+
+`bb ci` on the implementation worktree passed (241 specs / 106 feature examples, zero failures); no feature files changed and isaac-agent / isaac-foundation dependency pins are reachable from their origin/main.
+
+Acceptance not met: the required spec comparing *old and new recall results* on the same fixture crew is missing. `spec/isaac/session/episodes/recall/query_spec.clj:67-85` checks a hard-coded order and recomputes only the lexical channel plus terms and gist against `score/lexical`; it neither invokes the old scene-based query/scorer as an independent oracle nor compares complete hits, blended scores, vector scores, recency, or warnings. A change to :score / :text / :gist / :rec could pass this test despite violating the explicit same-hits/scores/order criterion. Please add an independent legacy scene-based reference on the fixture and assert full comparable results (excluding instrumentation timings), including ordering and all score channels; then rerun `bb ci`.
+
+Additional scope note: `src/isaac/session/episodes/recall/tools.clj:76-80` still reads each returned scene for the explicit recall/search tool, so the no-scene-read claim is verified only for query itself; this was not used as the blocking reason.
