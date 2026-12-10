@@ -48,3 +48,8 @@ After isaac-7pe8 and isaac-37gm, recall reads only the index, but the index is s
 ## Ungated
 
 A performance and storage change with unchanged results (within the stated parity): the specs are the contract, and verification is by reviewer.
+
+## Work checkpoint (2026-12-10)
+
+Done: branch `isaac-episodes/bean/isaac-hkum` pushed at `a512b6d`. Short-array vectors, integer vocabulary/DF, per-episode atomic segments, incremental cache, missing-scene skip, full rebuild/prune; focused `bb spec --focus spec/isaac/session/episodes/recall/query_spec.clj` green (256 examples); previous `bb ci` green (before final missing-scene change).
+Next: run `bb ci`, add a cold-load heap delta fixture measurement and verify the int8 fallback contract; review segment publication/crash and scene existence rules; close with `bb bean-gate verify isaac-hkum` (ungated, exit 2 expected). Resume at `src/isaac/session/episodes/recall/query.clj:155` and `spec/isaac/session/episodes/recall/index_spec.clj:190`.
