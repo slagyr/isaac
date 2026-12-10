@@ -4,8 +4,10 @@ title: 'isaac-episodes: binary recall vectors, and no rows for deleted sessions'
 status: in-progress
 type: task
 priority: normal
+tags:
+    - unverified
 created_at: 2026-12-10T04:57:27Z
-updated_at: 2026-12-10T05:09:09Z
+updated_at: 2026-12-10T05:18:15Z
 blocked_by:
     - isaac-7pe8
 ---
@@ -41,3 +43,8 @@ A storage-format change with identical recall results: the specs are the contrac
 ## Order
 
 Blocked by isaac-7pe8, which rewrites the same read path in `recall/index.clj` and adds the cache. Dispatch after it lands.
+
+
+## Implementation (2026-12-10)
+
+Binary little-endian short vectors, typed NIO bulk buffers, legacy JSON migration on next index, cache invalidation, missing-session/scene pruning, and CLI dropped-row reporting. Branch `isaac-episodes:bean/isaac-37gm` at `6b99b5b`; foundation pin updated to `edc1848` for raw byte filesystem APIs. `bb ci` green (244 specs, 106 feature examples); Babashka CLI binary round-trip green. Gate exit 2 (ungated); reviewer to verify and land.
