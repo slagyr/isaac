@@ -1,13 +1,11 @@
 ---
 # isaac-7pe8
 title: 'isaac-episodes: recall searches the index, not every scene file'
-status: in-progress
+status: completed
 type: bug
 priority: normal
-tags:
-    - unverified
 created_at: 2026-12-10T04:37:19Z
-updated_at: 2026-12-10T05:02:15Z
+updated_at: 2026-12-10T05:06:49Z
 ---
 
 Every recall search reads every scene file the crew has. Recall runs whenever a session opens or chains, so a burst of new sessions, such as an orchestrator spawning sub-agents, multiplies that work. On 2026-12-10, 16 concurrent openings drove the server past 600% CPU. The largest crew had 5,893 scenes, about 10,000 files under `episodes/`.
@@ -78,3 +76,11 @@ Additional scope note: `src/isaac/session/episodes/recall/tools.clj:76-80` still
 
 - `isaac-episodes` `bean/isaac-7pe8` commit `81dc2f1` adds an independent scene-based reference in `query_spec.clj`. It reads episodes and scenes and computes document frequency, vectors, all score channels, ranking, stale warning, and top limit without using indexed lexical metadata. The fixture covers two episodes, routine scenes, mixed models and differing recency; compares complete hits, model, scene count and warning (excluding timings/stats).
 - Mutation check: forcing returned `:rec` to zero caused the parity example to fail. Restored source; `bb ci` passed (241 specs, 106 feature examples, zero failures). `bb bean-gate verify isaac-7pe8` exited 2: no feature baseline. Ready for independent review; implementation stays on the bean branch.
+
+
+
+## Landed on main (2026-12-10)
+
+main-sha: isaac-episodes a7aac49e5cdbdbcb0d4e0b3149791feaf664be6e
+
+Verification: bb ci passed (241 specs / 106 feature examples, zero failures); fixture scene-based full-result parity, no episode reads, cache rewrite invalidation, stale-index rebuild guidance and seal refresh checked. No feature files modified; sibling pins reachable from origin/main. Squash-merged verified tree onto isaac-episodes main.
