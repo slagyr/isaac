@@ -1,7 +1,7 @@
 ---
 # isaac-rbwy
 title: 'isaac-foundation: nine catch sites log the full exception class, public log/ex unchanged'
-status: draft
+status: todo
 type: bug
 priority: normal
 tags:
@@ -43,3 +43,6 @@ Apply `experiments/foundation-landing-scoped/combined.patch` from the lab repo (
 - Removing the raw message from public `log/ex` is a separate bean (needs discord/http spec updates).
 - Fresh-JVM isolation CI task (`experiments/foundation-composed-suite/ci-isolation-proposal.patch`, SHA-256 `9d1487e8bb8eb22f457adad287b9a9aeb20a25e0dd6b9c39fe44eb8cfa273513`): file next or fold in; planner's call.
 - isaac-agent needs a foundation pin bump after this lands (see the agent bean).
+
+feature-baseline: isaac-foundation 39b7acf602ceb57309f571ada43cca8163776f8e
+feature-blob: isaac-foundation features/component/failure_logging.feature 6fe88bc5e65c3d586db0dbe182eb6f8835d4e168
