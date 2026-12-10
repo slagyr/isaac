@@ -1,13 +1,11 @@
 ---
 # isaac-ulmc
 title: 'isaac-episodes: one-byte recall vectors, scaled per vector'
-status: in-progress
+status: completed
 type: task
 priority: normal
-tags:
-    - unverified
 created_at: 2026-12-10T16:58:30Z
-updated_at: 2026-12-10T17:36:27Z
+updated_at: 2026-12-10T17:43:44Z
 ---
 
 Store recall vectors as one byte per value, with a scale per vector. isaac-hkum kept 16-bit vectors (`short[]` in memory) as its fallback, without measuring 8-bit ranking.
@@ -73,3 +71,11 @@ Reviewer ran bb ci: 259 specs, 106 features, 0 failures; Babashka cosine smoke c
 ## Repair (2026-12-10)
 
 Implementation branch `isaac-episodes bean/isaac-ulmc` at `e81e885` (pushed). Restored pre/post migration recall comparison for JSON: actual query hit identity, rank, scene count, warning and blended score tolerance <0.005 against original source-derived quantized vectors; cosine checks per scene and channel. `:short-le` now compares two source short rows against converted ranked recall, not only format; old hkum segment compares source short row against converted segment in ranking and cosine. The 1,000 × 1,536 unit-vector parity fixture now uses 100 independently generated Gaussian queries (seed 271828): top-1 98/100, top-10 overlap 9.82, all 16-bit top-5 retained, max cosine error 0.00113. `bb ci`: 259 specs / 865 assertions, 106 features / 576 assertions, zero failures. `bb bean-gate verify isaac-ulmc`: exit 2 (no feature-baseline); reviewer verification required.
+
+
+
+## Landed on main (2026-12-10)
+
+main-sha: isaac-episodes 5ad07176037746068e17a55a09932874c8de9e88
+
+Verification: independently reran `bb ci` on clean implementation/rebased branch (259 specs, 865 assertions; 106 features, 576 assertions; 0 failures), JVM and Babashka byte-cosine smoke checks; reviewed int8 round-trip, legacy conversion ranking and score parity, independent-query fixture, warm cache append, heap measurement, feature diff (none), and all sibling pins (reachable from origin/main).
