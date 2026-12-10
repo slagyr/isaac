@@ -1,13 +1,11 @@
 ---
 # isaac-ilfg
 title: 'isaac-agent: cancel any running turn, including sub-agents and other crews'
-status: in-progress
+status: completed
 type: bug
 priority: normal
-tags:
-    - unverified
 created_at: 2026-12-10T04:31:54Z
-updated_at: 2026-12-10T05:16:18Z
+updated_at: 2026-12-10T05:23:57Z
 ---
 
 An operator can't stop a running turn unless it belongs to a top-level session in the default crew. Seen on 2026-12-10 while stopping a night of lab work.
@@ -47,3 +45,12 @@ Implementation branches: `isaac-agent:bean/isaac-ilfg` at eb6c6a1 (rebased on ba
 - Agent `bb spec`: 2225 examples, 0 failures, 4673 assertions. Agent full `bb features`: 1029 examples, 0 failures, 2571 assertions, 1 existing pending (215.5s). Focused cancel/suspend/CLI suite: 48/0/149; Lido targeted spec: 24/0/86 and `features/busy_on_open.feature`: 3/0/4 against local agent checkout. `bb config-bypass-lint`, `bb lint-cli-host`, diff checks clean. An earlier full feature run had four failures: three ack/router order-dependent failures reproduced on clean `origin/main`; the fourth suspend failure was repaired. Full rerun is green.
 
 Gate: `bb bean-gate verify isaac-ilfg` exits 2 (`no feature-baseline`). Leave in-progress and mark unverified for reviewer. Resume in `isaac-agent/src/isaac/agent/session/cli.clj:338` or `isaac-lido/src/isaac/lido/sessions.clj:155` if verification finds a defect.
+
+
+
+## Landed on main (2026-12-10)
+
+main-sha: isaac-agent 4745943fce431b300723218c9e6628964cb9ee88
+main-sha: isaac-lido 0a6c592e3b48246da2e0e78c0d507de853c126a6
+
+Verified by perceptor@verify-isaac-ilfg: agent bb spec 2225/0/4673, bb features 1029/0/2571 (one existing pending); agent config-bypass-lint and lint-cli-host clean. Lido bb ci: specs 195/0/720, JVM features 105/0/290, browser specs 187/0/516; focused busy_on_open 3/0/4. Lido agent pins repointed to landed agent main sha before CI and squash. No feature files changed in either implementation diff.
