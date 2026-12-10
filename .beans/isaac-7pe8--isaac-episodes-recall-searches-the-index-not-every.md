@@ -4,8 +4,10 @@ title: 'isaac-episodes: recall searches the index, not every scene file'
 status: in-progress
 type: bug
 priority: normal
+tags:
+    - unverified
 created_at: 2026-12-10T04:37:19Z
-updated_at: 2026-12-10T04:48:11Z
+updated_at: 2026-12-10T04:53:40Z
 ---
 
 Every recall search reads every scene file the crew has. Recall runs whenever a session opens or chains, so a burst of new sessions, such as an orchestrator spawning sub-agents, multiplies that work. On 2026-12-10, 16 concurrent openings drove the server past 600% CPU. The largest crew had 5,893 scenes, about 10,000 files under `episodes/`.
@@ -51,3 +53,10 @@ Largest crew: 5,893 scenes, 10 MB of scene text, about 104 distinct words per sc
 - **Adding words:** a per-scene word set is about 600k entries. As term ids against a shared vocabulary that's about 3 MB; as strings, 5–6 MB. Gist and end time add about 1 MB. So roughly +5–10% on the index, and much less than the 10 MB of scene files it stops reading.
 - **The bigger cost is the vectors.** Parsing 58.6 MB of JSON on every recall is likely the largest single cost. The in-memory cache matters as much as dropping the scene reads. Prefer a compact vector format (binary ints, or JSON written once and cached parsed) over adding to the JSON.
 - **Memory:** the cached vectors for that crew are about 56 MB of int arrays. Cache per crew, keyed to the index files.
+
+
+## Implementation (2026-12-10)
+
+- `isaac-episodes` branch `bean/isaac-7pe8`, commit `1a2d5e6`: index stores all sealed scenes (including routine), token sets, document frequencies, gist, episode id and end time; query scores from index only. Parsed vector/lexical data cached by filesystem/root/crew with both files' modification stamps and sizes; writer invalidates cache. Old index reports `:stale-index` with `isaac episodes index --rebuild` guidance.
+- Specs cover zero episode reads, cache reuse and rewrite invalidation, lexical scoring/ranking parity (including routine scenes), seal updates and legacy index. `bb ci` passed (106 feature examples, 0 failures); `bb bean-gate verify isaac-7pe8` exited 2: no feature baseline.
+- Ready for independent review. Implementation remains on bean branch; no isaac source changes.
