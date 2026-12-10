@@ -4,8 +4,10 @@ title: 'isaac-episodes: a smaller recall index, updated in place when an episode
 status: in-progress
 type: task
 priority: normal
+tags:
+    - unverified
 created_at: 2026-12-10T14:49:25Z
-updated_at: 2026-12-10T15:20:14Z
+updated_at: 2026-12-10T15:24:24Z
 ---
 
 After isaac-7pe8 and isaac-37gm, recall reads only the index, but the index is still larger than it needs to be in memory, and it is rebuilt whole whenever an episode closes. Measured on 2026-12-10 for the largest crew: 4,308 vector rows (2,154 scenes) and a word index over 3,254 scenes. That's 19 MB on disk (5.7 MB `index.edn`, 13 MB `vectors.bin`) and an estimated 75 MB in memory.
@@ -67,3 +69,10 @@ Working tree: clean; reviewed detached worktree at b040c00.
 Legacy packed index migration breaks episode close. Existing production :short-le index.edn files from origin/main have :scenes with string-set :tokens and a string-keyed :df map, but no :vocabulary. `unpack-words` in src/isaac/session/episodes/recall/index.clj preserves that legacy shape; `index-episode!` calls `extend-words`, which assumes :term-ids is callable and :df is int[]. Reproduction in the review worktree: create a short-le index, replace its metadata with origin/main-compatible :scenes {"old" {:tokens #{"wine"}}}, :df {"wine" 1}, remove :vocabulary; write a closed episode and call `index-episode!` with grover embedding. Result: java.lang.NullPointerException in clojure.core/complement (the `(remove (:term-ids old))` expression). Consequently the first close after deploying this change cannot add to an existing packed index. Add migration/normalization for pre-change packed indexes (not just vectors.json) and a regression spec verifying successful close, old/new recall, and cache contents.
 
 Fresh `bb ci` on b040c00: first attempt hit transient JDK 27 Maven HashMap ClassCastException while resolving dependencies; immediate rerun passed lint, 257 unit examples/0 failures, 106 feature examples/0 failures. No feature changes; short[] fallback acceptable. Failure is the uncovered production index upgrade path.
+
+
+## Implementation repair (2026-12-10)
+
+• Fixed production :short-le index migration: old string-set scenes and map df are normalized to primitive term ids and df on cold load, before warm-cache episode extension. A missing lexical index remains stale pending manual rebuild.
+• Regression covers old recall, new episode close, warm cache without index reread, and both old/new recall. bb ci green: 258 unit examples, 106 feature examples, zero failures. bb bean-gate verify isaac-hkum exit 2 (no feature-baseline).
+• isaac-episodes bean/isaac-hkum commit 6cba476 pushed; implementation remains on bean branch for reviewer. No main-sha yet.
