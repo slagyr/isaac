@@ -1,14 +1,14 @@
 ---
 # isaac-vhp8
 title: 'isaac-lido: sign in with Google (and other methods), one identity per person, methods defined once and chosen by config'
-status: in-progress
+status: completed
 type: feature
 priority: high
 tags:
     - lido
     - auth
 created_at: 2026-12-07T16:10:35Z
-updated_at: 2026-12-11T03:54:22Z
+updated_at: 2026-12-11T03:55:29Z
 blocked_by:
     - isaac-z362
 ---
@@ -80,3 +80,5 @@ A person admitted by an OIDC rule should arrive on the turn as a handle, so isaa
 Implementation landed: isaac-lido main@1bae091 (bean/isaac-vhp8). `bb ci` green; `bb bean-gate verify isaac-vhp8` exit 0 on main. Sign-in feature scenarios: 9 passing, no @wip.
 
 Checkpoint (scrapper@bean-isaac-vhp8): Implemented sign-in configuration, API policy, Google page, docs and nine scenarios; isaac-lido main@1bae091 and bean/isaac-vhp8 pushed. Last bb ci green and bean-gate exit 0 before planner refinement. Next: implement planner note: OIDC :from must be an authenticated :handle for contacts; pasted tokens stay :http. Resume at isaac-lido-vhp8/spec/isaac/lido/http_spec.clj:275, then src/isaac/lido/http.clj:249; rerun bb ci and gate, land follow-up and complete bean.
+
+Final: planner refinement landed isaac-lido main@37e3779; OIDC turn starters are authenticated Lido handles; token starters remain HTTP principals. bb ci green (204+ specs, 115 feature scenarios, 190 browser specs); bean-gate exit 0 on main@37e3779.
