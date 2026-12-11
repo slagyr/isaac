@@ -1,14 +1,14 @@
 ---
 # isaac-dfup
 title: 'isaac-gchat: each Chat line names its speaker through Agent''s lookup'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - gchat
     - contacts
 created_at: 2026-12-11T04:27:12Z
-updated_at: 2026-12-11T16:21:07Z
+updated_at: 2026-12-11T16:48:56Z
 parent: isaac-zt1x
 blocked_by:
     - isaac-vmcp
