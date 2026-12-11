@@ -59,7 +59,7 @@
                                       :git/sha "86210d9c3957d03044c72e823a8516ab33187c1e"}
                               :desc  "Worksite registry, locks, and pools — named working directories for crews."}
  :isaac.handbook             {:coord {:git/url "https://github.com/slagyr/isaac-handbook.git"
-                                      :git/sha "46f0b0dbcc5bd5350e4886dcefe351d63d64804b"}
+                                      :git/sha "1fd7a1af550a29832c6ec51aa83efde9f6d5579d"}
                               :desc  "Isaac's operating handbook (POH) — handbook__read surfaces installed modules' handbook chapters to a crew; handbook__configure changes config through the same tool."}
  :isaac.lido                 {:coord {:git/url "https://github.com/slagyr/isaac-lido.git"
                                       :git/sha "0f98926cae4a250a980d13664edd80165133be4d"}
