@@ -8,10 +8,7 @@ tags:
     - lido
     - auth
 created_at: 2026-12-07T16:10:35Z
-updated_at: 2026-12-11T03:51:58Z
-=======
-updated_at: 2026-12-11T03:53:22Z
->>>>>>> 355d6e8c (isaac-vhp8: complete after passing gate)
+updated_at: 2026-12-11T03:54:22Z
 blocked_by:
     - isaac-z362
 ---
@@ -81,3 +78,5 @@ feature-blob: isaac-lido features/sign_in.feature ec2de7947281bd96557805d42e6f20
 A person admitted by an OIDC rule should arrive on the turn as a handle, so isaac-contacts can name them: `:from {:kind :handle :comm :lido :id <email> :name <display name> :email <email> :authenticated true}`. Agent's identifiers only resolve `:kind :handle`. A pasted-token principal stays `{:kind :http :id <principal name>}`, as the scenario asserts. This refines the Turn attribution paragraph above; no scenario changes.
 
 Implementation landed: isaac-lido main@1bae091 (bean/isaac-vhp8). `bb ci` green; `bb bean-gate verify isaac-vhp8` exit 0 on main. Sign-in feature scenarios: 9 passing, no @wip.
+
+Checkpoint (scrapper@bean-isaac-vhp8): Implemented sign-in configuration, API policy, Google page, docs and nine scenarios; isaac-lido main@1bae091 and bean/isaac-vhp8 pushed. Last bb ci green and bean-gate exit 0 before planner refinement. Next: implement planner note: OIDC :from must be an authenticated :handle for contacts; pasted tokens stay :http. Resume at isaac-lido-vhp8/spec/isaac/lido/http_spec.clj:275, then src/isaac/lido/http.clj:249; rerun bb ci and gate, land follow-up and complete bean.
