@@ -1,83 +1,74 @@
 ---
 # isaac-vhp8
 title: 'isaac-lido: sign in with Google (and other methods), one identity per person, methods defined once and chosen by config'
-status: draft
+status: todo
 type: feature
+priority: high
 tags:
     - lido
     - auth
 created_at: 2026-12-07T16:10:35Z
-updated_at: 2026-12-07T16:10:35Z
+updated_at: 2026-12-10T23:59:47Z
+blocked_by:
+    - isaac-z362
 ---
+
+Repo: **isaac-lido**. Waits on isaac-z362 (isaac-http: one trust rule admits several people, each their own principal).
 
 ## Why
 
-Lido signs in with one pasted static token. Before Lido goes on skiff, Micah wants people to sign in with their Google accounts, see who is signed in, and know who said what in a chat. Lido should offer several sign-in methods at once (pasted token, Google, later another provider), chosen by config. A sign-in method used in several places (Lido, and later other doors) is defined once and referred to by name.
+Lido signs in with one pasted static token. Before Lido goes on skiff, Micah wants people to sign in with their Google accounts and to see who is signed in. Lido should offer several sign-in methods at once (pasted token, Google, later another provider), chosen by config. A method is defined once and referred to by name.
 
-Decisions (2026-12-07, Micah):
+## Decisions (Micah)
+
+2026-12-07:
 - Lido config lists the sign-in methods it allows. There can be more than one.
-- A sign-in method is defined once and reused by name.
-- Every signed-in person has their own identity: Lido knows who is signed in and who is chatting.
-- An email allow-list is part of the sign-in method's config.
-- Google Cloud setup on skiff (Web OAuth client, JavaScript origin) happens when the module is installed there. Not part of this bean.
+- A sign-in method is defined once (an `http.auth.identity` rule) and reused by name.
+- Every signed-in person has their own identity.
+- The email allow-list is part of the sign-in method's config.
+- Google Cloud setup (Web OAuth client, JavaScript origin) happens when the module is installed on a host. Not part of this bean.
 
-## What exists (deployed: isaac-http 1dfefc4, isaac-google e50b84f, isaac-lido c70dbf8)
+2026-12-10:
+- Every signed-in person sees every Lido session. Per-person visibility may come later.
+- The browser keeps using Google's one-hour ID token, refreshed silently. No Isaac session token for now.
+- `:sign-in` lives in Lido's config. Move it into isaac-http when a second door needs it.
+- Showing who said each message in the transcript is not this bean. Micah: the context module should solve that.
 
-- `http.auth.principals`: named static tokens (hashed), e.g. `:micah-lido`. These already give each holder an identity.
-- `http.auth.identity`: named OIDC trust rules (`:issuer :jwks :audience :claims :principal`). isaac-http checks signature, issuer, audience, expiry and exact claim matches. `:audience`/`:claims` may be config refs. Modules can register rules too (isaac-google does this for Pub/Sub). This registry is where a method gets defined once.
-- Limits: a rule grants one fixed principal (everyone signed in through it is the same name); claims only match exactly.
+## Change
 
-## Design (draft)
-
-**Define once.** A Google sign-in method is an identity rule in `http.auth.identity`. Its audience points at the Google client ID in the Google module's config, so the ID is written in one place:
-
-```clojure
-;; config/http.edn
-{:auth {:identity
-        {:google-harbor
-         {:issuer    "https://accounts.google.com"
-          :jwks      "https://www.googleapis.com/oauth2/v3/certs"
-          :audience  [:google :harbor :oauth :web-client-id]   ; config ref
-          :claims    {:email_verified true
-                      :email #{"ada@harbor.test" "…"}}         ; a set = any of (allow-list)
-          :principal {:name-claim :email                         ; one principal per person
-                      :scopes #{:lido}}}}
-        :principals {:micah-lido {:hash "sha256:…" :scopes #{:lido}}}}}
-```
-
-(A domain rule instead of a list would be `:claims {:hd "harbor.test"}`.)
-
-**Choose per door.** Lido lists the methods it offers:
+**Config.** `lido.sign-in` is a vector of method names. `:token` is the pasted token (any `http.auth.principals` entry holding `:lido`). Any other name must be a rule under `http.auth.identity`; config validation rejects unknown names. Unset means `[:token]`.
 
 ```clojure
-;; config/lido.edn (or :lido in isaac.edn)
-{:sign-in [:token :google-harbor]}
+{:lido {:sign-in [:token :harbor-google]}
+ :http {:auth {:identity {:harbor-google {:issuer    "https://accounts.google.com"
+                                          :jwks      "https://www.googleapis.com/oauth2/v3/certs"
+                                          :audience  "<web client id>"
+                                          :claims    {:email_verified true :email #{"ada@harbor.test"}}
+                                          :principal {:name-claim :email :scopes #{:lido}}}}}}}
 ```
 
-- `:token`: the paste-a-token box (any `http.auth.principals` entry with the `:lido` scope).
-- any other keyword: a named identity rule. Validation rejects unknown names.
-- A request is accepted only if it was authenticated by one of the listed methods. A Google token that's valid for another door is refused here unless Lido lists that rule.
+**Enforcement.** Every `/lido/api/*` handler accepts a request only when its principal's `:via` (isaac-z362) is in `lido.sign-in`; otherwise 403. Do this in one place, not per handler.
 
-**Per-person identity.**
-- isaac-http: `:principal {:name-claim :email}` names the principal from the verified token's claim (e.g. `ada@harbor.test`), instead of one fixed name. Display name and picture come from the token's `name`/`picture` claims. The fixed `:name` form keeps working.
-- isaac-http: a set in `:claims` matches any member (the allow-list). Exact matching is unchanged for other values.
-- Lido shows who is signed in (user menu), and user messages in the transcript and audit log carry the principal who sent them.
+**`GET /lido/sign-in`** (declared `:public true`; the operator lists it under `http.public`): `{"methods": [{"type": "token"} {"type": "oidc" "id": … "issuer": … "client-id": <the rule's resolved audience>}]}`, in config order. A client ID is not a secret.
 
-**The sign-in page has to know its methods before anyone is signed in.** Google's button runs in the browser and needs the OAuth client ID to draw itself. Today every `/lido/api/*` route requires a token, including settings, so the page can't learn which buttons to show. Add a public `GET /lido/api/sign-in` that returns the enabled methods and their public parameters (`[{:type :token} {:type :google :client-id "…"}]`). A Google client ID isn't a secret; it's printed on every Google sign-in page.
+**`GET /lido/api/me`**: `{"id" "name" "email" "picture" "method"}` from the request principal. `name` falls back to the id; `method` is `"token"` or the rule id.
 
-**Browser flow (Google).** Google Identity Services script → Google-signed ID token → sent as `Authorization: Bearer` exactly like the pasted token. The token expires after an hour, and the script refreshes it silently. No Google tokens are stored on the host, and none of the `isaac google login` API-consent machinery is involved.
+**Turn attribution.** `message-handler` passes `:from {:kind :http :id <principal name> :name … :email …}` to the dispatch, so the turn record says who started it.
 
-## Open
+**Page.**
+- On load, when signed out, fetch `/lido/sign-in` and dispatch `[:sign-in/methods methods]`. The sign-in view shows the token form only when `token` is listed, and for an `oidc` method whose issuer is `https://accounts.google.com` a `p.sign-in-with` "Sign in with Google" above the Google Identity Services button.
+- Google flow: load the GIS script, `google.accounts.id.initialize` with the method's client ID, render its button; the credential (an ID token) becomes the page's bearer exactly like a pasted token. Refresh it before it expires (auto-select); a 401 returns to the sign-in view as today.
+- After sign-in, fetch `/lido/api/me` and dispatch `[:me/loaded me]`; the user menu shows `div.user-menu-who` with the name, and the picture when there is one. Sign out also calls `google.accounts.id.disableAutoSelect`.
+- Bump the test pin of isaac-http to the commit that lands isaac-z362 (deps.edn and bb.edn).
+- Handbook chapter: `lido.sign-in`, the `/lido/sign-in` door to open, and the Google Cloud setup (Web application OAuth client, the host's origin as an authorized JavaScript origin).
 
-- Session visibility: does every signed-in person see every Lido session, or only their own (plus shared ones)?
-- Trade Google's 1-hour token for an Isaac session token the host can revoke? Leaning later, not now.
-- Where `:sign-in` lives: `:lido :sign-in` in config, or a generic per-route-scope setting in isaac-http so other doors reuse it.
+## Acceptance
 
-## Acceptance (draft, scenarios to be written)
+- [ ] The nine scenarios in `features/sign_in.feature` pass with `@wip` removed.
+- [ ] Existing `doors.feature` and `user_menu.feature` scenarios still pass unchanged.
+- [ ] Unit specs cover: `/lido/sign-in` omits nothing listed and adds nothing unlisted; `me` for an OIDC principal without a `name` claim falls back to the id; the `:from` of a turn sent by an OIDC principal carries id, name and email.
+- [ ] Browser spec: the sign-in view with only an `oidc` method renders without the token form.
+- [ ] `bb ci` green.
 
-- [ ] Lido with `:sign-in [:token :google-harbor]` accepts a pasted token and a valid Google ID token, and refuses a Google token whose email isn't on the list.
-- [ ] A rule not listed in Lido's `:sign-in` is refused at Lido even though the token is valid.
-- [ ] Two people signed in through the same Google rule appear as two principals, named by email, in Lido and in the request log.
-- [ ] `GET /lido/api/sign-in` is public and lists the enabled methods with the Google client ID.
-- [ ] Unknown names in `:sign-in` fail config validation.
-- [ ] `bb ci` green on isaac-http and isaac-lido.
+feature-baseline: isaac-lido 274706e0ec1df8f6423f050393adfe2f226c9fb2
+feature-blob: isaac-lido features/sign_in.feature ec2de7947281bd96557805d42e6f203e11210792
