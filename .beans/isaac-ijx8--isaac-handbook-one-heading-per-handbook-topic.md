@@ -1,10 +1,11 @@
 ---
 # isaac-ijx8
 title: 'isaac-handbook: one heading per handbook topic'
-status: todo
+status: in-progress
 type: bug
+priority: normal
 created_at: 2026-12-11T17:20:28Z
-updated_at: 2026-12-11T17:20:28Z
+updated_at: 2026-12-11T17:21:39Z
 ---
 
 Repo: **isaac-handbook**.
