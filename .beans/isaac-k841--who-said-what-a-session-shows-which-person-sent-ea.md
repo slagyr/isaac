@@ -1,39 +1,51 @@
 ---
 # isaac-k841
-title: 'Who said what: a session shows which person sent each message'
-status: draft
+title: 'isaac-agent: a message keeps its sender, and the crew is told who is speaking'
+status: todo
 type: feature
-priority: normal
+priority: high
 tags:
     - lido
     - context
 created_at: 2026-12-11T00:00:35Z
-updated_at: 2026-12-11T03:51:58Z
+updated_at: 2026-12-11T03:58:57Z
 parent: isaac-zt1x
 ---
 
-Follow-up to isaac-vhp8 (people sign in to Lido as themselves). Part of the contacts epic, isaac-zt1x.
+Repo: **isaac-agent**. Part of the contacts epic (isaac-zt1x). Follow-up to isaac-vhp8 (people sign in to Lido as themselves).
 
 ## Why
 
-Once several people talk in one session, the readers and the crew both need to know who sent each message. The turn record already says who started it (`:from`, isaac-v403) and isaac-contacts turns a handle into a named contact (isaac-o7tm). Nothing carries that to the transcript or to the crew: a stored user message has no sender, and each comm labels speakers its own way (Google Chat writes the name into the message text).
+Once several people talk in one session, the readers and the crew both need to know who sent each message. The turn record already says who started it (`:from`, isaac-v403) and isaac-contacts turns a handle into a named contact (isaac-o7tm). Nothing carries that to the transcript or to the crew: a stored user message has no sender, and each comm labels speakers its own way.
 
 ## Rulings (Micah, 2026-12-10)
 
-- isaac-contacts owns this ("the context module should solve that" meant contacts).
+- Contacts is what names people; this covers every comm, not just Lido.
 - Both audiences: readers see who sent each message, and the crew is told who is speaking.
-- Who the sender is comes with the request: for Lido, the signed-in person's verified token. Lido passes it on the turn as a handle (see the planner note on isaac-vhp8).
-- It covers every comm, not just Lido: contacts names the same person wherever they arrive.
+- Who the sender is comes with the request (for Lido, the signed-in person's verified token) and rides the turn's `:from`.
 
-## Shape (planner's proposal, not yet ruled on)
+## Change
 
-1. **isaac-agent:** the user message a turn writes to the transcript carries the turn's `:from` as stored (the contact when one matched, else the handle). Check that a turn dispatched directly, as Lido does, has its `:from` identified like a queued turn.
-2. **isaac-contacts:** tells the crew who is speaking on each turn, through a seam in isaac-agent that lets a module add a line to the turn's input. Comms then stop writing names into message text themselves (Google Chat first).
-3. **isaac-lido:** shows the sender's name beside each user message, read from 1.
+- **Stored message.** The user message a turn writes to the transcript carries `:from`: the turn record's `:from` exactly as stored (after identifiers ran, so a contact when one matched). This holds for every path that writes a turn's input as a user message: a normal turn, a parked message, and one absorbed into a running turn. `:content` stays exactly what was sent.
+- **What the crew reads.** When a user message's `:from` is an outside party (`:kind :handle` or `:kind :contact`), the prompt shows its content as `<name>: <text>`, where name is `:name`, else `:id`. This applies to the message that starts the turn and to earlier messages replayed from the transcript, in every context mode agent builds itself. Other kinds (`:cli`, `:cron`, `:crew`, `:http`, `:submit`) are shown unlabelled. The label is added when the prompt is built, never stored.
+- A message with no `:from` (everything written before this change) is shown as it is today.
+- Handbook: the turn attribution chapter says where `:from` now also lives and how the crew sees it.
 
-Each is its own bean with scenarios; this bean becomes their parent or is replaced by them.
+Planner's choices, open to revision: the `<name>: <text>` form (it matches what the Google Chat comm writes today), and labelling every outside sender even in a one-person session.
 
-## Open
+## Not this bean
 
-- The wording and placement of the line the crew sees, and whether a one-person session (a DM, the CLI) shows it at all.
-- Whether a sender no contact lists is shown by the name the comm gave.
+- isaac-contacts gets one scenario proving a contact's name reaches the transcript and the crew (separate bean, waits on this).
+- isaac-lido shows the sender beside each message (separate bean, waits on this and isaac-vhp8).
+- The Google Chat comm writes "Sender: text" into the message itself. Once this lands it must stop, or the crew reads the name twice (separate bean; deploy the two together on a host with Google Chat).
+- Context built by other modules from stored scenes (episodes) is theirs to label.
+
+## Acceptance
+
+- [ ] The five scenarios in `features/turn/message_sender.feature` pass with `@wip` removed.
+- [ ] Unit specs cover: a parked message and an absorbed message carry `:from`; a `:contact` sender is labelled by `:name`; a message without `:from` is unlabelled; the stored `:content` never contains the label.
+- [ ] Existing attribution and transcript scenarios pass unchanged.
+- [ ] `bb ci` green.
+
+feature-baseline: isaac-agent 16bed7ae264acddfba28872c91e379c8e4b25c26
+feature-blob: isaac-agent features/turn/message_sender.feature 2c889101992ff79d591135d445ee290e5ab67c7f
