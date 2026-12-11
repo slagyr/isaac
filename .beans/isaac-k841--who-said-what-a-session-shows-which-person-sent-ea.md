@@ -8,7 +8,7 @@ tags:
     - lido
     - context
 created_at: 2026-12-11T00:00:35Z
-updated_at: 2026-12-11T04:00:36Z
+updated_at: 2026-12-11T04:22:27Z
 parent: isaac-zt1x
 ---
 
@@ -49,3 +49,10 @@ Planner's choices, open to revision: the `<name>: <text>` form (it matches what 
 
 feature-baseline: isaac-agent 16bed7ae264acddfba28872c91e379c8e4b25c26
 feature-blob: isaac-agent features/turn/message_sender.feature 2c889101992ff79d591135d445ee290e5ab67c7f
+
+
+## Landed on main (2026-12-10)
+
+main-sha: isaac-agent 8dabb12bf19f287e333c848478d60abfce943b75
+
+Implementation: transcript user messages retain the resolved sender on normal, held, absorbed, and continuation paths. Outside senders are labelled only in built prompts; handbook updated. bb ci: 2362 specs green, 1045 features green (1 pre-existing pending). Gate PASS on main.
