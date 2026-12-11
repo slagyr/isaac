@@ -58,3 +58,7 @@ Which locally run embedding model, if any, recalls our episodes about as well as
 
 ## Ungated
 Research with a report; no behavior changes. Verification is by reviewer against the report and a rerun of the harness on two models.
+
+## Work checkpoint (2026-12-11)
+
+Done: claimed; committed/pushed `bean/isaac-njsi` at a833a14. Offline evaluation harness, corpus export, question draft helper and tests are present. 6,866 text/gist rows from 434 host episodes exported to private `~/.isaac/embedding-eval/full.json`; 100 private candidate cases drafted. Python harness tests (4/4), module `bb spec` (259/259), `bb features` (106/106) green. No private text or vectors committed. Host is zanebot (Apple Silicon, 48 GiB), not a resolvable `skiff`; existing Ollama has all requested candidates. Next: fix baseline query helper at `isaac-episodes/script/embed_baseline_queries.clj:13` to use the correct `isaac.fs/real-fs` implementation for `isaac.config.api` (current exploratory command errored on mixing `isaac.foundation.fs.RealFs` with `isaac.fs/Fs`); embed only questions using resolved live config, inspect/relabel draft queries, run candidates sequentially under nice, record measurements and docs, then re-run suites and gate. The last exploratory run is RED; no product behavior changed.
