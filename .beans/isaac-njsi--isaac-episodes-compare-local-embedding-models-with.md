@@ -1,14 +1,14 @@
 ---
 # isaac-njsi
 title: 'isaac-episodes: compare local embedding models with OpenAI on our own episodes'
-status: draft
+status: todo
 type: task
 priority: normal
 tags:
     - episodes
     - recall
 created_at: 2026-12-11T17:47:09Z
-updated_at: 2026-12-11T17:47:09Z
+updated_at: 2026-12-11T17:54:18Z
 ---
 
 Repo: **isaac-episodes** (evaluation only; no production change in this bean).
