@@ -1,14 +1,14 @@
 ---
 # isaac-vmcp
 title: 'isaac-gchat: Chat keeps its own speaker lines and tells Agent so; the stored message says who sent it'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - gchat
     - contacts
 created_at: 2026-12-11T03:59:40Z
-updated_at: 2026-12-11T04:27:12Z
+updated_at: 2026-12-11T16:23:17Z
 parent: isaac-zt1x
 blocked_by:
     - isaac-k841
