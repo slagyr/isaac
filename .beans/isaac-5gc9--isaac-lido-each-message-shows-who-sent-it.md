@@ -1,14 +1,14 @@
 ---
 # isaac-5gc9
 title: 'isaac-lido: each message shows who sent it'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - lido
     - contacts
 created_at: 2026-12-11T03:59:40Z
-updated_at: 2026-12-11T16:22:03Z
+updated_at: 2026-12-11T16:26:00Z
 parent: isaac-zt1x
 blocked_by:
     - isaac-k841
