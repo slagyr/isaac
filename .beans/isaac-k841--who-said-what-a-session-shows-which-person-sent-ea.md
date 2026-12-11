@@ -1,14 +1,14 @@
 ---
 # isaac-k841
 title: 'isaac-agent: a message keeps its sender, and the crew is told who is speaking'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
     - lido
     - context
 created_at: 2026-12-11T00:00:35Z
-updated_at: 2026-12-11T03:58:57Z
+updated_at: 2026-12-11T04:00:36Z
 parent: isaac-zt1x
 ---
 
