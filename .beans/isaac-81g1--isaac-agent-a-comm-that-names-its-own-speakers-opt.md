@@ -1,13 +1,13 @@
 ---
 # isaac-81g1
 title: 'isaac-agent: a comm that names its own speakers opts out of the sender label, and comms can ask who a handle is'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
     - contacts
 created_at: 2026-12-11T04:26:47Z
-updated_at: 2026-12-11T04:26:47Z
+updated_at: 2026-12-11T04:28:28Z
 parent: isaac-zt1x
 ---
 
