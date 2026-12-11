@@ -1,14 +1,14 @@
 ---
 # isaac-z362
 title: 'isaac-http: one OIDC trust rule admits several people, each their own principal'
-status: in-progress
+status: completed
 type: feature
 priority: high
 tags:
     - auth
     - http
 created_at: 2026-12-10T23:59:28Z
-updated_at: 2026-12-11T00:01:09Z
+updated_at: 2026-12-11T00:08:34Z
 ---
 
 Repo: **isaac-http**. First half of Google sign-in for Lido (isaac-vhp8 is the Lido half and waits on this).
