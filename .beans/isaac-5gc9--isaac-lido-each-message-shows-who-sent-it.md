@@ -1,14 +1,14 @@
 ---
 # isaac-5gc9
 title: 'isaac-lido: each message shows who sent it'
-status: draft
+status: todo
 type: feature
 priority: normal
 tags:
     - lido
     - contacts
 created_at: 2026-12-11T03:59:40Z
-updated_at: 2026-12-11T03:59:40Z
+updated_at: 2026-12-11T16:22:03Z
 parent: isaac-zt1x
 blocked_by:
     - isaac-k841
@@ -44,3 +44,10 @@ Repo: **isaac-lido**. Waits on isaac-k841 (the stored user message carries `:fro
         | span.message-sender | Ada Lovelace |
 
 Draft until those scenarios are on main and baselined.
+
+feature-baseline: isaac-lido b5bbb769eead4a93255e4bd9cd595f9856b7dcd5
+feature-blob: isaac-lido features/message_sender.feature 967dfa28056d6946e958d18aaf24430d6a01eb91
+
+## Planner note (2026-12-11)
+
+Both blockers have landed. The scenarios are on isaac-lido main, @wip, in features/message_sender.feature (they replace the draft sketch above). Today the first fails with sender nil and the second finds no span.message-sender. If the stored message has no :from under Lido's current isaac-agent pin, move the pin to a commit that carries isaac-k841. Remove @wip when both pass.
