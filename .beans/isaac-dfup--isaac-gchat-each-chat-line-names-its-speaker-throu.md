@@ -1,14 +1,14 @@
 ---
 # isaac-dfup
 title: 'isaac-gchat: each Chat line names its speaker through Agent''s lookup'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - gchat
     - contacts
 created_at: 2026-12-11T04:27:12Z
-updated_at: 2026-12-11T16:48:56Z
+updated_at: 2026-12-11T16:54:36Z
 parent: isaac-zt1x
 blocked_by:
     - isaac-vmcp
@@ -42,3 +42,9 @@ feature-blob: isaac-gchat features/comm/gchat/speakers.feature cf119da0c22206fce
 ## Planner note (2026-12-11)
 
 The new Given was approved by Micah on 2026-12-10. The scenarios are on isaac-gchat main, @wip, in features/comm/gchat/speakers.feature (two scenarios; they replace the draft sketch above). The step `the party behind gchat handle "…" is known as "…"` is undefined today: implement it by registering a test identifier that answers that one handle with a contact of that name. Remove @wip when both pass.
+
+## Landed on main (2026-12-11)
+
+Speaker labels at dispatch and history rendering use Agent identify; persisted heard messages retain structured identity. Added a scenario-scoped test identifier. `bb ci`: 212 specs, 83 features green; `bb bean-gate verify isaac-dfup`: PASS.
+
+main-sha: isaac-gchat 21159d0426575717ebeb39071b39d9fbbf59b84b
