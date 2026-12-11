@@ -1,11 +1,11 @@
 ---
 # isaac-ijx8
 title: 'isaac-handbook: one heading per handbook topic'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 created_at: 2026-12-11T17:20:28Z
-updated_at: 2026-12-11T17:21:39Z
+updated_at: 2026-12-11T17:25:57Z
 ---
 
 Repo: **isaac-handbook**.
@@ -34,3 +34,10 @@ On main, in `features/headings.feature`: two are @wip and fail today; the third 
 
 feature-baseline: isaac-handbook aa0e350a6720bbdc5b3d4bd90919b4e83edb8bd1
 feature-blob: isaac-handbook features/headings.feature 81d154b2604caecb721b2e0e3ccc954d4912c68e
+
+
+## Landed on main (2026-12-11)
+
+main-sha: isaac-handbook ba2d947fab3108ba10781e4c615bca747d8472ae
+
+Validated with `bb spec`, `bb features`, `bb ci`, and `bb bean-gate verify isaac-ijx8` (PASS on squash commit). Both chapter branches and section heading behavior covered in render spec.
