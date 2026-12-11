@@ -1,13 +1,13 @@
 ---
 # isaac-81g1
 title: 'isaac-agent: a comm that names its own speakers opts out of the sender label, and comms can ask who a handle is'
-status: in-progress
+status: completed
 type: feature
 priority: high
 tags:
     - contacts
 created_at: 2026-12-11T04:26:47Z
-updated_at: 2026-12-11T04:28:28Z
+updated_at: 2026-12-11T04:44:37Z
 parent: isaac-zt1x
 ---
 
@@ -35,3 +35,11 @@ Ruling (Micah, 2026-12-10): such a comm keeps its own lines, opts out of Agent's
 
 feature-baseline: isaac-agent 4c7f9c7ff09e64276875ba4dd4df1fdbd897bd89
 feature-blob: isaac-agent features/turn/message_sender.feature cd5cdefe7f3871cf72e00ec8eb25ec95b23f2a73
+
+## Landed on main (2026-12-11)
+
+Implemented the speaker-label opt-out through direct dispatch, durable submission, parked/absorbed/continuation paths and replay; comm-facing identifier lookup uses the installed module index. The step parses the boolean, and the handbook describes both interfaces.
+
+Verification: `bb ci` — 2368 specs, 0 failures; 1046 feature examples, 0 failures, 1 pre-existing pending. `bb bean-gate verify isaac-81g1 --dir isaac-agent=../isaac-agent-isaac-81g1-land` — PASS on squash commit.
+
+main-sha: isaac-agent 4c82ece158bc7b9fd0174405bdfde1fc4debb240
