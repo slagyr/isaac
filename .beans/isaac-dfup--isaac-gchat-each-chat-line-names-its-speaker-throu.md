@@ -1,14 +1,14 @@
 ---
 # isaac-dfup
 title: 'isaac-gchat: each Chat line names its speaker through Agent''s lookup'
-status: draft
+status: todo
 type: feature
 priority: normal
 tags:
     - gchat
     - contacts
 created_at: 2026-12-11T04:27:12Z
-updated_at: 2026-12-11T04:27:12Z
+updated_at: 2026-12-11T16:21:07Z
 parent: isaac-zt1x
 blocked_by:
     - isaac-vmcp
@@ -35,3 +35,10 @@ Chat names the speaker on every line from Google's own data (display name and em
         | message | user | #"(?s)\\[thread:T1\\] Ada Lovelace: the deploy is stuck.*\\[thread:T1\\] Ada Lovelace: @Isaac can you look" |
 
 The Given is a NEW step: it registers a test identifier for one handle. Draft until Micah approves it and the scenario is on main.
+
+feature-baseline: isaac-gchat 6fd4349f6aa0087e4b6a1ba47e4f0e4d973cd7a6
+feature-blob: isaac-gchat features/comm/gchat/speakers.feature cf119da0c22206fce13ca4f98535a8773bb68c9b
+
+## Planner note (2026-12-11)
+
+The new Given was approved by Micah on 2026-12-10. The scenarios are on isaac-gchat main, @wip, in features/comm/gchat/speakers.feature (two scenarios; they replace the draft sketch above). The step `the party behind gchat handle "…" is known as "…"` is undefined today: implement it by registering a test identifier that answers that one handle with a contact of that name. Remove @wip when both pass.
