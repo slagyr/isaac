@@ -1,13 +1,13 @@
 ---
 # isaac-m8tu
 title: 'isaac-contacts: a contact''s name reaches the transcript and the crew'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - contacts
 created_at: 2026-12-11T03:59:39Z
-updated_at: 2026-12-11T04:30:37Z
+updated_at: 2026-12-11T04:30:54Z
 parent: isaac-zt1x
 blocked_by:
     - isaac-k841
