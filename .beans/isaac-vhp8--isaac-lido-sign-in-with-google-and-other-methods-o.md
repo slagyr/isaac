@@ -1,14 +1,14 @@
 ---
 # isaac-vhp8
 title: 'isaac-lido: sign in with Google (and other methods), one identity per person, methods defined once and chosen by config'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
     - lido
     - auth
 created_at: 2026-12-07T16:10:35Z
-updated_at: 2026-12-10T23:59:47Z
+updated_at: 2026-12-11T03:46:24Z
 blocked_by:
     - isaac-z362
 ---
