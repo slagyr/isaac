@@ -1,0 +1,60 @@
+---
+# isaac-njsi
+title: 'isaac-episodes: compare local embedding models with OpenAI on our own episodes'
+status: draft
+type: task
+priority: normal
+tags:
+    - episodes
+    - recall
+created_at: 2026-12-11T17:47:09Z
+updated_at: 2026-12-11T17:47:09Z
+---
+
+Repo: **isaac-episodes** (evaluation only; no production change in this bean).
+
+## Why
+Recall embeds every episode scene with OpenAI's `text-embedding-3-small` (1,536 dims) on the skiff deployment, so every conversation's text goes to OpenAI. Micah wants recall to run on the machine itself if a local model is about as good. The original design (isaac-51xy, isaac-5lri) used a local Ollama embedder (`nomic-embed-text`, 768 dims). Nobody has compared the two on our own episodes, and local embedding models have moved on since then.
+
+## Question
+Which locally run embedding model, if any, recalls our episodes about as well as `text-embedding-3-small`, at a speed and memory cost the skiff host can carry next to its other work?
+
+## Work
+1. **A test set from real episodes, kept on the host.**
+   - Around 100 queries, each with the episode or episodes that answer it:
+     - questions written from a sampled episode's own text;
+     - real recall queries taken from past `recall` tool calls whose result the crew went on to use;
+     - a handful of queries with no good answer, to check the `:floor-cos` cut-off.
+   - Write the questions with a local model, or by hand. Episode text must not be sent to any new outside service.
+   - The set and the vectors stay on the host, outside every repo. Only aggregate numbers go in the report.
+2. **The baseline.** `text-embedding-3-small` over the same episodes. The current index already holds these vectors; only the queries need embedding.
+3. **Candidates.**
+   - Current open models that run on Apple Silicon. At least `nomic-embed-text` (v1.5 or newer) and the strongest options among the Qwen3-Embedding sizes, EmbeddingGemma, bge-m3, mxbai-embed-large and snowflake-arctic-embed2, as available.
+   - Use each one's documented query and document prefixes. Say which runtime ran it (Ollama, MLX or llama.cpp).
+4. **Measurements, per model.**
+   - Recall@1, recall@5 and MRR on the test set.
+   - How well its `:floor-cos` cut-off separates answerable queries from unanswerable ones.
+   - Time to embed the full episode set and one query, on the host.
+   - Memory while loaded.
+   - Vector size, and index size with the int8 vectors from isaac-ulmc.
+5. **How it would plug in.** Recall already speaks the OpenAI embeddings API (`:api "embeddings"`, `:base-url`), and Ollama serves the same API at `/v1/embeddings`. Check whether switching is config only, plus a full `isaac episodes index --rebuild`, or needs code.
+
+## Out of scope
+- Changing the live config or index.
+- Episode gists, which `:gist-model` also sends to an outside model. Note it in the report as a follow-up.
+
+## Constraints
+- Install models and runtimes as the host user only.
+- Do not restart or reconfigure the running Isaac server.
+- Run the heavy jobs one at a time, under `nice`.
+- Remove downloaded models you won't recommend when you're done.
+
+## Acceptance
+- A report at `docs/embedding-models-2026-12.md` in isaac-episodes:
+  - the table of measurements above;
+  - the test set's construction, with no episode text;
+  - a recommendation: switch to a named model with its config and expected re-index time, or stay on OpenAI, with the reason.
+- The test harness, with no data, committed under `script/` or `dev/` in isaac-episodes. Planner reruns it for a new model.
+
+## Ungated
+Research with a report; no behavior changes. Verification is by reviewer against the report and a rerun of the harness on two models.
