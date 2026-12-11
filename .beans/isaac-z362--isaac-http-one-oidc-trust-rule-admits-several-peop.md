@@ -38,3 +38,11 @@ Decisions (Micah, 2026-12-07 and 2026-12-10): one identity per person; the email
 
 feature-baseline: isaac-http d75eacb3ce7401ae562bda21da6c014494138738
 feature-blob: isaac-http features/server/oidc_people.feature 993dfa2349072c21bf3a291b3e4b0de1efe9a628
+
+## Landed on main (2026-12-10)
+
+main-sha: isaac-http 0519df839fe3363e94a4ee6caa1a86df5c520fa7
+
+## Implementation notes
+
+The three people scenarios and existing OIDC scenarios pass. `bb ci`: 129 feature examples, 0 failures, 326 assertions; full specs green. Bean gate passed both on the branch and on the squash commit. Claim-named tokens are checked against the allow-list before verification succeeds; the request principal and audit log include its rule provenance.
