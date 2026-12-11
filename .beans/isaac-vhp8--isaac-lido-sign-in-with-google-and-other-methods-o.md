@@ -8,7 +8,7 @@ tags:
     - lido
     - auth
 created_at: 2026-12-07T16:10:35Z
-updated_at: 2026-12-11T03:46:24Z
+updated_at: 2026-12-11T03:51:58Z
 blocked_by:
     - isaac-z362
 ---
@@ -72,3 +72,7 @@ Lido signs in with one pasted static token. Before Lido goes on skiff, Micah wan
 
 feature-baseline: isaac-lido 274706e0ec1df8f6423f050393adfe2f226c9fb2
 feature-blob: isaac-lido features/sign_in.feature ec2de7947281bd96557805d42e6f203e11210792
+
+## Planner note (2026-12-10, after dispatch)
+
+A person admitted by an OIDC rule should arrive on the turn as a handle, so isaac-contacts can name them: `:from {:kind :handle :comm :lido :id <email> :name <display name> :email <email> :authenticated true}`. Agent's identifiers only resolve `:kind :handle`. A pasted-token principal stays `{:kind :http :id <principal name>}`, as the scenario asserts. This refines the Turn attribution paragraph above; no scenario changes.
