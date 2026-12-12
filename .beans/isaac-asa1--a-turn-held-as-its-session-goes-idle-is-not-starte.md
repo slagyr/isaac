@@ -7,7 +7,7 @@ priority: high
 tags:
     - turns
 created_at: 2026-12-12T00:02:44Z
-updated_at: 2026-12-12T00:08:45Z
+updated_at: 2026-12-12T00:12:21Z
 ---
 
 Repo: probably **isaac-agent** (turn queue, sessions); not confirmed. Draft: the cause is not confirmed in code and there are no scenarios yet.
@@ -50,3 +50,8 @@ The worker may add new scenarios and new feature files for this bug in the modul
 ## Acceptance
 
 The first wanted item is fixed and held by a scenario or spec that fails before the fix: a turn submitted to a session from the turn-ended observer of that session's ending turn (ended by reply, and ended by cycle limit) starts without another turn running. The safety net and the held time in `isaac turns` are built too, or split into their own beans with a note here saying why. `bb spec` and `bb features` green in every module touched.
+
+
+## Investigation (2026-12-12)
+
+The suspected lost wake is not confirmed. The deployed durable turn record `38276c3d` (revise) was claimed at 18:10:46Z and stayed `:running` until 19:00:30Z, even though its drive logged `:turn/ended :cycle-limit` at 18:26:19Z. The two later requests (`19b76db9`, `05c9c68e`) were submitted at 18:26:32Z and 18:26:49Z, while that earlier turn was still running; they started at 19:00:34Z and 19:01:18Z after it completed. Therefore these requests did NOT land in an idle session and were not waiting for a lost release: the previous turn had not returned from post-turn finalization (likely its synchronous Foreman observer). The fix needs to make the observer-triggered enqueue/release robust and investigate that long-running observer before attributing this particular hang to queue wakeup. Code: `isaac-agent/src/isaac/agent/drive/turn.clj:860-867`, `bridge/core.clj:370-400`, `turn/worker.clj:168-191`.
