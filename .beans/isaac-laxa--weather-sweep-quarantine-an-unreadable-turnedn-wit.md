@@ -1,11 +1,11 @@
 ---
 # isaac-laxa
 title: 'Weather sweep: quarantine an unreadable turn.edn without deleting data (sweep-weather-fix-v5)'
-status: todo
+status: in-progress
 type: bug
 priority: high
 created_at: 2026-12-12T05:51:04Z
-updated_at: 2026-12-12T05:51:04Z
+updated_at: 2026-12-12T05:52:46Z
 ---
 
 - Repo: isaac-agent, GitHub `main`
