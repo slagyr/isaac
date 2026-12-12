@@ -1,13 +1,13 @@
 ---
 # isaac-5zm9
 title: 'Foreman: isaac foreman force — set an instance''s state when the record is wrong'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - foreman
 created_at: 2026-12-11T23:47:58Z
-updated_at: 2026-12-11T23:47:58Z
+updated_at: 2026-12-12T00:02:54Z
 ---
 
 Repo: **isaac-foreman** (CLI, handbook). Spec: `features/foreman/force.feature` (8 `@wip` scenarios, on main).
