@@ -1,7 +1,7 @@
 ---
 # isaac-vcmh
 title: 'isaac-episodes: an unreadable recall index is reported and left alone, never replaced with an empty one'
-status: draft
+status: todo
 type: bug
 priority: critical
 tags:
@@ -48,3 +48,6 @@ A second problem showed up during the restore. `pack-words` computes `:df` as vo
   - `write-index!` of 3,000 scenes × 50 tokens finishes in under 10 seconds on the JVM.
 - `bb ci` green.
 - Out of scope: version-stamping the format so old builds refuse newer files. With this fix such a mismatch becomes an error, not data loss. A follow-up can decide.
+
+feature-baseline: isaac-episodes 9474100b76fc9395dd38b3507b5048225c4caafd
+feature-blob: isaac-episodes features/episodes/index.feature ec966c3bb495fb1679a783de8b2c578d5ca938cc
