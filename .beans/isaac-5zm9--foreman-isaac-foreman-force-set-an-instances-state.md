@@ -1,13 +1,13 @@
 ---
 # isaac-5zm9
 title: 'Foreman: isaac foreman force — set an instance''s state when the record is wrong'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - foreman
 created_at: 2026-12-11T23:47:58Z
-updated_at: 2026-12-12T00:02:54Z
+updated_at: 2026-12-12T00:07:44Z
 ---
 
 Repo: **isaac-foreman** (CLI, handbook). Spec: `features/foreman/force.feature` (8 `@wip` scenarios, on main).
@@ -47,3 +47,10 @@ Out of scope (ask Micah first): an HTTP route for forcing; deleting an instance.
 
 feature-baseline: isaac-foreman 609a05b4ba477aed3d20c7308031a191362bc593
 feature-blob: isaac-foreman features/foreman/force.feature d415cb7bf60c0befca4c7023070f519c9cd27fff
+
+
+## Landed on main (2026-12-11)
+
+main-sha: isaac-foreman 37c99ef0702ec71b185362123317fb0ab9210421
+
+Acceptance: force.feature 8 examples / 24 assertions; bb ci green (92 feature examples / 313 assertions); bean-gate PASS on squash commit. Force writes state then forced history, publishes as transition and prints only after persistence; pending actions are retained.
