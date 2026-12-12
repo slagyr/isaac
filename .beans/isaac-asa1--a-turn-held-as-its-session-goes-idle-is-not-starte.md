@@ -1,13 +1,13 @@
 ---
 # isaac-asa1
 title: A turn held as its session goes idle is not started until another turn runs in that session (34-minute hang)
-status: todo
+status: in-progress
 type: bug
 priority: high
 tags:
     - turns
 created_at: 2026-12-12T00:02:44Z
-updated_at: 2026-12-12T00:02:44Z
+updated_at: 2026-12-12T00:08:45Z
 ---
 
 Repo: probably **isaac-agent** (turn queue, sessions); not confirmed. Draft: the cause is not confirmed in code and there are no scenarios yet.
