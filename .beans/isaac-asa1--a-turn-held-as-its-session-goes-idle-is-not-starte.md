@@ -7,7 +7,7 @@ priority: high
 tags:
     - turns
 created_at: 2026-12-12T00:02:44Z
-updated_at: 2026-12-12T00:12:21Z
+updated_at: 2026-12-12T00:21:20Z
 ---
 
 Repo: probably **isaac-agent** (turn queue, sessions); not confirmed. Draft: the cause is not confirmed in code and there are no scenarios yet.
@@ -55,3 +55,8 @@ The first wanted item is fixed and held by a scenario or spec that fails before 
 ## Investigation (2026-12-12)
 
 The suspected lost wake is not confirmed. The deployed durable turn record `38276c3d` (revise) was claimed at 18:10:46Z and stayed `:running` until 19:00:30Z, even though its drive logged `:turn/ended :cycle-limit` at 18:26:19Z. The two later requests (`19b76db9`, `05c9c68e`) were submitted at 18:26:32Z and 18:26:49Z, while that earlier turn was still running; they started at 19:00:34Z and 19:01:18Z after it completed. Therefore these requests did NOT land in an idle session and were not waiting for a lost release: the previous turn had not returned from post-turn finalization (likely its synchronous Foreman observer). The fix needs to make the observer-triggered enqueue/release robust and investigate that long-running observer before attributing this particular hang to queue wakeup. Code: `isaac-agent/src/isaac/agent/drive/turn.clj:860-867`, `bridge/core.clj:370-400`, `turn/worker.clj:168-191`.
+
+
+## Checkpoint (2026-12-12)
+
+Done: `isaac-agent` bean branch `bean/isaac-asa1` commit `40a0490` pushed. Added observer-submitted follow-on spec (reply/cycle-limit), overdue idle-hold warning and recovery feature, and HELD FOR column/spec. Focused specs 43 examples green; full bb features 1047 examples green (1 pre-existing pending), focused new feature green. Investigation confirms reported 34-minute wait was *not* an idle-session lost wake: durable turn 38276c3d remained :running until 19:00:30 despite its drive ending at 18:26:19, so the queued turns were correctly blocked. Next: strengthen the regression around actual bridge/drive observer finalization rather than a mocked dispatch; check whether an extended synchronous observer can safely release earlier without racing; verify full `bb spec && bb features`, gate then ungated close. Resume at `isaac-agent-asa1/spec/isaac/agent/turn/worker_spec.clj:47` and `isaac-agent-asa1/src/isaac/agent/bridge/core.clj:370`.
