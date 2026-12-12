@@ -140,3 +140,9 @@ feature-blob: isaac-agent features/session/cli.feature 6059f657bc54e65e33833de99
 
 Done: claimed; isolated isaac-agent worktree on bean/isaac-laxa; applied reviewed v5 patch with only @wip removal from baselined feature. Added regression for retry/log-once when quarantine fails; fixed resumed subagent observer refs versus resolved observers (focused subagent scenario now green). Focused quarantine specs and new CLI feature pass.
 Next: full `bb ci` red on timing-sensitive `sidecar_impl_spec.clj:244` (2393 examples, 1 failure; under-one-second 2000-session list assertion). Re-run `bb spec --focus spec/isaac/agent/session/store/sidecar_impl_spec.clj:244`, then full `bb ci`; inspect and resolve any remaining failures, gate and land. Resume at `spec/isaac/agent/session/store/sidecar_impl_spec.clj:244` and `src/isaac/agent/drive/weather.clj:143`.
+
+## Landed on main (2026-12-12)
+
+main-sha: isaac-agent 6674259ee2307d9d9164a9fcf9be14619597497f
+
+Implementation: hard-link then unlink on real filesystem for no-clobber quarantine; unreadable marker handling isolates sweeps/cancel and releases running claim. Preserved observer refs across weather suspension and re-resolved them when resuming. Tests: `bb ci` green on rebased branch (2393 specs, 0 failures; 1050 features, 0 failures, 1 pre-existing pending); `bb bean-gate verify isaac-laxa --dir isaac-agent=../isaac-agent-kleb` PASS on main squash commit. The earlier under-one-second 2000-session perf spec failed twice in full CI and passed in isolation and final full CI; it is outside this change.
