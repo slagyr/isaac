@@ -1,15 +1,14 @@
 ---
 # isaac-m3pu
 title: 'isaac-lido: paste, drop or pick files in the composer and they go with the message'
-status: in-progress
+status: completed
 type: feature
 priority: high
 tags:
-    - lido
     - attachments
-    - unverified
+    - lido
 created_at: 2026-12-12T05:07:11Z
-updated_at: 2026-12-12T05:36:53Z
+updated_at: 2026-12-12T05:40:35Z
 ---
 
 Repo: **isaac-lido**. Companion bean in isaac-agent (`dispatch!` takes `:attachments`); both deploy together.
@@ -75,3 +74,11 @@ Reproduction: inspect spec-browser/isaac/lido/ui/app_spec.cljs:894-913. Fresh `r
 ## Repair and verify handoff (2026-12-11)
 
 Replaced the two incomplete browser examples with browser coverage that pastes a real File, observes the XHR upload path and authorization, confirms Send stays disabled and cannot dispatch before upload completion, completes the upload, sends an attachments-only message with the returned id in the message POST, and verifies the sent thumbnail fetch uses the token and renders its blob URL. The removal example verifies the chip disappears and Send is disabled. Added request factory seams to exercise XHR/fetch synchronously in Scittle. Commit isaac-lido `469d379` on `bean/isaac-m3pu` (pushed). `ISAAC_TEST_TIMEOUT_MS=180000 bb ci` exit 0: 228 unit, 123 feature, 214 browser examples; 0 failures. `bb bean-gate verify isaac-m3pu` exit 2, no feature-baseline as specified. Review and land with companion isaac-agent bean isaac-bffk.
+
+
+
+## Landed on main (2026-12-12)
+
+main-sha: isaac-lido 25fe06ab65893a170a5e028ed5d45c3d252bfbba
+
+Verification: clean bean branch 469d379; fresh ISAAC_TEST_TIMEOUT_MS=180000 bb ci exit 0 (228 specs, 123 features, 214 browser examples; zero failures). Browser upload/gating/attachment-only send/authenticated thumbnail spec checked; new feature only, no @wip; composer and messages prototypes checked. Companion isaac-agent d82039c reachable from origin/main; lido dependency pins for isaac-agent, foundation, http reachable from their origin/main. Squash tree equals tested branch. Historical unrelated test smell: feature-steps/isaac/lido/events_steps.clj:73 Thread/sleep. Existing simulated ghost-widget 404 and message 502 logs in browser suite. No .verify-baseline.edn exists (this repo ignores no baseline; review did not change product files for baseline).
