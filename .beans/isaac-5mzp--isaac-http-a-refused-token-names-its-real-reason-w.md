@@ -1,14 +1,14 @@
 ---
 # isaac-5mzp
 title: 'isaac-http: a refused token names its real reason when two rules trust one issuer'
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
     - auth
     - http
 created_at: 2026-12-12T21:34:04Z
-updated_at: 2026-12-12T21:34:04Z
+updated_at: 2026-12-12T21:35:12Z
 ---
 
 Repo: **isaac-http**.
