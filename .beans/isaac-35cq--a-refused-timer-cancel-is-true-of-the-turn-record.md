@@ -1,11 +1,11 @@
 ---
 # isaac-35cq
 title: A refused timer cancel is true of the turn record (timer-cancel-main-v4)
-status: in-progress
+status: completed
 type: bug
 priority: normal
 created_at: 2026-12-12T16:33:43Z
-updated_at: 2026-12-12T16:34:33Z
+updated_at: 2026-12-12T16:45:20Z
 ---
 
 - Repo: isaac-agent, GitHub `main`. The lab recorded the patch against
