@@ -7,7 +7,7 @@ priority: high
 tags:
     - turns
 created_at: 2026-12-12T00:02:44Z
-updated_at: 2026-12-12T00:21:20Z
+updated_at: 2026-12-12T00:39:22Z
 ---
 
 Repo: probably **isaac-agent** (turn queue, sessions); not confirmed. Draft: the cause is not confirmed in code and there are no scenarios yet.
@@ -60,3 +60,8 @@ The suspected lost wake is not confirmed. The deployed durable turn record `3827
 ## Checkpoint (2026-12-12)
 
 Done: `isaac-agent` bean branch `bean/isaac-asa1` commit `40a0490` pushed. Added observer-submitted follow-on spec (reply/cycle-limit), overdue idle-hold warning and recovery feature, and HELD FOR column/spec. Focused specs 43 examples green; full bb features 1047 examples green (1 pre-existing pending), focused new feature green. Investigation confirms reported 34-minute wait was *not* an idle-session lost wake: durable turn 38276c3d remained :running until 19:00:30 despite its drive ending at 18:26:19, so the queued turns were correctly blocked. Next: strengthen the regression around actual bridge/drive observer finalization rather than a mocked dispatch; check whether an extended synchronous observer can safely release earlier without racing; verify full `bb spec && bb features`, gate then ungated close. Resume at `isaac-agent-asa1/spec/isaac/agent/turn/worker_spec.clj:47` and `isaac-agent-asa1/src/isaac/agent/bridge/core.clj:370`.
+
+
+## Checkpoint (2026-12-12, second)
+
+Done: `isaac-agent` branch `bean/isaac-asa1` pushed through `f5b26a4`; `turn.submit/submit!` now nudges the started worker immediately after a durable, non-duplicate acceptance, including from ending observers; worker release and periodic sweep retry busy sessions. Specs cover a real drive completion (reply/cycle-limit), observer-submitted follow-on, idempotent nudge, overdue hold recovery, and no warning on cancelled/running requests. `isaac turns list` includes HELD FOR. `bb ci` 2375 specs green, 1047 features green with 1 pre-existing pending; last focused specs 46 green, focused new feature green. Gate exit 2 (ungated). Next: review/strengthen the safety-net log semantics and feature coverage for CLI hold time; rerun suites after changes, update bean with verification evidence and ungated close. Resume at `isaac-agent-asa1/features/turn/idle_held.feature:1`, `isaac-agent-asa1/spec/isaac/agent/turn/worker_spec.clj:73`, `isaac-agent-asa1/src/isaac/agent/turn/worker.clj:292`.
