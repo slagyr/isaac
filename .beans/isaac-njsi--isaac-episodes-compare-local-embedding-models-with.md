@@ -74,3 +74,11 @@ Done: fixed baseline query export via `isaac config get episodes.embedding --rev
 ## Work checkpoint (2026-12-11, fourth)
 
 Done: branch at 9374e84, venv harness 4/4 green. Full candidate results added so far: bge-m3 R@1 .274, R@5 .463, MRR .378, 0.47 FP/FN 1/0, 309s 6,866-row encode, 30.5ms query, 1,024 dims. Other earlier numbers in checkpoint above. Sequential nice run now on snowflake-arctic-embed2 followed by Qwen 0.6b/4b/8b; `~/.isaac/embedding-eval/runs.log` records exits. Next resume `isaac-episodes/docs/embedding-models-2026-12.md:1`; compare remaining scores, document host constraints and caveats; then CI/gate. Current test run green; draft labels still require adjudication before strong recommendation.
+
+## Planner note (2026-12-11): work on a copy of the data
+On 2026-12-11 the corpus export ran this branch's isaac-episodes code directly against the host's live recall folders. Loading converted the live indexes to the new int8 format while the server still ran the older build. The older build could not read the converted index, and its next episode close emptied one crew's index (restored by hand; the overwrite bug is isaac-vcmh).
+
+From now on:
+- Copy `episodes/` and `sessions/<crew>/recall/` into a scratch root and point every script there (`--root`).
+- Never open the live `~/.isaac` with unreleased code.
+- Never print any part of an API key, not even a prefix or suffix.
