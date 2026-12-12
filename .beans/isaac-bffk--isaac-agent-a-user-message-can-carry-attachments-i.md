@@ -1,14 +1,14 @@
 ---
 # isaac-bffk
 title: 'isaac-agent: a user message can carry attachments (images to the model, other files as readable paths)'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
     - agent
     - attachments
 created_at: 2026-12-12T05:07:11Z
-updated_at: 2026-12-12T05:07:11Z
+updated_at: 2026-12-12T05:07:55Z
 ---
 
 Repo: **isaac-agent**. Companion bean in isaac-lido sends these attachments; both deploy together.
