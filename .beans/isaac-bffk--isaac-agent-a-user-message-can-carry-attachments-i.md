@@ -1,15 +1,14 @@
 ---
 # isaac-bffk
 title: 'isaac-agent: a user message can carry attachments (images to the model, other files as readable paths)'
-status: in-progress
+status: completed
 type: feature
 priority: high
 tags:
     - agent
     - attachments
-    - unverified
 created_at: 2026-12-12T05:07:11Z
-updated_at: 2026-12-12T05:22:41Z
+updated_at: 2026-12-12T05:31:09Z
 ---
 
 Repo: **isaac-agent**. Companion bean in isaac-lido sends these attachments; both deploy together.
@@ -40,3 +39,11 @@ New capability; the worker writes the scenario. Verification is by reviewer.
 
 Done: implemented `dispatch!` attachment references through charge/turn/transcript and prompt rendering for Anthropic, OpenAI, Responses and Ollama; feature `features/session/attachments.feature` verifies the Grover Anthropic request and reference-only transcript. Unit specs cover missing file, >10 MB and vision-disabled fallbacks. `bb ci` green (2380 specs, 1049 features; one existing pending). Implementation commit on `isaac-agent` branch `bean/isaac-bffk`: `16493d0`. Gate exit 2 (`no feature-baseline`), so left in-progress + unverified.
 Next: reviewer verifies and lands implementation. Resume at `src/isaac/agent/llm/prompt/builder.clj:51` for attachment rendering, or run `bb ci` in `isaac-agent-bffk`.
+
+
+
+## Landed on main (2026-12-12)
+
+main-sha: isaac-agent d82039c1448b7354c4e01e8aef438fc80d47e92d
+
+Verification: bb ci green on branch 16493d0 (2380 specs, 1049 feature examples, 1 existing pending); squash tree identical to tested branch. Foundation pin 8658ba9 reachable from origin/main. Historical test smells: Thread/sleep in bridge/dispatch_spec.clj:87 and tool/tools_steps.clj:244,678.
