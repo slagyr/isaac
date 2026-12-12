@@ -1,11 +1,11 @@
 ---
 # isaac-jenx
 title: Turn-store writes take one OS lock decided on turns/ (cross-process-turn-lock-v6)
-status: in-progress
+status: completed
 type: bug
 priority: normal
 created_at: 2026-12-12T18:49:17Z
-updated_at: 2026-12-12T18:50:51Z
+updated_at: 2026-12-12T19:13:59Z
 ---
 
 - Repo: isaac-agent, GitHub `main`. The lab recorded the patch against
