@@ -1,14 +1,14 @@
 ---
 # isaac-ife8
 title: 'isaac-lido: an expired sign-in sends the reader back to sign in, and Google sign-in renews after a reload'
-status: todo
+status: in-progress
 type: bug
 priority: high
 tags:
     - auth
     - lido
 created_at: 2026-12-12T21:34:04Z
-updated_at: 2026-12-12T21:34:04Z
+updated_at: 2026-12-12T21:35:12Z
 ---
 
 Repo: **isaac-lido**.
