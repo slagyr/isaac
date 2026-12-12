@@ -33,3 +33,9 @@ A Google sign-in token lasts about an hour. On the skiff, a Lido tab whose token
 
 feature-baseline: isaac-lido 63c21f8bddcfb58e9a75da2a40e1c4196a20240b
 feature-blob: isaac-lido features/sign_in.feature 060e677785922c99f81c7bb2a84c3c376ae198bb 154
+
+## Landed on main (2025-12-12)
+
+main-sha: isaac-lido 2e1308379c161e66a65733532a1476a5a3e6042c
+
+Implementation: rejected streams (401/403) sign out without retry; ordinary disconnects retain backoff and retry with the current token. Refusal message distinguishes signed-in methods from pasted tokens. Google credentials restored from storage initialize the client and schedule renewal; refreshed credentials replace the stored token. Added pure action and browser specs. `bb ci` green (220 browser examples, 0 failures); gate PASS on squash commit.
