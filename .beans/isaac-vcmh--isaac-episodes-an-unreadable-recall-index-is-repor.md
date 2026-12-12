@@ -51,3 +51,9 @@ A second problem showed up during the restore. `pack-words` computes `:df` as vo
 
 feature-baseline: isaac-episodes 9474100b76fc9395dd38b3507b5048225c4caafd
 feature-blob: isaac-episodes features/episodes/index.feature ec966c3bb495fb1679a783de8b2c578d5ca938cc
+
+## Landed on main (2026-12-11)
+
+Unreadable base or published segment stops indexing before any write, logs the error, and gives the CLI a rebuild hint. Rebuild remains available. Lexical document frequency is accumulated once per scene. Verified with `bb ci` (green) and `bb bean-gate verify isaac-vcmh` (PASS on the squash commit).
+
+main-sha: isaac-episodes a9c2b4c6f5aa2d6817284bac5e78dc4b63953193
