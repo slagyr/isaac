@@ -1,14 +1,13 @@
 ---
 # isaac-asa1
 title: A turn held as its session goes idle is not started until another turn runs in that session (34-minute hang)
-status: in-progress
+status: completed
 type: bug
 priority: high
 tags:
-    - unverified
     - turns
 created_at: 2026-12-12T00:02:44Z
-updated_at: 2026-12-12T01:13:37Z
+updated_at: 2026-12-12T01:27:09Z
 ---
 
 Repo: probably **isaac-agent** (turn queue, sessions); not confirmed. Draft: the cause is not confirmed in code and there are no scenarios yet.
@@ -82,3 +81,11 @@ Acceptance regression is missing: both claimed observer-follow-on cases already 
 ## Verification retry (2026-12-12)
 
 Observer regression now runs an actual first turn with :origin {:kind :subagent :parent "bridge"}, which defers the bridge drain. The real ending observer submits a second turn to the same session. Both reply and cycle-limit cases pass on bean branch 6d8b6d3 without any manual tick after submission, but fail on origin/main cce0e2a with the same new spec (expected both turns, got only First for each; bb spec spec/isaac/agent/turn/worker_spec.clj:72). This isolates the wake on durable submit; without the fix the queue remains held until another tick. After the change, bb spec: 2378 examples, 0 failures, 5210 assertions; bb features: 1048 examples, 0 failures, 2605 assertions, 1 pre-existing pending. A concurrent bb spec run failed the unrelated under-one-second 2000-session timing test, which passed alone and on the sequential full rerun. bb bean-gate verify isaac-asa1 --dir isaac-agent=../isaac-agent-asa1 exited 2: no feature-baseline. Implementation remains on pushed isaac-agent bean/isaac-asa1 branch; verify before landing.
+
+
+
+## Landed on main (2026-12-12)
+
+main-sha: isaac-agent 91669e9aec93b9e795027f63f275ac3e35198041
+
+Verification: clean detached worktree of bean/isaac-asa1 (6d8b6d3), rebased on origin/main cce0e2a without conflicts. New observer regression (worker_spec.clj:72) fails against pre-fix cce0e2a for both :reply and :cycle-limit (expected First, Second; got First), passes with fix. Sequential full bb spec: 2378 examples, 0 failures, 5210 assertions; bb features: 1048 examples, 0 failures, 2605 assertions, one pre-existing pending. New feature file only, no @wip; foundation pin 8658ba92 reachable from foundation origin/main. Squash tree matches tested branch. Reported 34-minute finalization hang is separately tracked by isaac-idq7.
