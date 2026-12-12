@@ -1,14 +1,14 @@
 ---
 # isaac-vcmh
 title: 'isaac-episodes: an unreadable recall index is reported and left alone, never replaced with an empty one'
-status: in-progress
+status: completed
 type: bug
 priority: critical
 tags:
     - episodes
     - recall
 created_at: 2026-12-12T00:18:02Z
-updated_at: 2026-12-12T00:19:27Z
+updated_at: 2026-12-12T00:27:30Z
 ---
 
 Repo: **isaac-episodes** (`src/isaac/session/episodes/recall/index.clj`).
