@@ -209,3 +209,11 @@ Feature: a refused timer cancel is true of the turn record
 
 feature-baseline: isaac-agent 4c3b6f1e740fd74a00a6ca207f74193d72690a97
 feature-blob: isaac-agent features/tool/timers.feature 7a91b697fc7d1f229c1141344b442503961d67d1 89,96,103,109,115,121,127,133,139,145,151
+
+## Implementation and verification (2026-12-12)
+
+Atomic pending-to-cancelled transition prevents overwriting a claimed turn. Refusal reads the turn record and distinguishes running, finished outcomes, absorbed, missing, and never-pending handles. Added eleven matching Gherkin steps and unit examples; updated the builtin tool description and handbook. `bb ci`: 2404 specs, 0 failures; 1061 feature examples, 0 failures, 1 pre-existing pending. `bb bean-gate verify isaac-35cq --dir isaac-agent=../isaac-agent-35cq-land`: PASS on squash commit.
+
+## Landed on main (2026-12-12)
+
+main-sha: isaac-agent 474fb3cec2806b9c6196d99dc6205816b7c2d12e
