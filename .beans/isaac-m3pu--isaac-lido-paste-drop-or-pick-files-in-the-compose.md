@@ -7,8 +7,9 @@ priority: high
 tags:
     - lido
     - attachments
+    - unverified
 created_at: 2026-12-12T05:07:11Z
-updated_at: 2026-12-12T05:07:52Z
+updated_at: 2026-12-12T05:26:09Z
 ---
 
 Repo: **isaac-lido**. Companion bean in isaac-agent (`dispatch!` takes `:attachments`); both deploy together.
@@ -56,6 +57,6 @@ New capability; the worker writes the scenarios. Verification is by reviewer.
 
 ## Work checkpoint (2026-12-11)
 
-Done: Lido upload/read doors, per-session file lookup, 20 MB validation, authenticated thumbnails, composer paste/drop/pick with upload progress and removal, message dispatch with resolved attachment metadata, history rendering, prototype states. Implementation committed and pushed on `isaac-lido` `bean/isaac-m3pu` at `8115622`. `bb ci` exit 0 (227 specs, 117 feature scenarios, 214 browser examples).
+Done: Upload/read doors, 20 MB limit and filename safety; session-bound attachment id lookup; dispatch with `{:path :name :media-type :bytes}` matching companion agent bean; history attachment references; authenticated thumbnails; composer paste/drop/pick with progress, errors and removal; new-session upload after creation; prototypes. Six new acceptance scenarios in `features/attachments.feature` with real HTTP handlers and browser coverage. Implementation at `isaac-lido` `bean/isaac-m3pu` commit `e0c04fe` (pushed). `bb ci` exit 0: 228 specs, 123 features, 214 browser examples. `bb bean-gate verify isaac-m3pu` exit 2 (ungated, as specified).
 
-Next: write acceptance feature scenarios and real HTTP step definitions (feature-steps/isaac/lido/attachments_steps.clj:1); check multipart/binary fixture support in existing feature steps, run focused features and `bb ci`, then gate and ungated handoff. Review input validation and new-session upload flow in src/isaac/lido/http.clj:258 and src/isaac/lido/ui/app.cljs:315.
+Next: reviewer verifies integration with companion `isaac-bffk` and lands the branch. Implementation resumes at `src/isaac/lido/http.clj:298` if repair requested.
