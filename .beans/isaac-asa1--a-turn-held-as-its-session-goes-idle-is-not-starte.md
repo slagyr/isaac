@@ -5,9 +5,10 @@ status: in-progress
 type: bug
 priority: high
 tags:
+    - unverified
     - turns
 created_at: 2026-12-12T00:02:44Z
-updated_at: 2026-12-12T00:56:51Z
+updated_at: 2026-12-12T01:13:37Z
 ---
 
 Repo: probably **isaac-agent** (turn queue, sessions); not confirmed. Draft: the cause is not confirmed in code and there are no scenarios yet.
@@ -77,3 +78,7 @@ Implemented on `isaac-agent` branch `bean/isaac-asa1` through `83c39cf`. Direct 
 Reviewed clean detached isaac-agent bean/isaac-asa1 at 83c39cf; working tree clean (the shared isaac-agent checkout is dirty, so review and tests used a separate clean worktree). bb spec: 2378 examples, 0 failures, 5211 assertions. bb features: 1048 examples, 0 failures, 2605 assertions, 1 pre-existing pending. The new feature file has no @wip; only a new feature file was added. Foundation pin 8658ba92 is reachable from origin/main.
 
 Acceptance regression is missing: both claimed observer-follow-on cases already PASS on pre-fix origin/main cce0e2a when running the new spec against old production code. Reproduce in a detached origin/main worktree by copying bean-branch spec/isaac/agent/turn/worker_spec.clj into it, then running `bb spec spec/isaac/agent/turn/worker_spec.clj:50 -f documentation` (1 example, 0 failures, 2 assertions) and `bb spec spec/isaac/agent/turn/worker_spec.clj:72 -f documentation` (1 example, 0 failures, 6 assertions). The :50 case manually invokes `sut/tick!` in the fake observer, and the :72 real-observer case is already handled by existing release logic. The only red pre-fix case is :109, which calls turn-submit/submit! from an idle session WITHOUT a turn-ended observer, so it does not establish the required reply/cycle-limit observer regression. Add an observer-submitted reply/cycle-limit regression that actually fails without the production fix (or clarify the scope with the planner), then re-run bb spec and bb features. Do not mark completed or land until this explicit acceptance is met.
+
+## Verification retry (2026-12-12)
+
+Observer regression now runs an actual first turn with :origin {:kind :subagent :parent "bridge"}, which defers the bridge drain. The real ending observer submits a second turn to the same session. Both reply and cycle-limit cases pass on bean branch 6d8b6d3 without any manual tick after submission, but fail on origin/main cce0e2a with the same new spec (expected both turns, got only First for each; bb spec spec/isaac/agent/turn/worker_spec.clj:72). This isolates the wake on durable submit; without the fix the queue remains held until another tick. After the change, bb spec: 2378 examples, 0 failures, 5210 assertions; bb features: 1048 examples, 0 failures, 2605 assertions, 1 pre-existing pending. A concurrent bb spec run failed the unrelated under-one-second 2000-session timing test, which passed alone and on the sequential full rerun. bb bean-gate verify isaac-asa1 --dir isaac-agent=../isaac-agent-asa1 exited 2: no feature-baseline. Implementation remains on pushed isaac-agent bean/isaac-asa1 branch; verify before landing.
