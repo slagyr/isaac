@@ -57,3 +57,13 @@ accept `FileNotFoundException`. No new exception catch.
 
 feature-baseline: isaac-agent cccdf8001939465a2ae4e6444c35e326e4a5d292
 feature-blob: isaac-agent features/turn/turn_store.feature 457533864fe5e64bfdf15bb6038804ed2778b2de 199,205,212,219,226
+
+## Implementation and verification (2026-12-12)
+
+- `turns/.store.lock` now serializes file-store writes across processes; both lock arities decide against `turns/`, and nested writes reuse their held lock.
+- Added OS-process specs and five live feature scenarios, including 200 claim/cancel trials with complete persisted-record assertions. The race harness waits for both workers to exit before inspecting results.
+- RED: read-only root spec had 2 failures on main. GREEN: `bb ci` before and after rebase: 2412 specs / 0 failures, 1066 feature examples / 0 failures (one pre-existing pending). `bb bean-gate verify isaac-jenx` PASS against the squashed commit.
+
+## Landed on main (2026-12-12)
+
+main-sha: isaac-agent 53be83d3277565edbe0d2cc495eae4945dece0b1
