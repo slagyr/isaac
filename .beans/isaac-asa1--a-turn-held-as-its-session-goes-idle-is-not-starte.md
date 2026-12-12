@@ -6,8 +6,9 @@ type: bug
 priority: high
 tags:
     - turns
+    - unverified
 created_at: 2026-12-12T00:02:44Z
-updated_at: 2026-12-12T00:39:22Z
+updated_at: 2026-12-12T00:46:44Z
 ---
 
 Repo: probably **isaac-agent** (turn queue, sessions); not confirmed. Draft: the cause is not confirmed in code and there are no scenarios yet.
@@ -65,3 +66,8 @@ Done: `isaac-agent` bean branch `bean/isaac-asa1` commit `40a0490` pushed. Added
 ## Checkpoint (2026-12-12, second)
 
 Done: `isaac-agent` branch `bean/isaac-asa1` pushed through `f5b26a4`; `turn.submit/submit!` now nudges the started worker immediately after a durable, non-duplicate acceptance, including from ending observers; worker release and periodic sweep retry busy sessions. Specs cover a real drive completion (reply/cycle-limit), observer-submitted follow-on, idempotent nudge, overdue hold recovery, and no warning on cancelled/running requests. `isaac turns list` includes HELD FOR. `bb ci` 2375 specs green, 1047 features green with 1 pre-existing pending; last focused specs 46 green, focused new feature green. Gate exit 2 (ungated). Next: review/strengthen the safety-net log semantics and feature coverage for CLI hold time; rerun suites after changes, update bean with verification evidence and ungated close. Resume at `isaac-agent-asa1/features/turn/idle_held.feature:1`, `isaac-agent-asa1/spec/isaac/agent/turn/worker_spec.clj:73`, `isaac-agent-asa1/src/isaac/agent/turn/worker.clj:292`.
+
+
+## Implementation and validation (2026-12-12)
+
+Implemented on `isaac-agent` branch `bean/isaac-asa1` through `83c39cf`. Direct durable submission now wakes the started turn worker; a busy session is retried by release/periodic tick. Specs drive the real turn end observer for both :reply and :cycle-limit and ensure its submitted follow-on runs with no subsequent turn or scheduled interval. An overdue held request is claimed on an idle session by the existing scheduler sweep and logs `:turn.queue/idle-held` (session and id); the warning happens only after claim, never for a cancelled record. `isaac turns list` shows HELD FOR. Two new feature scenarios cover idle recovery/warning and CLI age. `bb ci` in isaac-agent: 2378 specs/5211 assertions green; 1048 features/2605 assertions green (one existing pending in compaction_mid_turn). Gate: `bb bean-gate verify isaac-asa1 --dir isaac-agent=../isaac-agent-asa1` exited 2 (no feature-baseline). Root cause of *reported* 34-minute wait was NOT idle-session lost wake: prior durable request remained :running until 19:00:30Z after logging turn ended at 18:26:19Z, thus new requests correctly waited. Exact blocking finalization step needs separate instrumentation and correction; filed follow-up isaac-idq7. No unsafe early release of the session while its first turn still finalizes.
