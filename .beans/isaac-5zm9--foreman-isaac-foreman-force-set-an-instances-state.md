@@ -44,3 +44,6 @@ Out of scope (ask Micah first): an HTTP route for forcing; deleting an instance.
 ## Acceptance
 
 `force.feature` green with `@wip` removed; `bb spec` and full `bb features` green in isaac-foreman; `isaac foreman --help` lists `force`; the handbook has the section. Review: `force` runs no action of any kind, and writes its history entry before it reports.
+
+feature-baseline: isaac-foreman 609a05b4ba477aed3d20c7308031a191362bc593
+feature-blob: isaac-foreman features/foreman/force.feature d415cb7bf60c0befca4c7023070f519c9cd27fff
