@@ -32,3 +32,13 @@ When no rule accepts the token, report the refusal from a rule whose issuer and 
 
 feature-baseline: isaac-http 0d37cb7d6f8484087d7a75a516f354f32aef59cd
 feature-blob: isaac-http features/server/oidc.feature 0c4d72a6d9624d8fde51771a96313d00046b97ee 224
+
+## Implementation and verification (2026-12-12)
+
+- Prioritize a non-issuer, non-audience refusal over a different rule's audience refusal; preserve successful verification and audience fallback.
+- Added two middleware unit specs for the reason selection; removed only the baselined scenario's `@wip` tag.
+- Focused scenario: 1 example, 0 failures, 2 assertions. `bb ci`: 130 feature examples, 0 failures, 328 assertions; unit specs green. `bb bean-gate verify isaac-5mzp`: PASS on branch and squash commit.
+
+## Landed on main (2026-12-12)
+
+main-sha: isaac-http 703fd461c016ce51452d131dfed1ffba85ff3e21
