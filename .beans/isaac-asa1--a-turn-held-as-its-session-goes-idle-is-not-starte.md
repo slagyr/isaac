@@ -6,9 +6,8 @@ type: bug
 priority: high
 tags:
     - turns
-    - unverified
 created_at: 2026-12-12T00:02:44Z
-updated_at: 2026-12-12T00:46:44Z
+updated_at: 2026-12-12T00:56:51Z
 ---
 
 Repo: probably **isaac-agent** (turn queue, sessions); not confirmed. Draft: the cause is not confirmed in code and there are no scenarios yet.
@@ -71,3 +70,10 @@ Done: `isaac-agent` branch `bean/isaac-asa1` pushed through `f5b26a4`; `turn.sub
 ## Implementation and validation (2026-12-12)
 
 Implemented on `isaac-agent` branch `bean/isaac-asa1` through `83c39cf`. Direct durable submission now wakes the started turn worker; a busy session is retried by release/periodic tick. Specs drive the real turn end observer for both :reply and :cycle-limit and ensure its submitted follow-on runs with no subsequent turn or scheduled interval. An overdue held request is claimed on an idle session by the existing scheduler sweep and logs `:turn.queue/idle-held` (session and id); the warning happens only after claim, never for a cancelled record. `isaac turns list` shows HELD FOR. Two new feature scenarios cover idle recovery/warning and CLI age. `bb ci` in isaac-agent: 2378 specs/5211 assertions green; 1048 features/2605 assertions green (one existing pending in compaction_mid_turn). Gate: `bb bean-gate verify isaac-asa1 --dir isaac-agent=../isaac-agent-asa1` exited 2 (no feature-baseline). Root cause of *reported* 34-minute wait was NOT idle-session lost wake: prior durable request remained :running until 19:00:30Z after logging turn ended at 18:26:19Z, thus new requests correctly waited. Exact blocking finalization step needs separate instrumentation and correction; filed follow-up isaac-idq7. No unsafe early release of the session while its first turn still finalizes.
+
+
+## Verification failed (2026-12-12)
+
+Reviewed clean detached isaac-agent bean/isaac-asa1 at 83c39cf; working tree clean (the shared isaac-agent checkout is dirty, so review and tests used a separate clean worktree). bb spec: 2378 examples, 0 failures, 5211 assertions. bb features: 1048 examples, 0 failures, 2605 assertions, 1 pre-existing pending. The new feature file has no @wip; only a new feature file was added. Foundation pin 8658ba92 is reachable from origin/main.
+
+Acceptance regression is missing: both claimed observer-follow-on cases already PASS on pre-fix origin/main cce0e2a when running the new spec against old production code. Reproduce in a detached origin/main worktree by copying bean-branch spec/isaac/agent/turn/worker_spec.clj into it, then running `bb spec spec/isaac/agent/turn/worker_spec.clj:50 -f documentation` (1 example, 0 failures, 2 assertions) and `bb spec spec/isaac/agent/turn/worker_spec.clj:72 -f documentation` (1 example, 0 failures, 6 assertions). The :50 case manually invokes `sut/tick!` in the fake observer, and the :72 real-observer case is already handled by existing release logic. The only red pre-fix case is :109, which calls turn-submit/submit! from an idle session WITHOUT a turn-ended observer, so it does not establish the required reply/cycle-limit observer regression. Add an observer-submitted reply/cycle-limit regression that actually fails without the production fix (or clarify the scope with the planner), then re-run bb spec and bb features. Do not mark completed or land until this explicit acceptance is met.
