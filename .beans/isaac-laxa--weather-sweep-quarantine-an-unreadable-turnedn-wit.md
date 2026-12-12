@@ -135,3 +135,8 @@ file is created. That is what its spec asserts.
 
 feature-baseline: isaac-agent 9cb9c4a7421165a446864e57f476282feb17aa13
 feature-blob: isaac-agent features/session/cli.feature 6059f657bc54e65e33833de99ca7778031c54d63 400
+
+## Work checkpoint (2026-12-12)
+
+Done: claimed; isolated isaac-agent worktree on bean/isaac-laxa; applied reviewed v5 patch with only @wip removal from baselined feature. Added regression for retry/log-once when quarantine fails; fixed resumed subagent observer refs versus resolved observers (focused subagent scenario now green). Focused quarantine specs and new CLI feature pass.
+Next: full `bb ci` red on timing-sensitive `sidecar_impl_spec.clj:244` (2393 examples, 1 failure; under-one-second 2000-session list assertion). Re-run `bb spec --focus spec/isaac/agent/session/store/sidecar_impl_spec.clj:244`, then full `bb ci`; inspect and resolve any remaining failures, gate and land. Resume at `spec/isaac/agent/session/store/sidecar_impl_spec.clj:244` and `src/isaac/agent/drive/weather.clj:143`.
