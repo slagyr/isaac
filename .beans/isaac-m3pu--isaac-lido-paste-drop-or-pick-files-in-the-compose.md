@@ -7,8 +7,9 @@ priority: high
 tags:
     - lido
     - attachments
+    - unverified
 created_at: 2026-12-12T05:07:11Z
-updated_at: 2026-12-12T05:30:35Z
+updated_at: 2026-12-12T05:36:53Z
 ---
 
 Repo: **isaac-lido**. Companion bean in isaac-agent (`dispatch!` takes `:attachments`); both deploy together.
@@ -70,3 +71,7 @@ Working tree: clean in detached review worktree; shared isaac-lido main clean. C
 Acceptance not proven: the required browser specs for pasting an image *and uploading it*, send waiting for uploads, and sent-message thumbnail are absent/incomplete. spec-browser/isaac/lido/ui/app_spec.cljs:894-913 tests a paste that creates a local chip and removes it before any upload completes; it never stubs or observes XHR, upload success, attachment id in message POST, or the transition from disabled to enabled Send. The second example inserts an attachment directly in :messages and asserts only that an img node exists; it never sends a message or verifies the authenticated thumbnail fetch/render. Add browser coverage exercising the upload response, send gating/POST id, and displayed thumbnail after send. No ## Exceptions in bean; features/attachments.feature is new, not modified pre-existing scenarios; no @wip.
 
 Reproduction: inspect spec-browser/isaac/lido/ui/app_spec.cljs:894-913. Fresh `rm -rf target/gherclj/generated; bb ci` initially exited 124 at the default 60s JVM-feature timeout (8 dots). Retried `ISAAC_TEST_TIMEOUT_MS=180000 bb ci`: exit 0, 228 unit specs/123 features/214 browser examples, zero failures, but no assertions for these browser acceptance transitions. Existing ghost-widget 404 and simulated request-502 logs also appear in browser output. Prototypes for both requested states exist. Do not land until the missing acceptance coverage is present and green.
+
+## Repair and verify handoff (2026-12-11)
+
+Replaced the two incomplete browser examples with browser coverage that pastes a real File, observes the XHR upload path and authorization, confirms Send stays disabled and cannot dispatch before upload completion, completes the upload, sends an attachments-only message with the returned id in the message POST, and verifies the sent thumbnail fetch uses the token and renders its blob URL. The removal example verifies the chip disappears and Send is disabled. Added request factory seams to exercise XHR/fetch synchronously in Scittle. Commit isaac-lido `469d379` on `bean/isaac-m3pu` (pushed). `ISAAC_TEST_TIMEOUT_MS=180000 bb ci` exit 0: 228 unit, 123 feature, 214 browser examples; 0 failures. `bb bean-gate verify isaac-m3pu` exit 2, no feature-baseline as specified. Review and land with companion isaac-agent bean isaac-bffk.
