@@ -7,9 +7,8 @@ priority: high
 tags:
     - lido
     - attachments
-    - unverified
 created_at: 2026-12-12T05:07:11Z
-updated_at: 2026-12-12T05:26:09Z
+updated_at: 2026-12-12T05:30:35Z
 ---
 
 Repo: **isaac-lido**. Companion bean in isaac-agent (`dispatch!` takes `:attachments`); both deploy together.
@@ -60,3 +59,14 @@ New capability; the worker writes the scenarios. Verification is by reviewer.
 Done: Upload/read doors, 20 MB limit and filename safety; session-bound attachment id lookup; dispatch with `{:path :name :media-type :bytes}` matching companion agent bean; history attachment references; authenticated thumbnails; composer paste/drop/pick with progress, errors and removal; new-session upload after creation; prototypes. Six new acceptance scenarios in `features/attachments.feature` with real HTTP handlers and browser coverage. Implementation at `isaac-lido` `bean/isaac-m3pu` commit `e0c04fe` (pushed). `bb ci` exit 0: 228 specs, 123 features, 214 browser examples. `bb bean-gate verify isaac-m3pu` exit 2 (ungated, as specified).
 
 Next: reviewer verifies integration with companion `isaac-bffk` and lands the branch. Implementation resumes at `src/isaac/lido/http.clj:298` if repair requested.
+
+
+
+## Verification failed (2026-12-12)
+
+HEAD: isaac-lido e0c04feb0e403299a2f9d90b6d067a5340928c21 (origin/bean/isaac-m3pu); origin/main 4c9d3c577eefef1bab57a75454512047c32b4564.
+Working tree: clean in detached review worktree; shared isaac-lido main clean. Companion isaac-agent shared checkout dirty (unrelated); inspected clean detached origin/bean/isaac-bffk worktree only.
+
+Acceptance not proven: the required browser specs for pasting an image *and uploading it*, send waiting for uploads, and sent-message thumbnail are absent/incomplete. spec-browser/isaac/lido/ui/app_spec.cljs:894-913 tests a paste that creates a local chip and removes it before any upload completes; it never stubs or observes XHR, upload success, attachment id in message POST, or the transition from disabled to enabled Send. The second example inserts an attachment directly in :messages and asserts only that an img node exists; it never sends a message or verifies the authenticated thumbnail fetch/render. Add browser coverage exercising the upload response, send gating/POST id, and displayed thumbnail after send. No ## Exceptions in bean; features/attachments.feature is new, not modified pre-existing scenarios; no @wip.
+
+Reproduction: inspect spec-browser/isaac/lido/ui/app_spec.cljs:894-913. Fresh `rm -rf target/gherclj/generated; bb ci` initially exited 124 at the default 60s JVM-feature timeout (8 dots). Retried `ISAAC_TEST_TIMEOUT_MS=180000 bb ci`: exit 0, 228 unit specs/123 features/214 browser examples, zero failures, but no assertions for these browser acceptance transitions. Existing ghost-widget 404 and simulated request-502 logs also appear in browser output. Prototypes for both requested states exist. Do not land until the missing acceptance coverage is present and green.
