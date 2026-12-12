@@ -7,8 +7,9 @@ priority: high
 tags:
     - agent
     - attachments
+    - unverified
 created_at: 2026-12-12T05:07:11Z
-updated_at: 2026-12-12T05:07:55Z
+updated_at: 2026-12-12T05:22:41Z
 ---
 
 Repo: **isaac-agent**. Companion bean in isaac-lido sends these attachments; both deploy together.
@@ -34,3 +35,8 @@ A user message can carry files. Comms (Lido first) pass them to `agent/dispatch!
 
 ## Ungated
 New capability; the worker writes the scenario. Verification is by reviewer.
+
+## Work note (2026-12-12)
+
+Done: implemented `dispatch!` attachment references through charge/turn/transcript and prompt rendering for Anthropic, OpenAI, Responses and Ollama; feature `features/session/attachments.feature` verifies the Grover Anthropic request and reference-only transcript. Unit specs cover missing file, >10 MB and vision-disabled fallbacks. `bb ci` green (2380 specs, 1049 features; one existing pending). Implementation commit on `isaac-agent` branch `bean/isaac-bffk`: `16493d0`. Gate exit 2 (`no feature-baseline`), so left in-progress + unverified.
+Next: reviewer verifies and lands implementation. Resume at `src/isaac/agent/llm/prompt/builder.clj:51` for attachment rendering, or run `bb ci` in `isaac-agent-bffk`.
