@@ -1,7 +1,7 @@
 ---
 # isaac-5zm9
 title: 'Foreman: isaac foreman force — set an instance''s state when the record is wrong'
-status: draft
+status: todo
 type: feature
 priority: normal
 tags:
@@ -10,7 +10,7 @@ created_at: 2026-12-11T23:47:58Z
 updated_at: 2026-12-11T23:47:58Z
 ---
 
-Repo: **isaac-foreman** (CLI, handbook). No scenarios yet: this is a draft for Micah to shape before it is specified and baselined.
+Repo: **isaac-foreman** (CLI, handbook). Spec: `features/foreman/force.feature` (8 `@wip` scenarios, on main).
 
 ## Problem
 
@@ -20,25 +20,27 @@ Hit 2026-12-11: a machine whose workers ended every finished job in `stalled` (w
 
 Micah, 2026-12-11: "Maybe we need a foreman command to force set the state of a machine."
 
-## What (proposed)
+## What
 
 - **`isaac foreman force <machine> <id> <state> [--reason <text>]`**, server-only like the rest of `foreman`, so it works through `isaac remote`.
-  - Sets the instance's state to `<state>` whatever its current state is, with no transition needed.
-  - Runs **no actions**: no turn is started, no alert is sent. It corrects the record; it does not do work.
-  - Recorded in the instance's history as a forced change, distinguishable from a transition: `forced: <from> -> <to>  via cli`, with the reason when one is given. `foreman status` shows it.
-  - Published on `isaac.foreman.bus` like a transition, so `foreman watch` and the HTTP stream see it.
-  - Prints the same arrow form `foreman signal` prints.
-  - Refuses: an unknown machine; an unknown instance; a state the machine does not have (exit 1, stderr names the states it does have); an instance with a turn in flight (exit 1; cancel or wait first).
-- **Help:** listed in `isaac foreman --help`.
-- **Handbook:** a short section after "Instances, and signaling one": when forcing is right (the record is wrong) and when it is not (to skip work: signal instead).
+  - Sets the instance's state to `<state>` whatever its current state is. No transition is needed.
+  - Runs **no actions**: not the old state's exit, not the new state's entry, no turn, no alert. It corrects the record; it does no work.
+  - Prints the arrow form `foreman signal` prints, with the event `forced`: `<id>: <from> -> <to> (forced)`, and ` - <reason>` appended when `--reason` is given.
+  - Kept in the instance's history as a forced change, told apart from a transition: `foreman status` shows `forced: <from> -> <to>`, with the reason when there is one. `since` is the time of the force.
+  - Published on `isaac.foreman.bus` as a transition with event `forced`, so `foreman watch` and `/foreman/stream` see it with no change of their own.
+  - After a force the instance takes its new state's transitions as usual.
+  - Refuses, exit 1, the instance left as it was: an unknown machine (`unknown machine: <name>`); an unknown instance (`unknown instance: <id>`); a state the machine does not have (`unknown state: <state>`, and stderr lists the states the machine has: its `:initial`, and every `:start` and `:end` of its transitions other than the wildcard).
+  - Pending actions of the instance are left as they are. A turn already running for the instance is not cancelled; its event, when it comes, is judged from the new state.
+- **Help:** listed in `isaac foreman --help` as `force  <machine> <id> <state>   Set an instance's state when the record is wrong`.
+- **Handbook:** a short section in `resources/isaac/foreman/handbook.md` after "Instances, and signaling one": forcing is for a record that is wrong; to move work along, signal.
+- **Test steps.** None new: every step in `force.feature` exists.
 
-## Open questions for Micah
+Out of scope (ask Micah first): an HTTP route for forcing; deleting an instance.
 
-- Name: `force`, or `set-state`, or a flag on `signal`?
-- Should forcing into a state with pending actions be allowed at all, given it runs none?
-- Is a `foreman delete <machine> <id>` wanted too, for instances that should not be listed any more? (Today `list --state` is the only way to hide closed ones.)
-- Scope: the HTTP API as well (`POST /foreman/instances/<id>/state`), or CLI only?
+## Scenarios
 
-## Acceptance (to be completed when specified)
+`features/foreman/force.feature` on isaac-foreman main at `609a05b4ba477aed3d20c7308031a191362bc593`: 8 `@wip` scenarios (a state no transition leads to, and status; no actions run; the new state's transitions apply; `--reason` in output and history; a watcher sees it; unknown state refused; unknown machine or instance refused; help lists `force`).
 
-Scenarios in `features/foreman/force.feature`, `@wip` on isaac-foreman main and baselined before dispatch; `bb spec` and `bb features` green in isaac-foreman; `isaac foreman --help` lists the command; handbook section present.
+## Acceptance
+
+`force.feature` green with `@wip` removed; `bb spec` and full `bb features` green in isaac-foreman; `isaac foreman --help` lists `force`; the handbook has the section. Review: `force` runs no action of any kind, and writes its history entry before it reports.
