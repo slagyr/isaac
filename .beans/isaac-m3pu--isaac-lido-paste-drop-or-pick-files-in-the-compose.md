@@ -53,3 +53,9 @@ Paste, drop or pick files in the composer and they go with the message.
 
 ## Ungated
 New capability; the worker writes the scenarios. Verification is by reviewer.
+
+## Work checkpoint (2026-12-11)
+
+Done: Lido upload/read doors, per-session file lookup, 20 MB validation, authenticated thumbnails, composer paste/drop/pick with upload progress and removal, message dispatch with resolved attachment metadata, history rendering, prototype states. Implementation committed and pushed on `isaac-lido` `bean/isaac-m3pu` at `8115622`. `bb ci` exit 0 (227 specs, 117 feature scenarios, 214 browser examples).
+
+Next: write acceptance feature scenarios and real HTTP step definitions (feature-steps/isaac/lido/attachments_steps.clj:1); check multipart/binary fixture support in existing feature steps, run focused features and `bb ci`, then gate and ungated handoff. Review input validation and new-session upload flow in src/isaac/lido/http.clj:258 and src/isaac/lido/ui/app.cljs:315.
