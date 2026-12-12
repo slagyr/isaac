@@ -1,7 +1,7 @@
 ---
 # isaac-asa1
 title: A turn held as its session goes idle is not started until another turn runs in that session (34-minute hang)
-status: draft
+status: todo
 type: bug
 priority: high
 tags:
@@ -39,6 +39,14 @@ A turn submitted to a session at the moment that session's running turn is endin
 
 The server log on the deployed host (`~/.isaac/logs/server.log`), lines about 87761 to 93798 (18:26:19Z to 19:01:11Z), filtered by the session. The Foreman instance's history (`isaac foreman status <machine> <id>`).
 
-## Before dispatch
+## Ungated
 
-Confirm the cause in code, decide which of the three wanted items are in this bean, write the scenarios `@wip` on the module's main, baseline.
+Dispatched without scenarios on Micah's word (2026-12-11: "you can just dispatch it"). The worker confirms the cause in code first and notes it here; if the cause is not the one suspected, say so before fixing.
+
+## Exceptions
+
+The worker may add new scenarios and new feature files for this bug in the module that owns the turn queue, and may add the steps they need. Existing scenarios are not to be changed.
+
+## Acceptance
+
+The first wanted item is fixed and held by a scenario or spec that fails before the fix: a turn submitted to a session from the turn-ended observer of that session's ending turn (ended by reply, and ended by cycle limit) starts without another turn running. The safety net and the held time in `isaac turns` are built too, or split into their own beans with a note here saying why. `bb spec` and `bb features` green in every module touched.
