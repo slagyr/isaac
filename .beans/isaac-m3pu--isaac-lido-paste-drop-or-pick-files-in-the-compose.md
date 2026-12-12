@@ -1,14 +1,14 @@
 ---
 # isaac-m3pu
 title: 'isaac-lido: paste, drop or pick files in the composer and they go with the message'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
     - lido
     - attachments
 created_at: 2026-12-12T05:07:11Z
-updated_at: 2026-12-12T05:07:11Z
+updated_at: 2026-12-12T05:07:52Z
 ---
 
 Repo: **isaac-lido**. Companion bean in isaac-agent (`dispatch!` takes `:attachments`); both deploy together.
