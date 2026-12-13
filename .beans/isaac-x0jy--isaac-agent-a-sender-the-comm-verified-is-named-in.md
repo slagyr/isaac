@@ -39,3 +39,11 @@ Since isaac-k841 the crew reads an outside sender's message as "<name>: <text>".
 
 feature-baseline: isaac-agent 97555bffbb15d8cbdbe69f80bbfe39db750e7abd
 feature-blob: isaac-agent features/turn/message_sender.feature 51935b304b702ed65815a420a3ea96b38304e346 126
+
+## Implementation (2026-12-13)
+
+Current-turn `:from` flows from charge to both prompt providers; only an authenticated outside sender gets a Sender line in the nonce block. Transcript replay remains labelled but unverified. Handbook and standing guard updated. `bb ci` green (2418 specs, 1067 features); focused JVM builder spec green. Full `bb jvm-spec` is red with 17 unrelated pre-existing failures (frequencies, session tooling, dispatch, etc.); no changes to those paths. Gate PASS on branch and landed main.
+
+## Landed on main (2026-12-13)
+
+main-sha: isaac-agent 19174f97fd5329390523ab643633c3f4cbc1a93a
