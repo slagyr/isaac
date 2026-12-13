@@ -1,5 +1,5 @@
 {:isaac.agent                {:coord {:git/url "https://github.com/slagyr/isaac-agent.git"
-                                      :git/sha "cce0e2a97c9158a93c757b96eb7a204613169547"}
+                                      :git/sha "9282f7a1d12f9835d932fb916f83a423403a526b"}
                               :desc  "Agent runtime — LLM dispatch, sessions, tools, bridge, and extension berths."}
  :isaac.dream                {:coord {:git/url "https://github.com/slagyr/isaac-dream.git"
                                       :git/sha "59aebd0295ff6b1f95b9ef0bea924ae09a27c05e"}
@@ -8,7 +8,7 @@
                                       :git/sha "af6194451859845af44bf44873721b4960e1ea83"}
                               :desc  "Named contacts — resolve handles across comms to one person."}
  :isaac.session.episodes     {:coord {:git/url "https://github.com/slagyr/isaac-episodes.git"
-                                      :git/sha "aabaef7c3f03210b61e263e2a48f6d9c674b1408"}
+                                      :git/sha "0e3c2f53af0c6b10889204f5f4275b31db35f477"}
                               :desc  "Episodic memory — episode lifecycle, recall, embedding, and idle sealing."}
  :isaac.provider.claude-code {:coord {:git/url "https://github.com/slagyr/isaac-claude-code.git"
                                       :git/sha "9df71afea0e0f42d60657ba5a812ca5fcbe25486"}
@@ -20,7 +20,7 @@
                                       :git/sha "129e4dc0b813314a14f4bdb09f43c09889a85657"}
                               :desc  "Remote CLI server — /cli WebSocket endpoint that runs commands server-side with streamed I/O."}
  :isaac.http                 {:coord {:git/url "https://github.com/slagyr/isaac-http.git"
-                                        :git/sha "c779686f730952df2c3d071adb1d8f9ae6c628e9"}
+                                        :git/sha "25aabdfaee5d2c2c48cc23e480219de90d8b5843"}
                                 :desc  "HTTP server host — routes, services, sessions CLI, and server berths."}
  :isaac.comm.acp             {:coord {:git/url "https://github.com/slagyr/isaac-acp.git"
                                       :git/sha "066553b0ad60ed0fe91efcc39b48a52e91d9e753"}
@@ -62,5 +62,5 @@
                                       :git/sha "f2efe8ef7ddf384516aadf8a2695d416c22c9242"}
                               :desc  "Isaac's operating handbook (POH) — handbook__read surfaces installed modules' handbook chapters to a crew; handbook__configure changes config through the same tool."}
  :isaac.lido                 {:coord {:git/url "https://github.com/slagyr/isaac-lido.git"
-                                      :git/sha "4c9d3c577eefef1bab57a75454512047c32b4564"}
+                                      :git/sha "76d8254e08c01a5fe901709d7c3df1cb5cd68931"}
                               :desc  "Lido — Isaac's web interface: browse and open every session, talk with a crew, live event stream, widgets."}}
