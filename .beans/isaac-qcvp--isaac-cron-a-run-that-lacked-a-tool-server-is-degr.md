@@ -7,7 +7,7 @@ priority: normal
 tags:
     - cron
 created_at: 2026-12-13T17:58:48Z
-updated_at: 2026-12-13T18:32:55Z
+updated_at: 2026-12-13T18:41:40Z
 parent: isaac-s264
 blocked_by:
     - isaac-mkc3
@@ -44,3 +44,10 @@ feature-blob: isaac-cron features/rules.feature 785190787793b398bd73fe68e22b457d
 ## Planner note (2026-12-13)
 
 isaac-mkc3 landed on isaac-agent main at `4f448ff41d31a52ac1df6f79b40da8a04ccace59`: move the agent pins to that sha or later. What it added, by name: the `:unavailable` key on an `:isaac.agent/tool-providers` entry (a symbol; the function is called with no arguments, or with the module index if it does not take zero), `isaac.agent.tool.registry/unavailable-namespaces`, the turn result key `:unavailable-tool-servers`, the public `isaac.agent.attention/maybe-notify!` (cfg, throttle-key, content), and the step `Given the tool server {name:string} is unavailable` in the shared session steps.
+
+
+## Landed on main (2026-12-13)
+
+main-sha: isaac-cron e3b0955517f70ac3de7f636bfdf649e74bf51a5a
+
+Acceptance: bb ci green (33 specs, 32 features); bb bean-gate verify PASS on landed main. Failed turns remain failed with unavailable servers; per-job attention throttle covered by spec.
