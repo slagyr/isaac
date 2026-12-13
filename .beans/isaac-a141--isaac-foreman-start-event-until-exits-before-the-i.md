@@ -32,3 +32,17 @@ and exited 0 within about twenty seconds, while the instance was still `working`
 ## Needs before dispatch
 
 A scenario that reproduces it: start with `--event` and `--until`, where the event's transition fires a turn action, and the command is still open after the turn is submitted. Draft until that scenario is written and baselined.
+
+## Investigation (planner, 2026-12-12)
+
+Not reproduced. Evidence gathered, so the next attempt starts further on:
+
+- **The server log for the one command that showed it** (`:cli/command-started` → `:cli/command-finished`): the command ran 6.5 s (not 20) and finished with `:code 0` and no `:reason`. The connection closed 9 ms *after* it finished. So the client did not drop and the stream was not destroyed: the command function itself returned 0.
+- **Timing**: it returned 72 ms after the dispatched turn sent its first model request (`:llm/http-request`). The whole turn start (queue hold, session created, turn accepted, request sent) happened while the command was still running, about 6 s after it began.
+- **Only two ways `run-action` returns 0 while following**: `follow!` sees a transition into a listed state (the instance stayed `working`), or the `InterruptedException` handler. No code in isaac-foreman, isaac-agent, isaac-foundation or isaac-cli-server calls `.interrupt` on another thread, apart from the component supervisor at shutdown.
+- **An in-process scenario does not show it.** A machine whose event fires a turn action, started with `--event … --until …` in the background, keeps following and exits 0 only when a listed state is reached (passes on main 37c99ef). In that harness the "(turn) submitted" line is swallowed by the rebound `*out*`, as the code says it should be; on the live server it reached the client. That difference is the open clue: on the live server some thread ran `retry!` with the client's `*out*`.
+- The dispatched turn runs on a `bound-fn` future started from the command's thread (`isaac.agent.turn.worker/run-record-async!`), so it inherits the command's `*host*`, `*in*`, `*out*`.
+
+## Needs before dispatch
+
+A reproduction against a real server process (websocket + embedded host), which the foreman feature steps cannot give. Likely home: a dispatch-level spec in isaac-cli-server that runs a hosted command which starts a turn and then blocks.
