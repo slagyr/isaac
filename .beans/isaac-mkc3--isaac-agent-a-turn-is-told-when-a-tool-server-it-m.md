@@ -43,3 +43,9 @@ feature-blob: isaac-agent features/turn/tool_servers.feature 045544779b560828c83
 
 Done: provider unavailability reporting, policy filtering, nonce-tagged turn framing, result/log, shared Given step and throttled module attention; scenario passes. Initial change landed on isaac-agent main as 3850c4dbff55a85dc2cc001943b506f7924321cf. Follow-up index-arity provider fix committed/pushed on bean/isaac-mkc3 as 5a14e09.
 Next: bb ci is red solely at pre-existing timing-sensitive `spec/isaac/agent/session/store/sidecar_impl_spec.clj:244` (two thousand sessions under one second); rerun focused perf and full suite, gate then land index-arity patch and record final main-sha.
+
+## Landed on main (2026-12-13)
+
+main-sha: isaac-agent 4f448ff41d31a52ac1df6f79b40da8a04ccace59
+
+Verification: `bb ci` passed on initial landing (2428 specs, 1071 feature examples; one existing pending); index-arity follow-up passed full `bb spec` (2429 examples), and gate passed on final main commit.
