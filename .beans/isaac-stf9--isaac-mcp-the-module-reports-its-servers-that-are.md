@@ -7,7 +7,7 @@ priority: normal
 tags:
     - mcp
 created_at: 2026-12-13T17:58:48Z
-updated_at: 2026-12-13T18:32:50Z
+updated_at: 2026-12-13T18:42:08Z
 parent: isaac-s264
 blocked_by:
     - isaac-mkc3
@@ -38,3 +38,9 @@ feature-blob: isaac-mcp features/turn.feature 88b2de0bf332c70052fb4c23ee15d50b19
 ## Planner note (2026-12-13)
 
 isaac-mkc3 landed on isaac-agent main at `4f448ff41d31a52ac1df6f79b40da8a04ccace59`: move the agent pins to that sha or later. What it added, by name: the `:unavailable` key on an `:isaac.agent/tool-providers` entry (a symbol; the function is called with no arguments, or with the module index if it does not take zero), `isaac.agent.tool.registry/unavailable-namespaces`, the turn result key `:unavailable-tool-servers`, the public `isaac.agent.attention/maybe-notify!` (cfg, throttle-key, content), and the step `Given the tool server {name:string} is unavailable` in the shared session steps.
+
+## Work checkpoint (2026-12-13)
+
+Done: module reports configured, disconnected MCP ids read-only via :unavailable; specs cover failed, held, pending, connected, removed; agent pinned to 4f448ff, foundation to compatible 8658ba9, ACP feature dependency updated. Target turn scenario passes; focused specs pass; implementation committed/pushed as isaac-mcp bean/isaac-stf9 1595977, gate PASS.
+
+Next: bb ci remains RED: features/catalog.feature:26 lacks lens__extra on second prompt (even isolated); other catalog scenario intermittently yields no tools. Investigate why growth tool call is not made under newer agent (start at src/isaac/tool/mcp/runtime.clj:82 and features/catalog.feature:26); also rerun whole bb ci, rebase, gate and land only on green.
