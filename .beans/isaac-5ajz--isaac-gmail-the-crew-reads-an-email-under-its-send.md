@@ -1,13 +1,13 @@
 ---
 # isaac-5ajz
 title: 'isaac-gmail: the crew reads an email under its sender once'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
     - gmail
 created_at: 2026-12-13T04:28:59Z
-updated_at: 2026-12-13T04:29:58Z
+updated_at: 2026-12-13T04:34:09Z
 parent: isaac-zt1x
 ---
 
@@ -35,3 +35,9 @@ Gmail's own features do not show it because `deps.edn` pins an agent from before
 
 feature-baseline: isaac-gmail 5407a3807f5e5d81780fec57d1a5a5e89abbb3ac
 feature-blob: isaac-gmail features/comm/gmail/gmail.feature de2fe26bf3d74b4de61a2a4f75af25817a032e38 81
+
+## Landed on main (2026-12-13)
+
+main-sha: isaac-gmail b7678e74b1df768ea4526d149696de2a459b5b30
+
+Verification: `bb jvm-features features/comm/gmail/gmail.feature` (14 examples, 0 failures, 53 assertions); `bb ci` (152 specs and 51 feature examples, 0 failures); `bb bean-gate verify isaac-5ajz` PASS on the squash commit.
