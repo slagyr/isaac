@@ -44,7 +44,7 @@
                                       :git/sha "ff0a42d4034c58a4b1687f782ddfc4e3de4c2b9f"}
                               :desc  "Google Chat comm — inbound gate, routing and dispatch for spaces and DMs; outbound replies and sends. Built on isaac-google."}
  :isaac.comm.gmail           {:coord {:git/url "https://github.com/slagyr/isaac-gmail.git"
-                                      :git/sha "cfa1d4b7af9e0b17b9b3703113ff376bf9784622"}
+                                      :git/sha "13ffbd9ed28fa068f6693bda20ff59813ba206a7"}
                               :desc  "Gmail comm — watch on INBOX, history walk, thread-as-session routing; replies on thread. Built on isaac-google."}
  :isaac.comm.discord         {:coord {:git/url "https://github.com/slagyr/isaac-discord.git"
                                       :git/sha "27ef4c7969995862a01351b4283e6f1e0d40adf2"}
@@ -53,7 +53,7 @@
                                       :git/sha "4391aaa8f6552855187334eeffa722299e0abcad"}
                               :desc  "iMessage comm channel (BlueBubbles / imsg integration)."}
  :isaac.foreman              {:coord {:git/url "https://github.com/slagyr/isaac-foreman.git"
-                                      :git/sha "fbabf5275eb4cb9bf73c341c0735cdd8140579f7"}
+                                      :git/sha "f12aba827237207981ee4615b7b76cc508673061"}
                               :desc  "State-machine orchestration — transition tables, durable instances, signals in, actions out as hails."}
  :isaac.worksite             {:coord {:git/url "https://github.com/slagyr/isaac-worksite.git"
                                       :git/sha "86210d9c3957d03044c72e823a8516ab33187c1e"}
