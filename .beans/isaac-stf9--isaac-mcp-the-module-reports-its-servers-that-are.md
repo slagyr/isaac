@@ -33,3 +33,7 @@ See isaac-s264 and isaac-mkc3. The agent now asks each tool provider which of it
 
 feature-baseline: isaac-mcp 95cea40048a31a345050404d374272f055690df4
 feature-blob: isaac-mcp features/turn.feature 88b2de0bf332c70052fb4c23ee15d50b19b1b9c1 85
+
+## Planner note (2026-12-13)
+
+isaac-mkc3 landed on isaac-agent main at `4f448ff41d31a52ac1df6f79b40da8a04ccace59`: move the agent pins to that sha or later. What it added, by name: the `:unavailable` key on an `:isaac.agent/tool-providers` entry (a symbol; the function is called with no arguments, or with the module index if it does not take zero), `isaac.agent.tool.registry/unavailable-namespaces`, the turn result key `:unavailable-tool-servers`, the public `isaac.agent.attention/maybe-notify!` (cfg, throttle-key, content), and the step `Given the tool server {name:string} is unavailable` in the shared session steps.
