@@ -1,14 +1,14 @@
 ---
 # isaac-x0jy
 title: 'isaac-agent: a sender the comm verified is named in the trusted block'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
     - agent
     - auth
 created_at: 2026-12-13T04:04:45Z
-updated_at: 2026-12-13T04:04:45Z
+updated_at: 2026-12-13T04:05:34Z
 parent: isaac-zt1x
 ---
 
