@@ -55,3 +55,9 @@ Lido's full session list makes it worse. `sessions/label` reads each listed sess
 
 ## Ungated
 Performance with unchanged behavior; specs are the contract. Verification is by reviewer.
+
+## Design note (Micah, 2026-12-13): the session store owns this
+The session store abstraction (`isaac.agent.session.store.spi`, sidecar and memory impls) is responsible for answering cross-session requests efficiently. Callers never have to know how sessions are stored or avoid "silly" calls.
+- **The SPI's listing operations are index-backed by contract.** That is documented on the protocol, and every impl honors it.
+- **Add a listing query to the SPI** so callers stop fetching everything and filtering in Clojure: filter by crew, origin kind and parent; exclude sub-agents; newest first; with a limit and a count of the rest. Lido's crews, crew-sessions and list-sessions, and agent's own scans, move onto it.
+- **No caller outside the store reads `session.edn` or walks session directories.** Add a spec or lint check that greps for it.
