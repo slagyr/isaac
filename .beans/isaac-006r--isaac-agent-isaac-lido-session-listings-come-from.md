@@ -8,8 +8,9 @@ tags:
     - agent
     - lido
     - performance
+    - unverified
 created_at: 2026-12-13T17:52:58Z
-updated_at: 2026-12-13T18:30:07Z
+updated_at: 2026-12-13T19:07:11Z
 ---
 
 Repos: **isaac-agent** (session store) and **isaac-lido** (listings). Agent lands first; Lido repins.
