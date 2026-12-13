@@ -1,7 +1,7 @@
 ---
 # isaac-d6ax
 title: 'config validate: ''parent of the user home'' warning fires for directories inside the home'
-status: draft
+status: todo
 type: bug
 priority: low
 created_at: 2026-12-13T17:32:33Z
@@ -28,3 +28,17 @@ Messages say 'use :role for the session workspace' in the source, but the printe
 - A grant of a true parent of the home (e.g. /Users) still warns 'parent of the user home'.
 - A grant of the home itself and of the Isaac root keep their existing warnings.
 - Scenario/spec for each of the four cases.
+
+## Root cause (confirmed 2026-12-13)
+`isaac-agent/src/isaac/config/checks.clj`, `broad-directory-warning`, third branch: `fs-bounds/path-inside?` is `(path-inside? parent child)`. The branch calls `(path-inside? user-home directory)`, which is true when the directory is INSIDE the home, so it warns for children and never for a true parent. Fix: test `(path-inside? directory user-home)`, keeping the not-equal guard. Reproduced red on main ddfec82 by the two @wip scenarios.
+
+## Scenarios (isaac-agent/features/config/cli.feature, @wip on main at ddfec82)
+- inside the home (`/tmp/user/agents/work`): no "user home" warning.
+- a true parent (`/tmp` with home `/tmp/user`): warns "parent of the user home".
+- the home itself: still "entire user home" (unchanged guard, not @wip; passes today).
+Add a unit case for each to `spec/isaac/config/checks_spec.clj`. Wording of the `:role`/`:cwd` token in the message is out of scope unless the existing spec already pins it.
+
+Ungated otherwise: worker lands it when the gate is green.
+
+feature-baseline: isaac-agent ddfec82b1440611fdaadb83cb82fce0b3a964e52
+feature-blob: isaac-agent features/config/cli.feature 9267d727a49e2eda3c52d550cf98d59b485ec1b4 173,188
