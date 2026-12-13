@@ -20,16 +20,19 @@ When a configured tool server is not connected, its tools are left out of the tu
 
 The ruling of 2026-09-25 stands: a turn never waits on a tool server (isaac-aswr). This is about saying so, not about waiting.
 
-## Proposal (planner's draft, not agreed)
+## Proposal (planner's draft; status and attention agreed, see Decided)
 
 1. **The turn is told.** When a turn starts and a configured server whose tools the crew is allowed is not connected, the current turn's trusted block names it: "Tool server lens is unavailable this turn; its tools are not offered." The crew can then say so in its reply instead of working around it silently. Current turn only, never stored.
 2. **The turn record says so.** The finished turn carries the list of allowed-but-unavailable servers, so whoever started the turn can read it.
 3. **Cron marks the run.** A job whose turn ran with an unavailable server records `last-status degraded` with the server names; `cron list` shows it. A later clean run clears it, like a failure does today (isaac-7ngj).
 
-## To decide (Micah)
+## Decided (Micah, 2026-12-13)
 
-- Is `degraded` a third status beside `succeeded` and `failed`, or is such a run `failed`?
-- Should a degraded scheduled run also raise attention (the way a failed delivery does), or is the status enough?
+- `degraded` is a third status beside `succeeded` and `failed`.
+- A degraded scheduled run also raises attention, the way a failed delivery does.
+
+## To decide (planner)
+
 - Every turn, or only turns whose crew is allowed that server's tools (proposed: only those)?
 - Does the note belong to isaac-mcp through a general "module adds a line to the trusted block" hook in isaac-agent, or is it built into the agent's tool catalog?
 
