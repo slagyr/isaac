@@ -1,7 +1,7 @@
 ---
 # isaac-006r
 title: 'isaac-agent + isaac-lido: session listings come from the index; session files are read only to build it'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
@@ -9,7 +9,7 @@ tags:
     - lido
     - performance
 created_at: 2026-12-13T17:52:58Z
-updated_at: 2026-12-13T17:52:58Z
+updated_at: 2026-12-13T18:30:07Z
 ---
 
 Repos: **isaac-agent** (session store) and **isaac-lido** (listings). Agent lands first; Lido repins.
