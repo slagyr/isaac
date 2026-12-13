@@ -8,8 +8,9 @@ tags:
     - performance
     - agent
     - lido
+    - unverified
 created_at: 2026-12-13T17:52:58Z
-updated_at: 2026-12-13T19:37:42Z
+updated_at: 2026-12-13T19:45:24Z
 ---
 
 Repos: **isaac-agent** (session store) and **isaac-lido** (listings). Agent lands first; Lido repins.
@@ -93,3 +94,7 @@ HEAD: isaac 4d30a5036adf20be25b9313289c25acfc1a8af4e; isaac-agent 5efe36c3ba0d62
 Acceptance fails for the memory SPI implementation when created without a persistence root. `memory.clj:294-332` computes and saves :preview only inside `(when root ...)`. Reproduce from isaac-agent at the reviewed main SHA:
 
 `bb -e '(require (quote [isaac.foundation.nexus :as nexus]) (quote [isaac.foundation.fs :as fs]) (quote [isaac.agent.session.store.memory :as mem]) (quote [isaac.agent.session.store.spi :as store])) (nexus/-with-nested-nexus {:fs (fs/mem-fs)} (let [s (mem/create-store)] (store/open-session! s "beacon" {:crew "main"}) (store/append-message! s "beacon" {:role "user" :content "First light"}) (prn (select-keys (first (store/list-sessions s)) [:id :preview])) (prn (select-keys (store/query-sessions s {:search "First light"}) [:count :sessions]))))'`\n\nObserved `{:id "beacon"}` and `{:count 0, :sessions []}`. The first user line never enters the listing row for an unrooted memory store, so preview labels and preview search do not work. The bean requires every SPI implementation to keep listing fields current after the first message; fix the rootless memory path and add a covering spec. Do not land Lido until repaired and acceptance rerun. Agent already landed on main; Lido remains on its bean branch.\n\nReview checks: `bb ci` independently green in agent (2442 specs, 1078 features, one existing pending) and Lido (236 specs, 124 features, 223 browser examples); JVM sidecar spec 52 examples green. Existing Lido browser 404/502 error logs come from deliberate failure cases. Added CLI feature scenario has no prior scenario edits; Lido branch changes no feature files. Lido agent pins 7461786 are ancestors of agent origin/main.\n
+
+## Rootless memory repair (2026-12-13)
+
+Fixed rootless memory SPI listing preview/search: first user line is now captured in the session state even without a persistence root, and remains unchanged by subsequent messages. Added regression spec at `spec/isaac/agent/session/store/memory_spec.clj:48`: red before fix (`:preview nil`), green afterward (listing, search, first-message-only). Agent repair commit `838d6f6` pushed to `origin/bean/isaac-006r-repair`, based on agent main `5efe36c`; agent `bb ci` green (2443 specs, 1078 features, 1 existing pending). Lido `origin/bean/isaac-006r` remains at `79f21fb`, `bb ci` green (236 specs, 124 feature examples, 223 browser examples). Gate `bb bean-gate verify isaac-006r` exits 2: no feature-baseline. Both implementation branches remain unlanded for independent verification; agent earlier landed work remains on main. Lido pin `7461786` is an ancestor of agent main; reviewer should land agent repair first, then check Lido pin and land Lido.
