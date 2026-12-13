@@ -1,13 +1,13 @@
 ---
 # isaac-5ajz
 title: 'isaac-gmail: the crew reads an email under its sender once'
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
     - gmail
 created_at: 2026-12-13T04:28:59Z
-updated_at: 2026-12-13T04:28:59Z
+updated_at: 2026-12-13T04:29:58Z
 parent: isaac-zt1x
 ---
 
