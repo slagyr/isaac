@@ -1,0 +1,35 @@
+---
+# isaac-stf9
+title: 'isaac-mcp: the module reports its servers that are not connected'
+status: todo
+type: feature
+tags:
+    - mcp
+created_at: 2026-12-13T17:58:48Z
+updated_at: 2026-12-13T17:58:48Z
+parent: isaac-s264
+blocked_by:
+    - isaac-mkc3
+---
+
+Repo: **isaac-mcp**. Second of three beans split from isaac-s264. Needs isaac-mkc3 (isaac-agent) landed first.
+
+## Why
+
+See isaac-s264 and isaac-mkc3. The agent now asks each tool provider which of its tool namespaces are configured and not usable, and tells the crew. This module owns the namespaces of the servers in `:mcp` config, so it must answer.
+
+## Change
+
+- Move the isaac-agent pin (and the agent-spec pins beside it) to the sha where isaac-mkc3 landed on main, or later.
+- The module's entry in the `:isaac.agent/tool-providers` berth gains `:unavailable` (the shape isaac-mkc3 defines). It returns the ids of the configured servers that have no connected client right now: a server whose connect failed, one held after repeated failures, and one whose connect is still in flight. A connected server is not reported. A server removed from config is not reported.
+- It reads the runtime's state only. It never waits on a connect and never starts one (isaac-aswr stands: a turn never waits on a tool server).
+- The existing `:mcp/connect-failed` and `:mcp/connect-held` log lines stay as they are.
+
+## Acceptance
+
+- [ ] The scenario "a turn is told that a lens server it may use is down" in `features/turn.feature` passes with `@wip` removed, against the moved agent pin.
+- [ ] Specs: a failed server, a held server and a pending server are each reported; a connected server and a server no longer in config are not.
+- [ ] Existing features pass unchanged against the moved pin. `bb ci` green.
+
+feature-baseline: isaac-mcp 95cea40048a31a345050404d374272f055690df4
+feature-blob: isaac-mcp features/turn.feature 88b2de0bf332c70052fb4c23ee15d50b19b1b9c1 85
