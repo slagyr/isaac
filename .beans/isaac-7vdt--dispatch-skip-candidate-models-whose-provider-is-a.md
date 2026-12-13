@@ -43,4 +43,4 @@ feature-blob: isaac-agent features/bridge/dispatch_quota.feature dec49ce8b5e99f3
 
 ## Worker checkpoint (2026-12-13)
 Done: quota held-report lookup/background refresh, dispatch filtering/logging, feature steps and six scenarios green; commits 54d57dc, 1f4173e pushed on isaac-agent bean/isaac-7vdt.
-Next: tighten background refresh specs and avoid unnecessary work on skipped dispatch; run full `bb ci`, gate, rebase, land. Resume at `isaac-agent/src/isaac/agent/quota.clj:30` and `isaac-agent/spec/isaac/agent/quota_spec.clj:50`. Latest focused feature and dispatch spec runs green.
+Next: full `bb ci`, gate, rebase, land; resume at `isaac-agent/spec/isaac/agent/session/store/sidecar_impl_spec.clj:244` to investigate unrelated timing spec if repeat persists. Focused quota feature and specs green; full `bb ci` RED twice: `Session Storage list-sessions lists two thousand sessions with one index read in under a second` exceeds its 4-second limit (2425 examples, 1 failure), before feature suite.
