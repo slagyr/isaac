@@ -1,11 +1,11 @@
 ---
 # isaac-a141
 title: 'isaac-foreman: start --event --until exits before the instance reaches a listed state'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 created_at: 2026-12-11T17:22:13Z
-updated_at: 2026-12-13T04:31:30Z
+updated_at: 2026-12-13T04:37:07Z
 ---
 
 Repo: **isaac-foreman** (0.9.0).
@@ -68,3 +68,11 @@ Reproduced by calling the real `run` with stubbed `start!`/`signal!`, and by the
 
 feature-baseline: isaac-foreman b52d8892b480d8145d400eb83bdb508f454f94b5
 feature-blob: isaac-foreman features/foreman/start_and_watch.feature 9e67863697735620796fa9b2ddb859039c474557 35
+
+## Implementation (2026-12-12)
+
+Map arguments are reassembled only through their closing brace, ignoring braces inside quoted strings and preserving subsequent CLI options. `--data` and `--set` now reject a second EDN form. Removed `@wip` from the baselined scenario. Focused spec and feature pass; `bb ci` green (93 feature examples, 315 assertions); `bb bean-gate verify isaac-a141` PASS before and after squash.
+
+## Landed on main (2026-12-12)
+
+main-sha: isaac-foreman b3f57126576914d968fea6b76079c6cfa5fdc9b1
