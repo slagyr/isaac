@@ -1,12 +1,13 @@
 ---
 # isaac-stf9
 title: 'isaac-mcp: the module reports its servers that are not connected'
-status: todo
+status: in-progress
 type: feature
+priority: normal
 tags:
     - mcp
 created_at: 2026-12-13T17:58:48Z
-updated_at: 2026-12-13T17:58:48Z
+updated_at: 2026-12-13T18:32:50Z
 parent: isaac-s264
 blocked_by:
     - isaac-mkc3
