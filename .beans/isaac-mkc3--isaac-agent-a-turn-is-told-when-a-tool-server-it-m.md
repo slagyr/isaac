@@ -38,3 +38,8 @@ Decided 2026-12-13: the crew is told; a scheduled run records `degraded` and rai
 
 feature-baseline: isaac-agent 17af8ccee9c4857922476c2b0fae5232f535f369
 feature-blob: isaac-agent features/turn/tool_servers.feature 045544779b560828c83d92648a7c68ec81f202f1 23
+
+## Work checkpoint (2026-12-13)
+
+Done: provider unavailability reporting, policy filtering, nonce-tagged turn framing, result/log, shared Given step and throttled module attention; scenario passes. Initial change landed on isaac-agent main as 3850c4dbff55a85dc2cc001943b506f7924321cf. Follow-up index-arity provider fix committed/pushed on bean/isaac-mkc3 as 5a14e09.
+Next: bb ci is red solely at pre-existing timing-sensitive `spec/isaac/agent/session/store/sidecar_impl_spec.clj:244` (two thousand sessions under one second); rerun focused perf and full suite, gate then land index-arity patch and record final main-sha.
