@@ -1,11 +1,11 @@
 ---
 # isaac-d6ax
 title: 'config validate: ''parent of the user home'' warning fires for directories inside the home'
-status: in-progress
+status: completed
 type: bug
 priority: low
 created_at: 2026-12-13T17:32:33Z
-updated_at: 2026-12-13T17:40:37Z
+updated_at: 2026-12-13T17:55:06Z
 ---
 
 Found 2026-12-13 (Zane, while adding the Tonotop crews; Micah asked for the bean).
@@ -42,3 +42,9 @@ Ungated otherwise: worker lands it when the gate is green.
 
 feature-baseline: isaac-agent ddfec82b1440611fdaadb83cb82fce0b3a964e52
 feature-blob: isaac-agent features/config/cli.feature 9267d727a49e2eda3c52d550cf98d59b485ec1b4 173,188
+
+## Landed on main (2026-12-13)
+
+main-sha: isaac-agent 93917cefc1381a96f877a7b548415ca4c19aeb80
+
+Swapped the parent/child arguments of the home containment check. Added specs for child and parent; existing specs cover home and Isaac state root. Removed only the two bean-specific @wip tags. `bb ci` passed after rebase: 2420 specs, 1070 features (1 unrelated pending). Gate passed on the squash commit.
