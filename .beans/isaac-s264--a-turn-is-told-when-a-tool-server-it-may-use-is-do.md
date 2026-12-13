@@ -1,7 +1,7 @@
 ---
 # isaac-s264
 title: A turn is told when a tool server it may use is down, and a scheduled run records it as degraded
-status: draft
+status: completed
 type: epic
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - cron
     - agent
 created_at: 2026-12-13T04:10:20Z
-updated_at: 2026-12-13T17:56:10Z
+updated_at: 2026-12-13T22:40:24Z
 ---
 
 Repos: **isaac-mcp**, **isaac-agent**, **isaac-cron** (to be split into one bean per repo once the design is agreed).
@@ -39,3 +39,7 @@ The ruling of 2026-09-25 stands: a turn never waits on a tool server (isaac-aswr
 ## Needs before dispatch
 
 The answers above, then scenarios per repo. New steps are likely (asserting the trusted block from a module's contribution; a cron record with a degraded status), which need Micah's approval.
+
+## Done (2026-12-13)
+
+Split into three beans, all landed on main: isaac-mkc3 (isaac-agent 4f448ff), isaac-stf9 (isaac-mcp 25bb344), isaac-qcvp (isaac-cron e3b0955). Not released and not deployed: they wait for the next deploy train with a release of each.
