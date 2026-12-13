@@ -1,12 +1,13 @@
 ---
 # isaac-qcvp
 title: 'isaac-cron: a run that lacked a tool server is degraded and raises attention'
-status: todo
+status: in-progress
 type: feature
+priority: normal
 tags:
     - cron
 created_at: 2026-12-13T17:58:48Z
-updated_at: 2026-12-13T17:58:48Z
+updated_at: 2026-12-13T18:32:55Z
 parent: isaac-s264
 blocked_by:
     - isaac-mkc3
