@@ -7,7 +7,7 @@ priority: normal
 tags:
     - mcp
 created_at: 2026-12-13T17:58:48Z
-updated_at: 2026-12-13T18:46:25Z
+updated_at: 2026-12-13T22:39:15Z
 parent: isaac-s264
 blocked_by:
     - isaac-mkc3
@@ -52,3 +52,10 @@ Blocking: full `bb ci` is red on existing `features/catalog.feature` scenarios w
 ## Planner note (2026-12-13, after the hold)
 
 Resolved on isaac-mcp main (`features/catalog.feature`, planner commit): both catalog scenarios now carry the existing step `And the turn ends on session "tools-test"` between the two sends, so the first turn (which calls a real, slow tool) is finished before "what now" is sent. Checked on main's current pin: both pass. Rebase `bean/isaac-stf9` on main, rerun `bb ci` against the 4f448ff pin, gate and land. `features/catalog.feature` is not in this bean's baseline; do not edit it further. If a catalog scenario still fails on the new pin with the wait in place, hold again and say what the second prompt contained.
+
+
+## Landed on main (2026-12-13)
+
+main-sha: isaac-mcp 25bb344bb6289b91bce99767ffe29674a04877f9
+
+Rebased on planner catalog wait fix 154d1a4; bb ci green (55 specs, 16 features), bean-gate PASS on squash commit.
