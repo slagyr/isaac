@@ -7,7 +7,7 @@ priority: normal
 tags:
     - mcp
 created_at: 2026-12-13T17:58:48Z
-updated_at: 2026-12-13T18:42:08Z
+updated_at: 2026-12-13T18:46:25Z
 parent: isaac-s264
 blocked_by:
     - isaac-mkc3
@@ -44,3 +44,7 @@ isaac-mkc3 landed on isaac-agent main at `4f448ff41d31a52ac1df6f79b40da8a04ccace
 Done: module reports configured, disconnected MCP ids read-only via :unavailable; specs cover failed, held, pending, connected, removed; agent pinned to 4f448ff, foundation to compatible 8658ba9, ACP feature dependency updated. Target turn scenario passes; focused specs pass; implementation committed/pushed as isaac-mcp bean/isaac-stf9 1595977, gate PASS.
 
 Next: bb ci remains RED: features/catalog.feature:26 lacks lens__extra on second prompt (even isolated); other catalog scenario intermittently yields no tools. Investigate why growth tool call is not made under newer agent (start at src/isaac/tool/mcp/runtime.clj:82 and features/catalog.feature:26); also rerun whole bb ci, rebase, gate and land only on green.
+
+## Held (awaiting planner, 2026-12-13)
+
+Blocking: full `bb ci` is red on existing `features/catalog.feature` scenarios with the required agent pin 4f448ff. `bb spec` passes (55/55) and the baselined turn scenario passes; gate passes, but landing a red suite would violate acceptance. An isolated `bb jvm-features features/catalog.feature:26` reproducibly fails: lens__extra is absent on the next prompt. Root cause: isaac-agent shared `session_steps.clj:1320` treats any tool-call event as a held turn and `user-sends-on-session` returns before that turn finishes. The immediately following existing `And the user sends "what now"` is absorbed mid-turn (`turn.clj:965`), so no second turn/catalog refresh occurs. The other catalog scenario intermittently sees no tools for the same reason. This module cannot enforce a second turn from its MCP runtime and editing baselined feature text (beyond @wip removal) is forbidden. Needs an upstream isaac-agent fixture/turn correction or planner-approved contract resolution; then repin, rerun bb ci, gate, and land. Do not complete yet. Current module branch bean/isaac-stf9 commit 1595977 remains available.
