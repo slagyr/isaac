@@ -43,4 +43,8 @@ feature-blob: isaac-agent features/bridge/dispatch_quota.feature dec49ce8b5e99f3
 
 ## Worker checkpoint (2026-12-13)
 Done: quota held-report lookup/background refresh, dispatch filtering/logging, feature steps and six scenarios green. Rebased isaac-agent bean/isaac-7vdt on origin/main and pushed at 3ae9a5b; post-rebase `bb ci` green (2434 specs, 1077 features, 1 existing pending) and `bb bean-gate verify isaac-7vdt --dir isaac-agent=../isaac-agent-isaac-7vdt` PASS. The session-store timing test at `isaac-agent/spec/isaac/agent/session/store/sidecar_impl_spec.clj:244` was intermittently red under load, then green on full rerun.
-Next: squash bean/isaac-7vdt onto isaac-agent main, rerun gate and push, record main-sha and complete bean. Resume at `isaac-agent/src/isaac/agent/bridge/dispatch.clj:201` (implementation) / squash landing command.
+Next: complete bean and clean up bean branch. Resume with `beans update isaac-7vdt --status=completed` from isaac clone.
+
+## Landed on main (2026-12-13)
+
+main-sha: isaac-agent c90c55cce01da02fb5426621cdc4e04c03d1abb3
