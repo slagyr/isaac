@@ -1,7 +1,7 @@
 ---
 # isaac-stf9
 title: 'isaac-mcp: the module reports its servers that are not connected'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
