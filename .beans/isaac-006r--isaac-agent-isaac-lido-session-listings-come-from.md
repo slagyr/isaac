@@ -8,8 +8,9 @@ tags:
     - performance
     - agent
     - lido
+    - unverified
 created_at: 2026-12-13T17:52:58Z
-updated_at: 2026-12-13T19:17:08Z
+updated_at: 2026-12-13T19:28:15Z
 ---
 
 Repos: **isaac-agent** (session store) and **isaac-lido** (listings). Agent lands first; Lido repins.
@@ -77,3 +78,9 @@ Working trees reviewed: clean detached review worktrees in both implementation r
 Acceptance is incomplete despite green tests (`bb ci`: agent 2441 specs + 1077 features, 0 failures, 1 pending; Lido 236 specs + 124 features + 223 browser examples, 0 failures; targeted JVM sidecar spec 52 examples, 0 failures). Agent backfill is asserted only by a direct `repair-index!` unit spec at spec/isaac/agent/session/store/impl_common_spec.clj:161-174; the existing CLI spec at spec/isaac/agent/session/cli_spec.clj:35-46 only checks count and crew. No `sessions repair-index` scenario checks title, origin and preview as explicitly required. Add that scenario and run it. Lido acceptance explicitly requires counting transcript reads through an fs wrapper for crews, list-sessions and crew-sessions; the new spec at spec/isaac/lido/sessions_spec.clj:107-117 only redefines `store/chronicle-transcript` to throw. Add fs-wrapper read counting for all three endpoints. The design note also requires a spec/lint check that no caller outside the store reads session.edn or walks session directories; none was added in the agent commit (only store implementation and unit specs changed). Add and run that guard.
 
 Do not mark completed or land Lido until these acceptance items have executable coverage. Agent main was already landed by worker; preserve that SHA and repin check (Lido pins 7461786, reachable from agent origin/main). Lido branch remains unlanded for repair. No feature files were changed on either implementation branch. Existing browser test output contains intentional HTTP 404/502 error logs; not introduced by this diff.
+
+## Repair and verification handoff (2026-12-13)
+
+Reviewer gaps closed: `features/session/cli.feature:424` drives `sessions repair-index` against old files and asserts title, origin and preview (focused scenario 1 example, 4 assertions). `spec/isaac/agent/session/cli_spec.clj:37` guards against session sidecar/directory access outside the store (migration is intentional one-shot exception). `spec/isaac/lido/sessions_spec.clj:107` counts session.edn/transcript reads via `fs/slurp` around listings, search, crews and crew-sessions on a sidecar store; zero reads.
+
+Agent repair pushed on main `5efe36c3ba0d62cccf60dc5417d8149c140774ce` (prior landing `746178676bbddc199602b4719e6bf2b77932a974` remains ancestor). Lido repair `79f21fbaa063cf1967f14d717f056b577301a50d` pushed on `bean/isaac-006r`, cleanly rebased onto origin/main; pins prior agent main commit, still reachable from agent main. Both `bb ci` exit 0: agent 2442 specs, 1078 features (one pre-existing pending), Lido 236 specs, 124 feature examples, 223 browser examples. Gate exit 2: no feature-baseline; Lido remains on bean branch for reviewer landing.
