@@ -1,10 +1,11 @@
 ---
 # isaac-a141
 title: 'isaac-foreman: start --event --until exits before the instance reaches a listed state'
-status: todo
+status: in-progress
 type: bug
+priority: normal
 created_at: 2026-12-11T17:22:13Z
-updated_at: 2026-12-11T17:22:13Z
+updated_at: 2026-12-13T04:31:30Z
 ---
 
 Repo: **isaac-foreman** (0.9.0).
