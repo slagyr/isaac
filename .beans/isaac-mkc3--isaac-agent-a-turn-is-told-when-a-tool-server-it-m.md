@@ -1,13 +1,14 @@
 ---
 # isaac-mkc3
 title: 'isaac-agent: a turn is told when a tool server it may use is down'
-status: todo
+status: in-progress
 type: feature
+priority: normal
 tags:
     - agent
     - mcp
 created_at: 2026-12-13T17:56:10Z
-updated_at: 2026-12-13T17:56:10Z
+updated_at: 2026-12-13T17:57:34Z
 parent: isaac-s264
 ---
 
