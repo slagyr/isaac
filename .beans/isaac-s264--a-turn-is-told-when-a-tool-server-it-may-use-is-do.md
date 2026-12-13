@@ -2,14 +2,14 @@
 # isaac-s264
 title: A turn is told when a tool server it may use is down, and a scheduled run records it as degraded
 status: draft
-type: feature
+type: epic
 priority: normal
 tags:
     - mcp
     - cron
     - agent
 created_at: 2026-12-13T04:10:20Z
-updated_at: 2026-12-13T04:10:20Z
+updated_at: 2026-12-13T17:56:10Z
 ---
 
 Repos: **isaac-mcp**, **isaac-agent**, **isaac-cron** (to be split into one bean per repo once the design is agreed).
