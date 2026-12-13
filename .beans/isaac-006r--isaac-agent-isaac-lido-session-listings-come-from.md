@@ -1,16 +1,15 @@
 ---
 # isaac-006r
 title: 'isaac-agent + isaac-lido: session listings come from the index; session files are read only to build it'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
-    - performance
     - agent
     - lido
-    - unverified
+    - performance
 created_at: 2026-12-13T17:52:58Z
-updated_at: 2026-12-13T19:45:24Z
+updated_at: 2026-12-13T19:55:05Z
 ---
 
 Repos: **isaac-agent** (session store) and **isaac-lido** (listings). Agent lands first; Lido repins.
@@ -98,3 +97,12 @@ Acceptance fails for the memory SPI implementation when created without a persis
 ## Rootless memory repair (2026-12-13)
 
 Fixed rootless memory SPI listing preview/search: first user line is now captured in the session state even without a persistence root, and remains unchanged by subsequent messages. Added regression spec at `spec/isaac/agent/session/store/memory_spec.clj:48`: red before fix (`:preview nil`), green afterward (listing, search, first-message-only). Agent repair commit `838d6f6` pushed to `origin/bean/isaac-006r-repair`, based on agent main `5efe36c`; agent `bb ci` green (2443 specs, 1078 features, 1 existing pending). Lido `origin/bean/isaac-006r` remains at `79f21fb`, `bb ci` green (236 specs, 124 feature examples, 223 browser examples). Gate `bb bean-gate verify isaac-006r` exits 2: no feature-baseline. Both implementation branches remain unlanded for independent verification; agent earlier landed work remains on main. Lido pin `7461786` is an ancestor of agent main; reviewer should land agent repair first, then check Lido pin and land Lido.
+
+
+
+## Landed on main (2026-12-13)
+
+main-sha: isaac-agent 46134ff002beacbde697cc7a358c59b4b869ea6a
+main-sha: isaac-lido ca202027e52cf8a8efc7f640d564b4dc0a56cbca
+
+Verified by perceptor@verify-isaac-006r: agent bb ci 2443 specs / 1078 features (0 failures, 1 pre-existing pending), JVM sidecar index spec 52 examples green; Lido bb ci 236 specs / 124 features / 223 browser examples green, including after repin. Rootless first-message preview and search regression covered. Lido pins landed agent main. Prior agent main commits 7461786 and 5efe36c remain ancestors; earlier ungated CLI scenario addition was validated by the agent feature suite. Clean review trees. Existing intentional browser 404/502 logs only.
