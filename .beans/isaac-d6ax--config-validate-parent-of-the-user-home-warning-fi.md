@@ -1,11 +1,11 @@
 ---
 # isaac-d6ax
 title: 'config validate: ''parent of the user home'' warning fires for directories inside the home'
-status: todo
+status: in-progress
 type: bug
 priority: low
 created_at: 2026-12-13T17:32:33Z
-updated_at: 2026-12-13T17:32:33Z
+updated_at: 2026-12-13T17:40:37Z
 ---
 
 Found 2026-12-13 (Zane, while adding the Tonotop crews; Micah asked for the bean).
