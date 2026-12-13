@@ -1,11 +1,11 @@
 ---
 # isaac-7vdt
 title: 'dispatch: skip candidate models whose provider is at its quota limit (read the quota cache)'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 created_at: 2026-12-13T17:55:21Z
-updated_at: 2026-12-13T17:55:21Z
+updated_at: 2026-12-13T18:02:00Z
 ---
 
 Draft, 2026-12-13 (Micah via Zane). The dispatcher (pplx-decider-flash) picks among :routable models by description only, so it keeps choosing micah-sonnet when micah-claude is at 99% of its 7-day window.
