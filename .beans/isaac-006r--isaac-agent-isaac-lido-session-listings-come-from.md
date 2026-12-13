@@ -5,12 +5,11 @@ status: in-progress
 type: task
 priority: high
 tags:
+    - performance
     - agent
     - lido
-    - performance
-    - unverified
 created_at: 2026-12-13T17:52:58Z
-updated_at: 2026-12-13T19:07:11Z
+updated_at: 2026-12-13T19:17:08Z
 ---
 
 Repos: **isaac-agent** (session store) and **isaac-lido** (listings). Agent lands first; Lido repins.
@@ -67,3 +66,14 @@ The session store abstraction (`isaac.agent.session.store.spi`, sidecar and memo
 
 Done: Agent landed on main 746178676bbddc199602b4719e6bf2b77932a974 after 2440 green specs, 1077 green features (1 pending), JVM 3001-session index spec green. Index-backed sidecar/memory listings and query, writes, preview, repair backfill. Lido now repins agent main in deps.edn and bb.edn, lists via query, labels via title/preview, and `bb ci` green: 236 specs, 124 feature examples, 223 browser examples. Lido implementation checkpoint 4ec4117 pushed. Gate `bb bean-gate verify isaac-006r` returned exit 2, explicitly no feature-baseline.
 Next: complete ungated handoff: Lido branch rebase/main check, keep implementation on bean branch; record test evidence and unverified tag on isaac main, push. Resume at isaac-lido/src/isaac/lido/sessions.clj:55; check agent listing spec at isaac-agent/spec/isaac/agent/session/store/sidecar_impl_spec.clj:94. Cross-session scans found: sidecar read-sidecar-store/list-sessions, most-recent-session, default-session, memory hydrate-all! (removed), Lido crews/list-sessions/crew-sessions/subagents, CLI list-all and filtered list; turn-markers* scans indexed turn marker paths plus legacy turn layout (not session.edn). Migration remains deliberate one-shot legacy layout walking.
+
+
+
+## Verification failed (2026-12-13)
+
+HEAD: isaac 28f2528d8d0597e294cf29b86e1993c6ddc8f2d7; isaac-agent 746178676bbddc199602b4719e6bf2b77932a974 (already reachable from origin/main); isaac-lido 4ec4117ba43ccf14bf1af88d22b916388a4fa9d4 (origin/bean/isaac-006r, rebases cleanly onto origin/main 5e5d958).
+Working trees reviewed: clean detached review worktrees in both implementation repos; the shared isaac-agent checkout was dirty and was NOT reviewed.
+
+Acceptance is incomplete despite green tests (`bb ci`: agent 2441 specs + 1077 features, 0 failures, 1 pending; Lido 236 specs + 124 features + 223 browser examples, 0 failures; targeted JVM sidecar spec 52 examples, 0 failures). Agent backfill is asserted only by a direct `repair-index!` unit spec at spec/isaac/agent/session/store/impl_common_spec.clj:161-174; the existing CLI spec at spec/isaac/agent/session/cli_spec.clj:35-46 only checks count and crew. No `sessions repair-index` scenario checks title, origin and preview as explicitly required. Add that scenario and run it. Lido acceptance explicitly requires counting transcript reads through an fs wrapper for crews, list-sessions and crew-sessions; the new spec at spec/isaac/lido/sessions_spec.clj:107-117 only redefines `store/chronicle-transcript` to throw. Add fs-wrapper read counting for all three endpoints. The design note also requires a spec/lint check that no caller outside the store reads session.edn or walks session directories; none was added in the agent commit (only store implementation and unit specs changed). Add and run that guard.
+
+Do not mark completed or land Lido until these acceptance items have executable coverage. Agent main was already landed by worker; preserve that SHA and repin check (Lido pins 7461786, reachable from agent origin/main). Lido branch remains unlanded for repair. No feature files were changed on either implementation branch. Existing browser test output contains intentional HTTP 404/502 error logs; not introduced by this diff.
