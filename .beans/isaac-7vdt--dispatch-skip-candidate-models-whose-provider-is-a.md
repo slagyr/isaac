@@ -42,5 +42,5 @@ feature-baseline: isaac-agent bc2df0dbe6c6b62cbfe2125fbac39724da93e458
 feature-blob: isaac-agent features/bridge/dispatch_quota.feature dec49ce8b5e99f394e521abd3a4c3769e5296fd3
 
 ## Worker checkpoint (2026-12-13)
-Done: quota held-report lookup/background refresh, dispatch filtering/logging, feature steps and six scenarios green; commits 54d57dc, 1f4173e pushed on isaac-agent bean/isaac-7vdt.
-Next: full `bb ci`, gate, rebase, land; resume at `isaac-agent/spec/isaac/agent/session/store/sidecar_impl_spec.clj:244` to investigate unrelated timing spec if repeat persists. Focused quota feature and specs green; full `bb ci` RED twice: `Session Storage list-sessions lists two thousand sessions with one index read in under a second` exceeds its 4-second limit (2425 examples, 1 failure), before feature suite.
+Done: quota held-report lookup/background refresh, dispatch filtering/logging, feature steps and six scenarios green. Rebased isaac-agent bean/isaac-7vdt on origin/main and pushed at 3ae9a5b; post-rebase `bb ci` green (2434 specs, 1077 features, 1 existing pending) and `bb bean-gate verify isaac-7vdt --dir isaac-agent=../isaac-agent-isaac-7vdt` PASS. The session-store timing test at `isaac-agent/spec/isaac/agent/session/store/sidecar_impl_spec.clj:244` was intermittently red under load, then green on full rerun.
+Next: squash bean/isaac-7vdt onto isaac-agent main, rerun gate and push, record main-sha and complete bean. Resume at `isaac-agent/src/isaac/agent/bridge/dispatch.clj:201` (implementation) / squash landing command.
