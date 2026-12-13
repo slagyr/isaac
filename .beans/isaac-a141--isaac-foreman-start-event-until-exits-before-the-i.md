@@ -1,7 +1,7 @@
 ---
 # isaac-a141
 title: 'isaac-foreman: start --event --until exits before the instance reaches a listed state'
-status: draft
+status: todo
 type: bug
 created_at: 2026-12-11T17:22:13Z
 updated_at: 2026-12-11T17:22:13Z
@@ -46,3 +46,24 @@ Not reproduced. Evidence gathered, so the next attempt starts further on:
 ## Needs before dispatch
 
 A reproduction against a real server process (websocket + embedded host), which the foreman feature steps cannot give. Likely home: a dispatch-level spec in isaac-cli-server that runs a hosted command which starts a turn and then blocks.
+
+## Cause found (planner, 2026-12-12)
+
+The follow never started. In `isaac.foreman.cli/run` (`src/isaac/foreman/cli.clj`, the "Shells split an unquoted EDN map" workaround) every word after `--data` (or `--set`) is joined into the data value when the first one starts with `{`. So `--data '{:title "…"}' --until landed,stalled,abandoned` became the single value `{:title "…"} --until landed,stalled,abandoned`. `edn/read-string` reads the first form and ignores the rest, `--until` is never seen, and `run-action` takes the plain branch: fire the event, return 0. That branch prints the transition and the "(turn) submitted" line itself, which is why they reached the terminal. The same command with `--until` before `--data` follows correctly. The interrupt theory above is wrong; nothing interrupted anything.
+
+Reproduced by calling the real `run` with stubbed `start!`/`signal!`, and by the scenario below.
+
+## Change
+
+- Join only the words that belong to the map: from the word that starts with `{` up to the word where the braces balance (or, at the latest, stop before the next word that starts with `--`). Everything after it is parsed as options, for `--data` and `--set` alike.
+- A data value with text left over after the first EDN form is an error ("--data must be one EDN map"), not silently ignored.
+
+## Acceptance
+
+- [ ] The scenario "options given after a --data map still count" in `features/foreman/start_and_watch.feature` passes with `@wip` removed.
+- [ ] Unit specs cover: a quoted one-word map followed by options; a split map followed by options; a split map as the last argument (today's working case); `--set` with the same shapes; a map with nested braces and a string containing `--`; trailing text after the map is refused.
+- [ ] Existing foreman features pass unchanged.
+- [ ] `bb ci` green.
+
+feature-baseline: isaac-foreman b52d8892b480d8145d400eb83bdb508f454f94b5
+feature-blob: isaac-foreman features/foreman/start_and_watch.feature 9e67863697735620796fa9b2ddb859039c474557 35
