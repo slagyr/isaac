@@ -34,7 +34,7 @@ Decisions (2026-12-07, Micah):
             :ack true}}
 
 ;; config/models/work.edn
-{:description "Routes among Tonotop-account models."
+{:description "Routes among Marigold-account models."
  :dispatch {:dispatcher :tono-haiku
             :candidates {:tags [:work]}
             :ack true}}
