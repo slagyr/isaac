@@ -1,7 +1,7 @@
 ---
 # isaac-etqx
 title: 'isaac-claude-code: a weekly limit is a wall, so the turn uses the crew''s fallback models'
-status: draft
+status: todo
 type: feature
 priority: normal
 tags:
@@ -30,4 +30,8 @@ Micah, 2026-12-14: this is a wall, same as "You've hit your session limit". When
 
 ## Acceptance
 
-Not written. Stays `draft` until a scenario is added next to "a session limit on the very first invocation is weather too" and baselined. The new scenario uses the weekly-limit sentence, expects `:wall`, and expects the crew fallback model to be called.
+- [ ] `isaac-claude-code` `features/llm/api/claude_driver.feature`: "a weekly limit is a wall, not an MCP outage" passes with `@wip` removed. The sentence is "You've hit your weekly limit · resets 2am (America/Phoenix)". The marker reason is `:wall`. The CLI runs once. The other scenarios stay green.
+- [ ] A `:wall` already walks the crew's `:model-fallback` (`features/llm/model_fallback.feature` in isaac-agent). This bean does not add a second model to the Claude driver feature.
+
+feature-baseline: isaac-claude-code 6d5c4161769d0643935f3e3d442ff821282f9689
+feature-blob: isaac-claude-code features/llm/api/claude_driver.feature 55645653a7c38f5242f2e8b28fedf9ba39cda7b2 208
