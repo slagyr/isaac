@@ -1,0 +1,33 @@
+---
+# isaac-etqx
+title: 'isaac-claude-code: a weekly limit is a wall, so the turn uses the crew''s fallback models'
+status: draft
+type: feature
+priority: normal
+tags:
+    - claude
+created_at: 2026-12-14T19:37:49Z
+updated_at: 2026-12-14T19:37:49Z
+---
+
+A Claude turn that has hit its weekly limit is labeled `:mcp-unavailable` and retried on the same model. Observed on zanebot 2026-12-14, Lido sessions with Zane (`lido-6ba89b43`, `lido-e10e9503`): the CLI returned "You've hit your weekly limit · resets 2am (America/Phoenix)", MCP was connected (`:claude/mcp-status` server `isaac` status `connected`), and the turn suspended and resumed on `micah-claude` until the markers were cancelled.
+
+`:mcp-unavailable` is the catch-all in `claude_cli.clj` for a driven CLI result that is an error and did not match `cli-weather`. `limit-failure-re` matches "session limit", "usage limit", and "rate limit". "weekly limit" matches none of those, so `cli-weather` returns nil and the catch-all names the result `:mcp-unavailable`. The message text is kept. MCP did not fail.
+
+A `:wall` is in `provider-wall/fallback-reasons`, so the turn walks the crew's `:model-fallback` (`gpt-sol`, then `grok-4-7` for Zane) before it suspends. `:mcp-unavailable` is not in that set, so the same Claude model is retried until the window resets.
+
+Micah, 2026-12-14: this is a wall, same as "You've hit your session limit". When Claude cannot take the turn, the crew's fallback models run. The usage-cache refresh is a separate path and does not excuse skipping the fallback.
+
+## Decisions (2026-12-14, Micah)
+
+- "You've hit your weekly limit …" is a usage wall (`:reason :wall`), the same classification as the existing session-limit scenarios in `features/llm/api/claude_driver.feature`.
+- The turn then uses the crew's `:model-fallback` before suspending. Zane's model stays `micah-opus`.
+- The `:mcp-unavailable` label stays the catch-all for a real MCP failure. A weekly limit must not use it.
+
+## Out of scope
+
+- The dispatcher reading `~/.isaac/cache/quota/micah-claude.edn` before it chooses. The background refresh already starts when the held report is missing. This bean is the path after Claude has already been called and refused the turn.
+
+## Acceptance
+
+Not written. Stays `draft` until a scenario is added next to "a session limit on the very first invocation is weather too" and baselined. The new scenario uses the weekly-limit sentence, expects `:wall`, and expects the crew fallback model to be called.
