@@ -35,3 +35,9 @@ Micah, 2026-12-14: this is a wall, same as "You've hit your session limit". When
 
 feature-baseline: isaac-claude-code 6d5c4161769d0643935f3e3d442ff821282f9689
 feature-blob: isaac-claude-code features/llm/api/claude_driver.feature 55645653a7c38f5242f2e8b28fedf9ba39cda7b2 208
+
+## Landed on main (2026-12-14)
+
+main-sha: isaac-claude-code 6028f0cf0f8468333ce12e1f20a2546b5ae9faa5
+
+Weekly-limit scenario: red as :mcp-unavailable before fix; green as :wall afterward (1 example, 6 assertions). `bb ci` green after rebase: 121 specs, 80 features, zero failures (3 opt-in real smoke pending). `bb bean-gate verify isaac-etqx` PASS on the squash commit.
