@@ -1,13 +1,13 @@
 ---
 # isaac-etqx
 title: 'isaac-claude-code: a weekly limit is a wall, so the turn uses the crew''s fallback models'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - claude
 created_at: 2026-12-14T19:37:49Z
-updated_at: 2026-12-14T19:37:49Z
+updated_at: 2026-12-14T19:54:00Z
 ---
 
 A Claude turn that has hit its weekly limit is labeled `:mcp-unavailable` and retried on the same model. Observed on zanebot 2026-12-14, Lido sessions with Zane (`lido-6ba89b43`, `lido-e10e9503`): the CLI returned "You've hit your weekly limit · resets 2am (America/Phoenix)", MCP was connected (`:claude/mcp-status` server `isaac` status `connected`), and the turn suspended and resumed on `micah-claude` until the markers were cancelled.
