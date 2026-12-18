@@ -1,7 +1,7 @@
 ---
 # isaac-p6j0
 title: Re-login does not clear provider wall (grok skipped after OAuth refresh)
-status: draft
+status: todo
 type: bug
 priority: high
 created_at: 2026-12-18T16:17:09Z
@@ -39,3 +39,6 @@ Deployed build 0.1.32 (5eb243f) not found in any local checkout; verify against 
 - Walls live in an in-process atom: `isaac.agent.drive.provider_wall/walls*` (`record-wall!`, `active-wall`). Only `clear-walls!` resets it, and that is a test hook.
 - `isaac auth login` runs in a separate CLI process, so it cannot touch the server's atom. That explains why the 15:40Z re-login had no effect and the wall only expired by time (30 min default).
 - Fix direction: the server clears a provider's wall when that provider's stored tokens change (watch auth.json / token identity in `active-wall`), or login signals the server. Confirm against deployed build first.
+
+feature-baseline: isaac-agent a0f4ffe60a48a5552320bb8509294ceeda05988f
+feature-blob: isaac-agent features/llm/provider_wall_login.feature 1828820bfbfc3c24d0729fdb0fd15f00f5c87f66
