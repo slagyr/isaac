@@ -40,6 +40,10 @@ Deployed build 0.1.32 (5eb243f) not found in any local checkout; verify against 
 - `isaac auth login` runs in a separate CLI process, so it cannot touch the server's atom. That explains why the 15:40Z re-login had no effect and the wall only expired by time (30 min default).
 - Fix direction: the server clears a provider's wall when that provider's stored tokens change (watch auth.json / token identity in `active-wall`), or login signals the server. Confirm against deployed build first.
 
+## Landed on main (2026-12-18)
+
+main-sha: isaac-agent 1960d67202259531c55b857ee319af8754a7793a
+
 ## Checkpoint (2026-12-18, scrapper@bean-isaac-p6j0)
 
 Done, pushed on bean/isaac-p6j0 (395cf8d): wall records the auth.json credential it was recorded against; active-wall forgets it when that entry changes. Drive records a wall even with no fallback chain. provider_wall_login, provider_walls, model_fallback green (22/0).
