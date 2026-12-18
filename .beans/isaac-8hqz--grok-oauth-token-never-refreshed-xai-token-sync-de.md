@@ -1,11 +1,11 @@
 ---
 # isaac-8hqz
 title: Log auth/refreshed when an OAuth token refresh succeeds
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-18T16:38:17Z
-updated_at: 2026-12-18T16:38:17Z
+updated_at: 2026-12-18T23:44:41Z
 ---
 
 ## Resolution of the original report (2026-12-18)
