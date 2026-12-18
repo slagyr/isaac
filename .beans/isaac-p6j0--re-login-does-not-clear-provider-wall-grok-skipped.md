@@ -42,9 +42,13 @@ Deployed build 0.1.32 (5eb243f) not found in any local checkout; verify against 
 
 ## Checkpoint (2026-12-18, scrapper@bean-isaac-p6j0)
 
-Done: wall records the auth.json credential it was recorded against; active-wall forgets it when that entry changes. Drive records a wall even with no fallback chain, and reads it through the Isaac root + fs. Features green: provider_wall_login, provider_walls, model_fallback (22 examples, 0 failures).
+Done, pushed on bean/isaac-p6j0 (395cf8d): wall records the auth.json credential it was recorded against; active-wall forgets it when that entry changes. Drive records a wall even with no fallback chain. provider_wall_login, provider_walls, model_fallback green (22/0).
 
-Next: acceptance bullet 2 — empty/401 grok response classified as auth failure with attention alert. Resume at src/isaac/agent/drive/provider_wall.clj:57 (auth-response?) and features/llm/provider_wall_login.feature (no scenario for that bullet yet — contract only covers login clearing the wall). Then bb ci, gate, land.
+Red: bb ci features — features/bridge/dispatch_quota.feature:56, :73, and the "every candidate drops" scenario. LLM request 1 still lists lantern. Pre-existing, not caused by this bean: fails the same on 395cf8d with no other changes, and fails on origin/main (verified by stash-pop, which was aborted — worktree is clean at 395cf8d). Cause: dispatch/available-candidates calls quota/refresh-held!, whose stale-entry future calls reports, which overwrites the held report with :unknown before the turn reads it. Fix belongs to whoever owns dispatch quota, not this contract.
+
+Bullet 2 (empty/401 classified as auth + attention) is already covered by features/llm/provider_walls.feature:58 (401 -> reason auth) and features/session/error_handling.feature:75 (empty -> :silence park). No scenario in this bean's contract asks for it.
+
+Next: land. Resume at the landing steps in hail-bean-work-gate. bb ci will stay red on dispatch_quota until that other bug is fixed; decide whether to land anyway (gate checks the contract, not bb ci) or hold. Gate command: `bb bean-gate verify isaac-p6j0 --dir isaac-agent=/Users/zane/agents/isaac/work-1/isaac-agent-p6j0` from the isaac clone.
 
 feature-baseline: isaac-agent a0f4ffe60a48a5552320bb8509294ceeda05988f
 feature-blob: isaac-agent features/llm/provider_wall_login.feature 1828820bfbfc3c24d0729fdb0fd15f00f5c87f66
