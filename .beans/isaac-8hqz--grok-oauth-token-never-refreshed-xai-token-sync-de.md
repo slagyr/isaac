@@ -28,3 +28,11 @@ On successful refresh in `refresh-oauth-tokens!`, log once at info: `:auth/refre
 
 feature-baseline: isaac-agent 513da6cb69c8bd6e668f56e2a66b869b4e5bd44f
 feature-blob: isaac-agent features/llm/auth/oauth_refresh.feature d1ae15ce0d0b9c64556409bf67adb393d97ea2e4 39,51
+
+## Checkpoint (2026-12-18)
+
+Done: success path of `refresh-oauth-tokens!` logs `:auth/refreshed` once at info with `:provider` and new `:expires`. Added step `{provider} oauth token is valid for {seconds} seconds`. Removed both `@wip` tags. Focused feature (7 examples) and store spec (17 examples) green.
+
+Next: full `bb ci` on the worktree, then `bb bean-gate verify isaac-8hqz` from the isaac clone and land on exit 0.
+
+Resume: `/Users/zane/agents/isaac/work-1/isaac-agent-8hqz` branch `bean/isaac-8hqz`, `src/isaac/agent/llm/auth/store.clj:117`.
