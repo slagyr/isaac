@@ -22,3 +22,9 @@ updated_at: 2026-12-18T16:38:17Z
 ## Acceptance (draft)
 - grok OAuth token is refreshed before expiry without human action; refresh is logged.
 - Refresh failure raises an attention alert, not silent empty replies.
+
+## Trace (2026-12-18 17:45Z, isaac-agent main 46134ff, NOT the deployed 5eb243f) — premise likely wrong
+- Isaac refreshes OAuth in-process: `llm/auth/store.clj` `refresh-oauth-tokens!`, proactive 5-min lead, grok descriptor in `llm/auth/device_code.clj` (issuer auth.x.ai, scope includes offline_access). xai-token-sync was the older external mechanism; its silence since July is probably irrelevant.
+- auth.json grok entry has a refresh token (86 chars) after the re-login.
+- Still unexplained: why the token sat expired 2026-12-14 04:36Z through 12-18. No x.ai token-endpoint requests appear in server logs. Candidates: refresh failed and `refresh-provider-wall` swallowed it as a wall; refresh never triggered because turns were walled; old login had no refresh token.
+- Test: current token expires ~21:40Z; a refresh should fire ~21:35Z. If auth.json `expires` advances then, refresh works and this bean shrinks to "why it failed on 12-14" + alerting.

@@ -34,3 +34,8 @@ Deployed build 0.1.32 (5eb243f) not found in any local checkout; verify against 
 ## Acceptance (draft)
 - Re-login (or successful token refresh) clears the grok wall; next grok turn reaches the API.
 - Empty/401 grok response classified as auth failure with attention alert.
+
+## Trace (2026-12-18 17:45Z, isaac-agent main 46134ff, NOT the deployed 5eb243f)
+- Walls live in an in-process atom: `isaac.agent.drive.provider_wall/walls*` (`record-wall!`, `active-wall`). Only `clear-walls!` resets it, and that is a test hook.
+- `isaac auth login` runs in a separate CLI process, so it cannot touch the server's atom. That explains why the 15:40Z re-login had no effect and the wall only expired by time (30 min default).
+- Fix direction: the server clears a provider's wall when that provider's stored tokens change (watch auth.json / token identity in `active-wall`), or login signals the server. Confirm against deployed build first.
