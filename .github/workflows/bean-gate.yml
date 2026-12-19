@@ -34,11 +34,17 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Set up Clojure and Babashka
+      - name: Set up Babashka
+        # Pinned, not `latest`: a floating version re-resolves on every run,
+        # and a fresh bb install pulls org.clojure/clojure straight from Maven
+        # Central — which 429s the runner (run 50413739316 died on
+        # clojure-1.12.8.pom before the gate ever scanned the push). 1.13.229
+        # is the last release that retries that fetch itself. The Clojure CLI
+        # is not installed: bean-gate runs on bb, and `cli: latest` was a
+        # second, independent Maven fetch this job never used.
         uses: DeLaGuardo/setup-clojure@13.2
         with:
-          bb: latest
-          cli: latest
+          bb: 1.13.229
 
       - name: Cache Clojure dependencies
         uses: actions/cache@v4
@@ -48,7 +54,12 @@ jobs:
             ~/.gitlibs
             ~/.deps.clj
             .cpcache
-          key: ${{ runner.os }}-clojure-${{ hashFiles('**/deps.edn', '**/bb.edn') }}
+          # The bb pin is part of the key. actions/cache will not re-save an entry
+          # whose primary key hit, so deps a newer bb downloads mid-job are thrown
+          # away and every later run fetches them again — straight into Maven
+          # Central's 429s. Keying on the pin makes a bb change a cache miss, which
+          # is saved, so only the first run after a bump touches Maven.
+          key: ${{ runner.os }}-clojure-bb-1.13.229-${{ hashFiles('**/deps.edn', '**/bb.edn') }}
           restore-keys: |
             ${{ runner.os }}-clojure-
 
@@ -83,8 +94,28 @@ jobs:
           AFTER: ${{ steps.range.outputs.after }}
         run: |
           set -euo pipefail
-          bb bean-gate ci-scan "$BEFORE" "$AFTER" --edn | tee /tmp/bean-gate-scan.edn
-          bb bean-gate ci-scan "$BEFORE" "$AFTER" > /tmp/bean-gate-ids.txt
+          # bb retries a 429 internally, but only a few times per request; a runner
+          # rate-limited for the whole classpath resolution still fails the step.
+          # A real scan error is deterministic, so a retry can only hide the rate
+          # limit, never a gate bug.
+          scan () { bb bean-gate ci-scan "$BEFORE" "$AFTER" "$@"; }
+          run_scan () {
+            outfile="$1"; shift
+            for attempt in 1 2 3 4 5; do
+              if scan "$@" > "$outfile" 2> /tmp/bean-gate-scan.err; then
+                return 0
+              fi
+              cat /tmp/bean-gate-scan.err >&2
+              if [ "$attempt" -eq 5 ] || ! grep -q "HTTP 429" /tmp/bean-gate-scan.err; then
+                return 1
+              fi
+              echo "Maven Central HTTP 429; retrying scan ($attempt/4)" >&2
+              sleep $((attempt * 20))
+            done
+          }
+          run_scan /tmp/bean-gate-scan.edn --edn
+          cat /tmp/bean-gate-scan.edn
+          run_scan /tmp/bean-gate-ids.txt
           {
             echo "## Bean Gate"
             echo ""
@@ -129,6 +160,8 @@ jobs:
           # The job shell runs with -e: an unguarded `out=$(bb bean-gate …)`
           # aborts the step on the first non-zero gate, so a FAIL would be
           # reported as a bare "exit code 1" with no verdict and no summary.
+          # A 429 is not a verdict either: the classpath fetch can still be
+          # rate-limited here, and retrying it must not be scored as a FAIL.
           set +e
           status=0
           for id in $ids; do
@@ -137,8 +170,15 @@ jobs:
             for repo in $(awk '/^feature-baseline:/ {print $2}' .beans/${id}--*.md | sort -u); do
               refs+=(--ref "$repo=origin/main")
             done
-            out=$(bb bean-gate verify "$id" "${refs[@]}" 2>&1)
-            code=$?
+            for attempt in 1 2 3 4 5; do
+              out=$(bb bean-gate verify "$id" "${refs[@]}" 2>&1)
+              code=$?
+              if [ "$code" -eq 0 ] || ! printf '%s\n' "$out" | grep -q "HTTP 429"; then
+                break
+              fi
+              echo "Maven Central HTTP 429 verifying $id; retrying ($attempt/4)"
+              sleep $((attempt * 20))
+            done
             printf '%s\n' "$out"
             case "$code" in
               0) verdict='✅ PASS' ;;
