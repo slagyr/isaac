@@ -5,7 +5,7 @@ status: in-progress
 type: bug
 priority: normal
 created_at: 2026-12-21T16:14:12Z
-updated_at: 2026-12-21T16:40:17Z
+updated_at: 2026-12-21T16:45:21Z
 ---
 
 A server restart suspends in-flight turns (`turn/ended :ended-by :suspended`) and boot resume re-runs them with the same observers. But `isaac.agent.drive.observer/outcome` classifies a suspended result as `:ok`, so Foreman's `turn_observer` sees an ordinary turn end with no event line and fires `:foreman/turn-ended`. A healthy instance lands in `stalled` / `stalled-building` on every restart (seen 2026-12-21 15:45:36Z on isaac-9dqz and isaac-mqdl).
@@ -40,3 +40,16 @@ feature-blob: isaac-foreman features/foreman/turn_outcomes.feature 50b22c35ed014
 
 ## Planner resolution 2026-12-21
 Fixture changed on isaac-agent main (fe6936e): lookout failed-turn scenario now scripts a 400. Rebase bean/isaac-q50t in isaac-agent onto main, rerun bb ci, land. Re-baselined on the foreman scenario only (bean-gate baselines @wip files only; the agent fixture change is already on main).
+
+
+## Held (awaiting planner, 2026-12-21)
+
+Agent `bb ci` passed on Java 21 with the planner's HTTP 400 fixture: 2,460 specs and 1,089 feature examples, zero failures, one unrelated pending mid-turn compaction example. The tested tree is pushed as `isaac-agent` `bean/isaac-q50t` at `78d0369`. The Foreman feature diff still removes only `@wip`.
+
+`bb bean-gate verify isaac-q50t --dir isaac-foreman=../isaac-foreman-q50t` exits 1 against the intended branch:
+
+> isaac-q50t bean-gate: FAIL (1) — isaac-foreman @ HEAD 6a26c1d (branch bean/isaac-q50t)
+>
+> FAIL contract line removed or edited in 846706b: - `@wip` scenario "a turn suspended by a server shutdown is not a turn-ended" in isaac-foreman `features/foreman/turn_outcomes.feature` passes with `@wip` removed. No other .feature changes.
+
+Planner commit `846706b` changed the frozen acceptance line and re-added the exact same baseline/blob lines. The gate opens a new contract window only when a commit introduces a distinct gate line. Planner action: record a fresh baseline with the explicit shutdown scenario selector (`isaac-foreman:features/foreman/turn_outcomes.feature:154` at current Foreman main), preserving previous contract lines, and confirm the gate passes against the bean branch before redispatching. No implementation was pushed to module `main`; all three bean branches remain available. Once the gate passes, resume landing Agent, then repin and run `bb ci` in Foreman and Lido before landing them.
