@@ -7,7 +7,7 @@ priority: normal
 tags:
     - needs-review
 created_at: 2026-12-18T23:12:16Z
-updated_at: 2026-12-21T15:58:49Z
+updated_at: 2026-12-21T16:09:52Z
 parent: isaac-9dqz
 blocked_by:
     - isaac-mqdl
@@ -45,3 +45,8 @@ The broker daemon in the new public repo slagyr/isaac-vault: agent socket API, c
 feature-baseline: isaac-vault f86519cee6629ea592af519718a682056a01c356
 feature-blob: isaac-vault features/broker/approval.feature 502fa57150522d7111167d09e0f3f03eaa6b7a3c
 feature-blob: isaac-vault features/broker/grants.feature f87b86b4e6ad9bad22ca7db86641f1058550883e
+
+
+## Worker checkpoint
+
+The work branch now has the Clojure/JVM test harness, strict typed actions, SQLite transactions and audit verification, Yubico WebAuthn validation, the broker lifecycle, executor/vault seams, and authenticated persistent grants. Next: finish scenario assertions, add production transports/config and the 1Password read adapter, then CI and public threat model. Micah’s manual review is required before merge; keep implementation on `bean/isaac-ajhc` until then.
