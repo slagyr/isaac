@@ -7,7 +7,7 @@ priority: normal
 tags:
     - needs-review
 created_at: 2026-12-18T23:12:16Z
-updated_at: 2026-12-21T17:03:27Z
+updated_at: 2026-12-21T17:32:22Z
 parent: isaac-9dqz
 blocked_by:
     - isaac-ajhc
@@ -50,3 +50,14 @@ feature-blob: isaac-vault features/setup/setup.feature 3d7ea8b55af1bc295fe66dc35
 ## Worker checkpoint
 
 Initial setup and witness core pushed to `isaac-vault:bean/isaac-nuww` (`6081288`). Focused specs: 9 examples, 21 assertions; Gitleaks clean. Next: macOS host adapter, passkey enrollment and revocation, then the 11 frozen scenarios and gate. The parent and threat model require Micah’s review before merging token handling and the OS-user boundary. No sudo, service changes, or live credentials used.
+
+
+## Worker checkpoint
+
+Implementation pushed to \`isaac-vault:bean/isaac-nuww\` at \`8a6e4a7e2c4ce6bd900f8f74cb858296602c33f4\`. Includes the macOS host adapter and isolated launchd jobs, terminal-only token staging and reachability checks for known locations, dedicated tailnet Serve verification, the independently owned append-only witness with periodic checks, first-passkey enrollment, and root-terminal revocation. The only feature-file change was removing the 11 frozen setup \`@wip\` tags.
+
+Java 21 \`bb ci\` passed: 63 specs and 29 scenarios (11 setup), zero failures, Gitleaks clean. \`bb bean-gate verify isaac-nuww --ref isaac-vault=origin/bean/isaac-nuww\` passed on the pushed candidate. [GitHub branch CI](https://github.com/slagyr/isaac-vault/actions/runs/50858706172) also passed. No sudo, live credentials, service changes, or live browser/vault validation were used. The installer entry point is standalone \`isaac-vault setup CONFIG\`; the current Isaac modules CLI has no setup hook. Keep registry/approval-source glue separate (see isaac-mr6o).
+
+## Held (awaiting human, 2026-12-21)
+
+Escalated to human by **scrapper**@bean-isaac-nuww. Blocking: the parent requires Micah’s explicit security review of token handling and the OS-user boundary before merge. [PR #2](https://github.com/slagyr/isaac-vault/pull/2) is open with Micah requested as reviewer. Review the deployment permissions and the live macOS/Tailscale checks described in the README; only Micah runs the real sudo setup. Resume only on explicit approval; then rebase, rerun CI and the bean gate, and land. The bean remains in-progress with needs-review.
