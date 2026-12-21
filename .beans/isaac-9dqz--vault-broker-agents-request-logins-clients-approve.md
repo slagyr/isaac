@@ -59,3 +59,6 @@ Draft: design settled in conversation, two open questions below must be answered
 - Spike first: passkey on a *.ts.net RP ID from a phone (unconfirmed).
 - Security-critical parts (grant verification, token handling, OS-user boundary) get Micah's review; the machine must not auto-land them.
 - Delivery through a new `isaac-feature` Foreman machine (draft at /tmp/isaac-feature.edn; Micah copies into ~/.isaac/config/machines/).
+
+## Decision 2026-12-20 (Micah): public repo, hardened by design
+slagyr/isaac-vault stays public so the design must survive full source knowledge. See isaac-j3c1 for the threat-model assumption and the secrets-scan requirement.

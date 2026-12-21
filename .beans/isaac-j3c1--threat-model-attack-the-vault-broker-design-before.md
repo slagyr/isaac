@@ -44,3 +44,6 @@ Design-level threat model for the vault broker, written so it can live in a publ
 
 ## Closed 2026-12-21
 Micah's decisions are recorded (083d8dd9) and he said go. Decision 1 (no separate RP ID; origin pinned with port, and the challenge binds origin) is PROVISIONAL. Confirm it at the needs-review of isaac-ajhc / isaac-mr6o, which carry this model into Gherkin.
+
+## Decision 2026-12-20 (Micah): public repo, hardened by design
+slagyr/isaac-vault is public on purpose. Assume the attacker has read all source, docs and beans (Kerckhoffs's principle): security rests only on secrets and keys, never on obscurity. No secrets, tokens or machine-specific values (tailnet hostnames, ports, paths) in the repo; they live in config outside it. Run a committed-secrets scan before every push. The needs-review gate on isaac-ajhc, isaac-nuww and isaac-mr6o checks each against this assumption.
