@@ -7,7 +7,7 @@ priority: normal
 tags:
     - needs-review
 created_at: 2026-12-18T23:12:16Z
-updated_at: 2026-12-21T16:58:13Z
+updated_at: 2026-12-21T17:03:27Z
 parent: isaac-9dqz
 blocked_by:
     - isaac-ajhc
@@ -45,3 +45,8 @@ isaac modules setup vault-broker: create broker user, launchd daemon, read servi
 
 feature-baseline: isaac-vault 7dbcfbe60a61a293a1cf77bd74c9f02c0617dee8
 feature-blob: isaac-vault features/setup/setup.feature 3d7ea8b55af1bc295fe66dc354183af711e8f03d
+
+
+## Worker checkpoint
+
+Initial setup and witness core pushed to `isaac-vault:bean/isaac-nuww` (`6081288`). Focused specs: 9 examples, 21 assertions; Gitleaks clean. Next: macOS host adapter, passkey enrollment and revocation, then the 11 frozen scenarios and gate. The parent and threat model require Micah’s review before merging token handling and the OS-user boundary. No sudo, service changes, or live credentials used.
