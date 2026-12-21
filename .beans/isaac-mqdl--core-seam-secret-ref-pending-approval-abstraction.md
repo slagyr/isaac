@@ -1,11 +1,11 @@
 ---
 # isaac-mqdl
 title: 'Core seam: secret-ref + pending-approval abstraction'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 created_at: 2026-12-18T23:12:16Z
-updated_at: 2026-12-21T15:38:37Z
+updated_at: 2026-12-21T15:57:05Z
 parent: isaac-9dqz
 ---
 
