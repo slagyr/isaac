@@ -1,13 +1,13 @@
 ---
 # isaac-ajhc
 title: 'isaac-vault: broker daemon, grant store, audit'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - needs-review
 created_at: 2026-12-18T23:12:16Z
-updated_at: 2026-12-19T05:27:56Z
+updated_at: 2026-12-21T15:58:49Z
 parent: isaac-9dqz
 blocked_by:
     - isaac-mqdl
