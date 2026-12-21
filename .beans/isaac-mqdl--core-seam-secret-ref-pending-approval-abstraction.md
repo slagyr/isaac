@@ -5,7 +5,7 @@ status: in-progress
 type: feature
 priority: normal
 created_at: 2026-12-18T23:12:16Z
-updated_at: 2026-12-21T15:34:49Z
+updated_at: 2026-12-21T15:38:37Z
 parent: isaac-9dqz
 ---
 
@@ -27,3 +27,8 @@ Isaac core exposes a pending-approval seam so a client can approve without the m
 
 feature-baseline: isaac-agent f72f44f102f9c30b5ef0721a47df549b2f45f151
 feature-blob: isaac-agent features/module/approval_extension.feature 4a9498caf0618b83b90315f3cb6bde3d5be25287
+
+
+## Implementation checkpoint
+
+The approval source protocol and registry are on `isaac-agent` branch `bean/isaac-mqdl` (`c8d42dc`); registry specs cover exact proof relay, refusal, and redacted source failures. Next: finish the CLI and fixture modules, then run `bb features features/module/approval_extension.feature` and `bb ci`.
