@@ -31,4 +31,8 @@ feature-blob: isaac-agent features/module/approval_extension.feature 4a9498caf06
 
 ## Implementation checkpoint
 
-The approval source protocol, registry, local-only CLI, and fixture modules are on `isaac-agent` branch `bean/isaac-mqdl` (`73d3e11`). Approval specs and all six acceptance scenarios pass on Babashka and JVM; the bean gate passes. Full CI initially reproduced the same three date-sensitive dispatch quota failures as `origin/main`. The branch fixes their clock in the test harness only; all six dispatch quota scenarios now pass without changing feature text or production dispatch. Next: finish `bb ci` on the rebased branch, squash onto main, and rerun the gate on the squash.
+The approval source protocol, registry, local-only CLI, and fixture modules are implemented. All six approval acceptance scenarios pass on Babashka and JVM. Full CI initially reproduced the same three date-sensitive dispatch quota failures as `origin/main`; the test harness now uses a fixed clock for those fixtures, without changing feature text or production dispatch. The rebased `bb ci` run passed: 2,456 unit examples and 1,089 feature examples, zero failures, one existing pending feature example. The bean gate passed on the squash commit.
+
+## Landed on main (2026-12-21)
+
+main-sha: isaac-agent 85949724f69a1c1e28de86c68e8c9c0ce1027b1c
