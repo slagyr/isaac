@@ -47,3 +47,6 @@ Micah's decisions are recorded (083d8dd9) and he said go. Decision 1 (no separat
 
 ## Decision 2026-12-20 (Micah): public repo, hardened by design
 slagyr/isaac-vault is public on purpose. Assume the attacker has read all source, docs and beans (Kerckhoffs's principle): security rests only on secrets and keys, never on obscurity. No secrets, tokens or machine-specific values (tailnet hostnames, ports, paths) in the repo; they live in config outside it. Run a committed-secrets scan before every push. The needs-review gate on isaac-ajhc, isaac-nuww and isaac-mr6o checks each against this assumption.
+
+## Decision 1 confirmed 2026-12-21 (Micah)
+Shared-host RP ID with exact port-inclusive origin pinning is accepted, on the condition that the approval page has its own tailnet-only port (isaac-nuww, isaac-mr6o). Changing it later means re-registering passkeys.

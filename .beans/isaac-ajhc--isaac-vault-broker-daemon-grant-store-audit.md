@@ -56,3 +56,6 @@ Done: implementation and tests pushed to `isaac-vault:bean/isaac-ajhc` at `721ba
 PR: https://github.com/slagyr/isaac-vault/pull/1 (Micah requested as reviewer). Implementation and acceptance are green. Blocking: the bean and parent epic require Micah’s security review before merge, including confirming or changing the provisional shared-host RP ID with exact port-inclusive origin binding. The bean remains `in-progress` with `needs-review`; no implementation was merged. Resume on explicit review.
 
 Java 21 CI: https://github.com/slagyr/isaac-vault/actions/runs/50844859588. Setup and live Playwright/1Password validation remain in their existing follow-up beans.
+
+## Review outcome 2026-12-21 (Micah)
+Approved to resume and land. Conditions recorded as requirements on isaac-nuww and isaac-mr6o (audit collector, tailnet-only port, rate limit and pending cap). Nothing goes live until isaac-0qcq has run against a real browser and a real vault.
