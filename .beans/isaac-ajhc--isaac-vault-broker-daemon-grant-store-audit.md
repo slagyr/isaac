@@ -1,13 +1,11 @@
 ---
 # isaac-ajhc
 title: 'isaac-vault: broker daemon, grant store, audit'
-status: in-progress
+status: completed
 type: feature
 priority: normal
-tags:
-    - needs-review
 created_at: 2026-12-18T23:12:16Z
-updated_at: 2026-12-21T16:54:12Z
+updated_at: 2026-12-21T16:55:01Z
 parent: isaac-9dqz
 blocked_by:
     - isaac-mqdl
@@ -65,3 +63,5 @@ Approved to resume and land. Conditions recorded as requirements on isaac-nuww a
 main-sha: isaac-vault 18cbfeab0fde2ece1207f3425ac406a73370e057
 
 Landed the checkpoint approved in the review outcome above without code changes. Java 21 `bb ci` passed after rebase (31 specs, 18 scenarios, Gitleaks clean), and the bean gate passed on the squash commit before push. Landing is not deployment: live browser and vault validation remains in isaac-0qcq, with the other review conditions tracked in isaac-nuww and isaac-mr6o.
+
+GitHub Actions: [Vault CI on the landed commit](https://github.com/slagyr/isaac-vault/actions/runs/50851366414) passed.
