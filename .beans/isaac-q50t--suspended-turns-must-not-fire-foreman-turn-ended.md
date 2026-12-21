@@ -1,11 +1,11 @@
 ---
 # isaac-q50t
 title: Suspended turns must not fire Foreman turn-ended
-status: in-progress
+status: completed
 type: bug
 priority: normal
 created_at: 2026-12-21T16:14:12Z
-updated_at: 2026-12-21T17:09:02Z
+updated_at: 2026-12-21T17:09:27Z
 ---
 
 A server restart suspends in-flight turns (`turn/ended :ended-by :suspended`) and boot resume re-runs them with the same observers. But `isaac.agent.drive.observer/outcome` classifies a suspended result as `:ok`, so Foreman's `turn_observer` sees an ordinary turn end with no event line and fires `:foreman/turn-ended`. A healthy instance lands in `stalled` / `stalled-building` on every restart (seen 2026-12-21 15:45:36Z on isaac-9dqz and isaac-mqdl).
