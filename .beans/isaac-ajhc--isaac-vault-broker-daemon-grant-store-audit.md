@@ -7,7 +7,7 @@ priority: normal
 tags:
     - needs-review
 created_at: 2026-12-18T23:12:16Z
-updated_at: 2026-12-21T16:18:20Z
+updated_at: 2026-12-21T16:22:37Z
 parent: isaac-9dqz
 blocked_by:
     - isaac-mqdl
@@ -49,4 +49,10 @@ feature-blob: isaac-vault features/broker/grants.feature f87b86b4e6ad9bad22ca7db
 
 ## Worker checkpoint
 
-Done: pushed `c964c21` to `isaac-vault:bean/isaac-ajhc`; broker and grants, all 18 frozen scenarios, Unix socket and client listeners, 1Password SDK adapter, external startup config, independent audit checkpoints, CI with Gitleaks, and the sanitized threat model. Latest `bb spec`: 29 examples, 0 failures. Next: review daemon shutdown, wire boundaries and final test coverage starting at `isaac-vault/src/isaac/vault/daemon.clj:123`, run `bb ci`, rerun `bb bean-gate verify isaac-ajhc`, and keep the implementation on the branch for Micah’s required review before merge.
+Done: implementation and tests pushed to `isaac-vault:bean/isaac-ajhc` at `721baee2cd17c366dba4779aae61c7a02c246587`. Local `bb ci` passed (31 specs, 18 baseline scenarios, Gitleaks clean), the Java 21 GitHub push CI passed, and `bb bean-gate verify isaac-ajhc` passed on the bean branch. Only `@wip` tags changed in the feature files. Next: review PR #1, then rebase, rerun CI and the bean gate, and land only after the required approval. Review entry points: `isaac-vault/src/isaac/vault/approval.clj:80` and `isaac-vault/THREAT_MODEL.md:1`.
+
+## Held (awaiting human, 2026-12-21)
+
+PR: https://github.com/slagyr/isaac-vault/pull/1 (Micah requested as reviewer). Implementation and acceptance are green. Blocking: the bean and parent epic require Micah’s security review before merge, including confirming or changing the provisional shared-host RP ID with exact port-inclusive origin binding. The bean remains `in-progress` with `needs-review`; no implementation was merged. Resume on explicit review.
+
+Java 21 CI: https://github.com/slagyr/isaac-vault/actions/runs/50844859588. Setup and live Playwright/1Password validation remain in their existing follow-up beans.
