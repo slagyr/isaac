@@ -1,11 +1,11 @@
 ---
 # isaac-q50t
 title: Suspended turns must not fire Foreman turn-ended
-status: in-progress
+status: todo
 type: bug
 priority: normal
 created_at: 2026-12-21T16:14:12Z
-updated_at: 2026-12-21T16:45:21Z
+updated_at: 2026-12-21T17:00:06Z
 ---
 
 A server restart suspends in-flight turns (`turn/ended :ended-by :suspended`) and boot resume re-runs them with the same observers. But `isaac.agent.drive.observer/outcome` classifies a suspended result as `:ok`, so Foreman's `turn_observer` sees an ordinary turn end with no event line and fires `:foreman/turn-ended`. A healthy instance lands in `stalled` / `stalled-building` on every restart (seen 2026-12-21 15:45:36Z on isaac-9dqz and isaac-mqdl).
@@ -53,3 +53,6 @@ Agent `bb ci` passed on Java 21 with the planner's HTTP 400 fixture: 2,460 specs
 > FAIL contract line removed or edited in 846706b: - `@wip` scenario "a turn suspended by a server shutdown is not a turn-ended" in isaac-foreman `features/foreman/turn_outcomes.feature` passes with `@wip` removed. No other .feature changes.
 
 Planner commit `846706b` changed the frozen acceptance line and re-added the exact same baseline/blob lines. The gate opens a new contract window only when a commit introduces a distinct gate line. Planner action: record a fresh baseline with the explicit shutdown scenario selector (`isaac-foreman:features/foreman/turn_outcomes.feature:154` at current Foreman main), preserving previous contract lines, and confirm the gate passes against the bean branch before redispatching. No implementation was pushed to module `main`; all three bean branches remain available. Once the gate passes, resume landing Agent, then repin and run `bb ci` in Foreman and Lido before landing them.
+
+feature-baseline: isaac-foreman 82531d6f6a5d4f793ffb0ea0a25038e48042cb19
+feature-blob: isaac-foreman features/foreman/turn_outcomes.feature 50b22c35ed014a1b99b811e6d414495c58fc21ba 154
