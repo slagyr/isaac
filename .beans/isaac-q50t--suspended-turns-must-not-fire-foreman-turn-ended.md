@@ -5,7 +5,7 @@ status: in-progress
 type: bug
 priority: normal
 created_at: 2026-12-21T16:14:12Z
-updated_at: 2026-12-21T17:01:00Z
+updated_at: 2026-12-21T17:09:02Z
 ---
 
 A server restart suspends in-flight turns (`turn/ended :ended-by :suspended`) and boot resume re-runs them with the same observers. But `isaac.agent.drive.observer/outcome` classifies a suspended result as `:ok`, so Foreman's `turn_observer` sees an ordinary turn end with no event line and fires `:foreman/turn-ended`. A healthy instance lands in `stalled` / `stalled-building` on every restart (seen 2026-12-21 15:45:36Z on isaac-9dqz and isaac-mqdl).
@@ -56,3 +56,13 @@ Planner commit `846706b` changed the frozen acceptance line and re-added the exa
 
 feature-baseline: isaac-foreman 82531d6f6a5d4f793ffb0ea0a25038e48042cb19
 feature-blob: isaac-foreman features/foreman/turn_outcomes.feature 50b22c35ed014a1b99b811e6d414495c58fc21ba 154
+
+## Verification
+
+The explicit shutdown-scenario baseline passes. Java 21 `bb ci` passed for Agent (2,460 specs, 1,089 feature examples, one pre-existing pending compaction example), Foreman (130 specs, 94 feature examples including the shutdown regression), and Lido (238 specs, 124 feature examples, 223 browser specs). Foreman and Lido were tested with their pins set to the landed Agent SHA. The gate also passed against the Foreman squash commit.
+
+## Landed on main (2026-12-21)
+
+main-sha: isaac-agent f86b56db769f8d308d6843f1ea5a6e57e7d67aac
+main-sha: isaac-foreman b09f2d08a1296d7dad66b88f1c85b9a2caee1c47
+main-sha: isaac-lido 148d315e1dd83450f8de0c433b7c7a74b7dafbce
