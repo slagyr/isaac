@@ -7,7 +7,7 @@ priority: normal
 tags:
     - needs-review
 created_at: 2026-12-18T23:12:16Z
-updated_at: 2026-12-21T16:22:37Z
+updated_at: 2026-12-21T16:54:12Z
 parent: isaac-9dqz
 blocked_by:
     - isaac-mqdl
@@ -59,3 +59,9 @@ Java 21 CI: https://github.com/slagyr/isaac-vault/actions/runs/50844859588. Setu
 
 ## Review outcome 2026-12-21 (Micah)
 Approved to resume and land. Conditions recorded as requirements on isaac-nuww and isaac-mr6o (audit collector, tailnet-only port, rate limit and pending cap). Nothing goes live until isaac-0qcq has run against a real browser and a real vault.
+
+## Landed on main (2026-12-21)
+
+main-sha: isaac-vault 18cbfeab0fde2ece1207f3425ac406a73370e057
+
+Landed the checkpoint approved in the review outcome above without code changes. Java 21 `bb ci` passed after rebase (31 specs, 18 scenarios, Gitleaks clean), and the bean gate passed on the squash commit before push. Landing is not deployment: live browser and vault validation remains in isaac-0qcq, with the other review conditions tracked in isaac-nuww and isaac-mr6o.
