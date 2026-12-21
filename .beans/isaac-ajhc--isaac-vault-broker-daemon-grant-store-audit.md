@@ -7,7 +7,7 @@ priority: normal
 tags:
     - needs-review
 created_at: 2026-12-18T23:12:16Z
-updated_at: 2026-12-21T16:09:52Z
+updated_at: 2026-12-21T16:18:20Z
 parent: isaac-9dqz
 blocked_by:
     - isaac-mqdl
@@ -49,4 +49,4 @@ feature-blob: isaac-vault features/broker/grants.feature f87b86b4e6ad9bad22ca7db
 
 ## Worker checkpoint
 
-The work branch now has the Clojure/JVM test harness, strict typed actions, SQLite transactions and audit verification, Yubico WebAuthn validation, the broker lifecycle, executor/vault seams, and authenticated persistent grants. Next: finish scenario assertions, add production transports/config and the 1Password read adapter, then CI and public threat model. Micah’s manual review is required before merge; keep implementation on `bean/isaac-ajhc` until then.
+Done: pushed `c964c21` to `isaac-vault:bean/isaac-ajhc`; broker and grants, all 18 frozen scenarios, Unix socket and client listeners, 1Password SDK adapter, external startup config, independent audit checkpoints, CI with Gitleaks, and the sanitized threat model. Latest `bb spec`: 29 examples, 0 failures. Next: review daemon shutdown, wire boundaries and final test coverage starting at `isaac-vault/src/isaac/vault/daemon.clj:123`, run `bb ci`, rerun `bb bean-gate verify isaac-ajhc`, and keep the implementation on the branch for Micah’s required review before merge.
