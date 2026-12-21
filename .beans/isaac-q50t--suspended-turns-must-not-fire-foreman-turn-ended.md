@@ -5,7 +5,7 @@ status: in-progress
 type: bug
 priority: normal
 created_at: 2026-12-21T16:14:12Z
-updated_at: 2026-12-21T16:20:40Z
+updated_at: 2026-12-21T16:26:22Z
 ---
 
 A server restart suspends in-flight turns (`turn/ended :ended-by :suspended`) and boot resume re-runs them with the same observers. But `isaac.agent.drive.observer/outcome` classifies a suspended result as `:ok`, so Foreman's `turn_observer` sees an ordinary turn end with no event line and fires `:foreman/turn-ended`. A healthy instance lands in `stalled` / `stalled-building` on every restart (seen 2026-12-21 15:45:36Z on isaac-9dqz and isaac-mqdl).
@@ -28,3 +28,11 @@ feature-blob: isaac-foreman features/foreman/turn_outcomes.feature 50b22c35ed014
 ## Implementation checkpoint
 
 The Agent and Foreman observer regression specs failed before the fix and pass after it. The shutdown scenario fails against the old Agent pin and passes against the Agent worktree with the fix. The observer audit also found that Lido would report a suspended child as failed; its observer now waits for completion and its CI passed. The full Agent suite caught a 403 fixture actually exercising retry parking; the terminal-error test now uses a non-retryable 400. Next: finish the rebased suites, land Agent, repin downstream to its landed SHA, and re-run the gate on the squash commits.
+
+
+
+## Held (awaiting planner, 2026-12-21)
+
+The Foreman shutdown scenario and all 94 Foreman feature examples pass with the Agent worktree on Java 21. The bean gate passes. Agent specs pass (2,460 examples); its feature suite has one contract failure: `isaac-agent/features/turn/observers.feature:26` scripts an HTTP 403 and expects `turn ended (error ...)` at line 35. Agent classifies that 403 as a provider-auth retry and parks the turn with `:stopReason "suspended"`. This bean explicitly requires `:suspended` for that result and says no observer should report it as a failure. It also prohibits changing any other feature. Changing the shared step or reporting a false failure would hide the conflict.
+
+Planner action: change this failed-turn fixture to a non-retryable HTTP 400 (the existing error assertion then remains meaningful), or explicitly revise the accepted contract. Then rerun Agent `bb ci` and resume landing. The Agent, Foreman, and Lido fixes are pushed on their `bean/isaac-q50t` branches; nothing was pushed to module main. Lido CI and its 124 features against the Agent worktree passed.
