@@ -1,7 +1,7 @@
 ---
 # isaac-ok69
 title: 'Spike: op back-door audit + phone passkey on tailnet RP ID'
-status: draft
+status: completed
 type: feature
 priority: normal
 created_at: 2026-12-18T23:12:16Z
@@ -29,4 +29,10 @@ Still to do: desktop-app integration test, phone passkey on *.ts.net RP ID.
 - Network: `tailscale serve status` shows **Funnel on** for https://zanebot.tail66e5f8.ts.net, `/` → localhost:6674 (Isaac server, java) and `/humbolt` → :8745. That is public internet, not tailnet-only. The broker approval page must be on a separate tailnet-only serve (e.g. --https=8443) and must never sit under the funneled host path.
 
 ## Leftovers
-- Passkey half still open: needs Micah's phone. Plan: tailnet-only test page (`tailscale serve --https=8443`), WebAuthn create()+get() with rpId zanebot.tail66e5f8.ts.net, results POSTed back to a local log.
+- None. Both halves are done: the passkey half passed (6a7ecf02; findings below) and the back-door findings are above. The back-door fixes (token out of the agent env and files, drop op desktop integration) go to isaac-nuww.
+
+## Findings 2026-12-18 (Zane, passkey half) — PASS
+- iPhone registered a platform passkey (ES256, UV required) and asserted against rpId zanebot.tail66e5f8.ts.net via tailnet-only `tailscale serve --https=8443`. Server result: {"ok":true,"sigOk":true,"rpOk":true,"up":true,"uv":true} (page output pasted by Micah).
+- Origin check includes the port (https://zanebot.tail66e5f8.ts.net:8443); Micah first got "Unauthorized" by omitting :8443 (Tailscale serve, not the app).
+- Caveat: the passkey RP ID is the hostname, ports ignored. The Funnel-exposed Isaac server shares it, so approval challenges must bind to the specific request and be verified server-side; origin check must pin :8443.
+- Cleanup done: serve :8443 off, spike server stopped, cred.json deleted. Code left at ~/spike-passkey/server.js as reference.

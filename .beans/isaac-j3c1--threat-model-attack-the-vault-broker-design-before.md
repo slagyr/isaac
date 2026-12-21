@@ -1,7 +1,7 @@
 ---
 # isaac-j3c1
 title: 'Threat model: attack the vault broker design before code'
-status: draft
+status: completed
 type: task
 created_at: 2026-12-19T05:27:54Z
 updated_at: 2026-12-19T05:27:54Z
@@ -36,3 +36,11 @@ Design-level threat model for the vault broker, written so it can live in a publ
 ## Leftovers
 - Review pass by Micah, then fold decisions into the Gherkin for isaac-ajhc / isaac-nuww / isaac-mr6o.
 - Publish a sanitized version to the isaac-vault repo as THREAT_MODEL.md once the repo has a first commit.
+
+## Decisions 2026-12-18 (Micah)
+1. Separate hostname/RP ID: "Dunno... maybe not." Recorded as PROVISIONAL: no separate hostname; same host with origin pinned to the approval origin (port included) and challenge = hash(action, params, nonce, expiry, origin). Revisit at review; confirm with Micah.
+2. Cookies: opaque session handles. Cookie values never reach the agent.
+3. Drop `op` desktop-app integration for the agent user: yes.
+
+## Closed 2026-12-21
+Micah's decisions are recorded (083d8dd9) and he said go. Decision 1 (no separate RP ID; origin pinned with port, and the challenge binds origin) is PROVISIONAL. Confirm it at the needs-review of isaac-ajhc / isaac-mr6o, which carry this model into Gherkin.
