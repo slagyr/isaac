@@ -222,3 +222,11 @@ feature-blob: isaac-discord features/comm/discord/gateway_resume.feature 4eeeab8
 
 - The approved v2 production changes, JVM regression specs, and `reconnect.feature` log-level update are already on `isaac-discord` main via `isaac-9tj3` (`3ae37ba`, released in `27ef4c7`). Do not reapply the older lab patch over them.
 - At the planner baseline (`3796a3f`), `ISAAC_GIT=1 bb ci` passed (56 native specs, 136 JVM specs, 70 features). Remaining: wire and enable the six baselined `gateway_resume.feature` scenarios against the existing implementation, re-run CI, and verify the bean gate.
+
+## Landed on main (2026-12-22)
+
+main-sha: isaac-discord 8b99ff71a8c1238e8e5fdf063e581ad7b8f843b3
+
+Enabled all six baselined scenarios against the existing gateway implementation; no production code changed. The in-memory transports cover close codes, the resume URL and payload, delayed IDENTIFY and cleared session state, 30 s virtual dial failures and bounded retries, and quiet stop/reconnect with a real polling reader. Only `@wip` tags were removed from the feature contract.
+
+Verification: `ISAAC_GIT=1 bb ci` passed after rebase on Java 21 (56 native specs, 136 JVM specs, 76 feature scenarios; zero failures). `bb bean-gate verify isaac-c2ag` passed on the bean branch and on the squash commit before push.
