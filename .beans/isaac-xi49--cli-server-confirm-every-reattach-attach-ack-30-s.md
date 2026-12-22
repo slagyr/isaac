@@ -121,3 +121,6 @@ don't count; a cancelled command's late output leaves no stream entry.
 ## Lab artifacts
 
 Patches and proof live in the zane-lab repo (~/agents/zane-lab, pushed): experiments/cli-reconnect-stack/server-stack.diff then experiments/cli-reconnect-polish/server-polish.diff. Base 129e4dc (isaac-cli-server main, verified unmoved 2026-12-21). Approved by Micah 2026-12-21 with the 30 s grace default. After landing, bump the isaac-cli-server pin in isaac modules.edn.
+
+feature-baseline: isaac-cli-server 12516c9de4b86c842cccd0b6ce5b196bb91283b7
+feature-blob: isaac-cli-server features/cli/endpoint.feature f8d8279d4ca2ce1b9c3e82e51d3a9d7033de4130

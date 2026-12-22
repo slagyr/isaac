@@ -154,3 +154,7 @@ new start-ack field). Bump the `:isaac.cli-proxy` pin in isaac `modules.edn` (no
 ## Lab artifacts
 
 Patches: experiments/cli-reconnect-stack/proxy-stack.diff then experiments/cli-reconnect-polish/proxy-polish.diff in ~/agents/zane-lab. Base 988f083 (isaac-cli-proxy main, verified unmoved 2026-12-21). Test servers already bind 127.0.0.1 (polish step). Approved by Micah 2026-12-21. Ships after the cli-server bean.
+
+feature-baseline: isaac-cli-proxy 8c96d4eccc87cc2ca60776f687bbfc340721c367
+feature-blob: isaac-cli-proxy features/reconnect.feature fc3b22da3a07d70cf9ae62f6678a988bec3aac98
+feature-blob: isaac-cli-proxy features/grace_retry.feature f7ff6a53c815b288537dd913abec69026a7117ec

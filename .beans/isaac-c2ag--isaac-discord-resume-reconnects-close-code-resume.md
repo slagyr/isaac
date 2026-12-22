@@ -214,3 +214,6 @@ expiry next. The URL fix stays doc-mandated either way.
 ## Approval (Micah, 2026-12-21)
 
 Approved as ONE bean. Use `experiments/discord-resume/fix.v2.patch` in ~/agents/zane-lab (review says v2, not v1). isaac-discord origin/main is 27ef4c7 (11-17), checked 2026-12-21; the lab base was e820a97, so re-apply and re-run reconnect.feature before landing.
+
+feature-baseline: isaac-discord 3796a3faa22c8eb99a6407b755ec2d1a58eea66a
+feature-blob: isaac-discord features/comm/discord/gateway_resume.feature 4eeeab89e1a66b208b76973b676ef5cf8ad03db4
