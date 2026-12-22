@@ -24,3 +24,5 @@ From isaac-nuww review (2026-12-22): packaging is manual and the step most likel
 - Prints the `:java` and `:classpath` values for the setup config. Does not run setup or touch tokens, users or launchd.
 
 Observed on the host 2026-12-22: Temurin 21 java is root-owned; node and tailscale resolve to Homebrew under /opt/homebrew (owned by zane), so setup preflight would refuse them.
+
+Decision (2026-12-22, Micah): 7-scenario plan approved ("sounds good"), features/packaging/packaging.feature. Scenarios are reviewed one at a time.
