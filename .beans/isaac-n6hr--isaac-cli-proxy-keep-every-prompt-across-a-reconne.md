@@ -197,3 +197,18 @@ feature-baseline: isaac-cli-proxy 31bd4cca6880e959ee4f94de4abe26d7fbff14e7
 feature-blob: isaac-cli-proxy features/reconnect.feature fc3b22da3a07d70cf9ae62f6678a988bec3aac98
 feature-blob: isaac-cli-proxy features/grace_retry.feature f7ff6a53c815b288537dd913abec69026a7117ec
 feature-blob: isaac-cli-proxy features/remote.feature e559ca2fcd96be9d8a05a6202d4e728af2b02439 208
+
+## Landed on main (2026-12-22)
+
+The planner's updated baseline is in force. The final proxy feature diff only
+removes 23 `@wip` tags across reconnect, grace retry, and remote. The two
+loopback integration binds are unchanged from the planner's main commit.
+
+Proxy `bb ci` passed both lints, all 58 specs, 57 fast scenarios, and all 11
+slow-suite subprocesses (11 scenarios each). Isaac registry `bb ci` passed
+79 specs. The bean gate passed on the reconciled branch and the proxy squash
+commit. Live-model and mutation probes were not rerun.
+
+main-sha: isaac-cli-proxy eb2572d191fb16ade178bac00fc5718df5510704
+
+main-sha: isaac 10dcb748230ea3fc18e87e1defd9ce2e43b298cd
