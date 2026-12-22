@@ -5,7 +5,7 @@ status: in-progress
 type: bug
 priority: normal
 created_at: 2026-12-21T15:24:46Z
-updated_at: 2026-12-22T14:54:36Z
+updated_at: 2026-12-22T15:00:09Z
 ---
 
 ## Problem
@@ -124,3 +124,7 @@ Patches and proof live in the zane-lab repo (~/agents/zane-lab, pushed): experim
 
 feature-baseline: isaac-cli-server 12516c9de4b86c842cccd0b6ce5b196bb91283b7
 feature-blob: isaac-cli-server features/cli/endpoint.feature f8d8279d4ca2ce1b9c3e82e51d3a9d7033de4130
+
+## Implementation checkpoint
+
+Approved server stack and polish are on `isaac-cli-server:bean/isaac-xi49`. Specs-only red run: 15 expected failures on the baseline. Added lifecycle coverage for a timer firing before its handle is published, a stale timer after a second disconnect, and same-timestamp eviction. Server `bb ci` is green (39 specs, 32 scenarios); only the 11 planned `@wip` tags were removed. Next: tighten deterministic feature fixtures and docs, rerun gate and CI, squash server, and repin the Isaac registry to the server main SHA.
