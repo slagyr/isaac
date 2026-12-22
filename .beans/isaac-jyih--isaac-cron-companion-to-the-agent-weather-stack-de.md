@@ -5,7 +5,7 @@ status: in-progress
 type: bug
 priority: normal
 created_at: 2026-12-21T15:25:59Z
-updated_at: 2026-12-22T21:44:58Z
+updated_at: 2026-12-22T21:52:46Z
 blocked_by:
     - isaac-27hr
 ---
@@ -83,3 +83,14 @@ The example "skips a tick while the held turn is parked on weather for under 30 
 
 feature-baseline: isaac-cron d25ffa50d2205b45cdf97fb83b2f88428a0abea0
 feature-blob: isaac-cron features/deferred.feature 56465052aae3e58ff68ec245c8a7290a6e954154
+
+
+## Landed on main (2026-12-22)
+
+main-sha: isaac-cron bdb07e751ed1f9d2ab5974b5a991b01a8a26e720
+
+- Applied and reviewed the rebased patch. Queued runs settle on the live completion channel or from the saved record on a later tick. Recurring ticks skip a queued, running, or weather-parked hold without an age cutoff. A recovered stored reply is queued for delivery and cleared from its record. Updated the cron handbook and removed only the ten `@wip` tags from the baselined feature.
+- Pinned `isaac-agent` and `isaac-agent-spec` in `bb.edn` and `deps.edn` to `v0.1.111` (`13093541037ffe578618cab422e15428af7e82b4`), verified on agent `origin/main`. Acceptance ran against published Git dependencies, without local overrides.
+- Before the patch, all ten baselined scenarios failed, and the new unit specs could not load without `state/update-job-state!`. Review also reproduced a lost update when a live completion and scheduler tick wrote different jobs concurrently. Serialized access to `cron.edn` within the process and added a regression.
+- Focused features: 10 passed, 0 failures, 50 assertions. The default feature harness exited 124 after reporting those passes, due to the known JVM exit lag. The final rebased `ISAAC_TEST_TIMEOUT_MS=180000 bb ci` on Java 21 (the workflow settings) exited 0: 75 unit examples, 42 feature examples, 0 failures. The squash tree matched the tested tree and passed the bean gate before push.
+- The open `:join`, finite-job and stored degraded-metadata limitations were left outside this bean. The upstream cancellation fix landed in `isaac-27hr`. No running service was changed.
