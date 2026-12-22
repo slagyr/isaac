@@ -5,7 +5,7 @@ status: in-progress
 type: bug
 priority: normal
 created_at: 2026-12-21T16:41:55Z
-updated_at: 2026-12-22T16:31:49Z
+updated_at: 2026-12-22T16:34:30Z
 ---
 
 Approved by Micah 2026-12-21 (lab triage decision 8): ship the crew-scope refusal ALONE. Mid-turn relocation work is explicitly out of scope.
@@ -50,3 +50,11 @@ feature-blob: isaac-acp features/comm/acp/crew_scope.feature a5cb42b45ecfeb062a1
 - Confirmed RED on the baselined main: crew-scope scenarios 8 examples/7 failures; crew-scope specs 11 examples/9 failures.
 - ACP-only checkpoint: `isaac-acp` branch `bean/isaac-zc01` at `060ac60`. Crew-scope scenarios (8/0), crew-scope specs (11/0), and multisession specs (4/0) green. No agent changes or dependency pins needed.
 - Next: finish server/CLI regression verification, run full `bb ci` in the ACP worktree, then `bb bean-gate verify isaac-zc01 --dir isaac-acp=../isaac-acp-zc01` from the beans repo.
+
+
+## Landed on main (2026-12-22)
+
+main-sha: isaac-acp e06772161b6571b34f708fd9eaa5e20ebb52befd
+
+- Rebased `bb ci`: 127 specs and 84 scenarios, zero failures. Bean gate passed on both the branch and the squash commit.
+- Scoped refusals use missing-session responses without exposing crew ownership. Cancel requests return null and notifications stay silent. Unknown crews cannot create a session. Without `-c`, session behavior is unchanged. Mid-turn relocation and agent changes were not included.
