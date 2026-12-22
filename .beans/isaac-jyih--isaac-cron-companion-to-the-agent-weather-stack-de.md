@@ -1,11 +1,11 @@
 ---
 # isaac-jyih
 title: 'isaac-cron: companion to the agent weather stack (deferred completion, pin bump)'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 created_at: 2026-12-21T15:25:59Z
-updated_at: 2026-12-22T21:52:46Z
+updated_at: 2026-12-22T21:53:04Z
 blocked_by:
     - isaac-27hr
 ---
