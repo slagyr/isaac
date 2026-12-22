@@ -5,7 +5,7 @@ status: in-progress
 type: bug
 priority: normal
 created_at: 2026-12-21T15:24:46Z
-updated_at: 2026-12-22T15:00:09Z
+updated_at: 2026-12-22T15:07:29Z
 ---
 
 ## Problem
@@ -128,3 +128,10 @@ feature-blob: isaac-cli-server features/cli/endpoint.feature f8d8279d4ca2ce1b9c3
 ## Implementation checkpoint
 
 Approved server stack and polish are on `isaac-cli-server:bean/isaac-xi49`. Specs-only red run: 15 expected failures on the baseline. Added lifecycle coverage for a timer firing before its handle is published, a stale timer after a second disconnect, and same-timestamp eviction. Server `bb ci` is green (39 specs, 32 scenarios); only the 11 planned `@wip` tags were removed. Next: tighten deterministic feature fixtures and docs, rerun gate and CI, squash server, and repin the Isaac registry to the server main SHA.
+
+## Landed on main (2026-12-22)
+
+main-sha: isaac-cli-server 9dcdd472e57b8aea9af78f2bd18eb42b3754469e
+main-sha: isaac 3931450a060204e93412b8607013bf3b27cd7761
+
+CLI server 0.4.0 and its registry pin are both on main. Only the 11 frozen `@wip` tags were removed. `bb ci`: server config-bypass lint passed, 39 specs and 32 scenarios passed; Isaac registry suite 79 specs passed. Re-ran the 13 server stack mutations and two polish mutations on an isolated copy of the final tree, plus a same-timestamp eviction-order mutation: 16/16 killed. GitHub CLI-server CI passed (run 51090534371). Live-model ACP E2E and deployed-proxy compatibility results above are from the lab, not rerun in this work turn.
