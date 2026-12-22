@@ -158,3 +158,7 @@ Patches: experiments/cli-reconnect-stack/proxy-stack.diff then experiments/cli-r
 feature-baseline: isaac-cli-proxy 8c96d4eccc87cc2ca60776f687bbfc340721c367
 feature-blob: isaac-cli-proxy features/reconnect.feature fc3b22da3a07d70cf9ae62f6678a988bec3aac98
 feature-blob: isaac-cli-proxy features/grace_retry.feature f7ff6a53c815b288537dd913abec69026a7117ec
+
+## Planner note (2026-12-22)
+
+Baselined on isaac-cli-proxy 8c96d4e: `features/reconnect.feature` (14) and `features/grace_retry.feature` (8, includes the 4 polish scenarios), all `@wip`. NOT frozen, ride with the worker from proxy-polish.diff because they edit existing running scenarios: `features/remote.feature` ("keeps reconnecting through a 30 s outage": attempt 1 + "reconnected after 7 attempts") and the `features/integration.feature` host change to 127.0.0.1, plus the handbook. isaac-xi49 has landed; dispatched 2026-12-22.
