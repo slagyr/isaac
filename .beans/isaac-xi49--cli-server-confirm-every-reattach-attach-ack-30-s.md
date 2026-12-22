@@ -1,11 +1,11 @@
 ---
 # isaac-xi49
 title: 'cli-server: confirm every reattach (attach-ack), 30 s configurable grace, detached cap, no ghost streams'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 created_at: 2026-12-21T15:24:46Z
-updated_at: 2026-12-22T15:07:29Z
+updated_at: 2026-12-22T15:07:44Z
 ---
 
 ## Problem
