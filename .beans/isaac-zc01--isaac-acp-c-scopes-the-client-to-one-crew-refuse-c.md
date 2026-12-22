@@ -1,11 +1,11 @@
 ---
 # isaac-zc01
 title: 'isaac-acp: -c scopes the client to one crew (refuse cross-crew load/prompt/cancel/attach, unknown crew)'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 created_at: 2026-12-21T16:41:55Z
-updated_at: 2026-12-22T16:34:30Z
+updated_at: 2026-12-22T16:34:46Z
 ---
 
 Approved by Micah 2026-12-21 (lab triage decision 8): ship the crew-scope refusal ALONE. Mid-turn relocation work is explicitly out of scope.
