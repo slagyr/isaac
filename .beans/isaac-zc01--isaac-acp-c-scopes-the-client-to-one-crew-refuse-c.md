@@ -26,3 +26,20 @@ Relocation races (a session relocated to another crew mid-turn delivering to the
 - acp-crew-load-v3/acp.patch: applies to isaac-acp main 066553b (verified unmoved 2026-12-21). Take only the refusal and unknown-crew parts. Check whether it needs agent.patch; if so, drop that dependency or report.
 - acp-crew-load/BEAN.md: original design and tables.
 - v3 ran only focused specs (ACP 35/0); full bb ci was never run, so the worker must run it.
+
+## Acceptance correction (2026-12-22, Micah: follow the patch)
+
+Supersedes the Acceptance bullets above where they differ.
+
+- A scoped refusal reads `session not found: S` (-32602). It names neither the owning crew nor that the id exists; the `:acp/crew-refused` warn log records both.
+- A refused `session/cancel` does nothing and answers like a cancel of a missing session: null result for the request form, no response for the notification form.
+- A session with no crew IS refused to a scoped client (fail closed). Spec-only: the file session store nests sessions by crew, so no scenario sets this up (see `cli_crew_scope_review_spec` in the lab patch).
+- Scenarios: `isaac-acp` `features/comm/acp/crew_scope.feature`.
+
+## Worker notes
+
+- acp.patch applies to isaac-acp 066553b. Its `attach-live-session!` passes a `scope` argument to `comm-registry/attach-session!`; that arity exists only with agent.patch. Drop the argument and keep agent untouched.
+- Planner run with the whole acp.patch: the 8 scenarios pass 8/0. On unpatched main, 7 fail and the unscoped pin passes.
+
+feature-baseline: isaac-acp 10a3ac69669a297290ba59c3e8a455c91ee77375
+feature-blob: isaac-acp features/comm/acp/crew_scope.feature a5cb42b45ecfeb062a1bc3836194701aa29d7fd8
