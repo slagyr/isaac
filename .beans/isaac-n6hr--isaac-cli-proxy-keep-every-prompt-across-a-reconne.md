@@ -1,11 +1,11 @@
 ---
 # isaac-n6hr
 title: 'isaac-cli-proxy: keep every prompt across a reconnect, 250 ms retries, errors on give-up'
-status: todo
+status: in-progress
 type: bug
 priority: normal
 created_at: 2026-12-21T15:24:48Z
-updated_at: 2026-12-22T16:45:55Z
+updated_at: 2026-12-22T16:46:37Z
 blocked_by:
     - isaac-xi49
 ---
