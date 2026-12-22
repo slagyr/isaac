@@ -7,7 +7,7 @@ priority: normal
 tags:
     - needs-review
 created_at: 2026-12-18T23:12:16Z
-updated_at: 2026-12-22T17:28:11Z
+updated_at: 2026-12-22T17:28:54Z
 parent: isaac-9dqz
 blocked_by:
     - isaac-ajhc
@@ -75,3 +75,10 @@ PR #2 approved ("Okay, I approve"), taken with the picks put to him. Resume: reb
 ## Landing resumed (2026-12-22)
 
 Scrapper resumed from Micah’s recorded approval to rebase and rerun CI and the bean gate. Deployment remains Micah’s responsibility; this turn will not run sudo or touch live services or credentials.
+
+
+## Landed on main (2026-12-22)
+
+main-sha: isaac-vault c10676f6d34a53f30d3d9a399427c0bc5b2dcbdd
+
+After Micah’s approval, Java 21 `bb ci` passed (63 specs, 29 scenarios including all 11 setup scenarios, zero failures; Gitleaks clean). The bean gate passed on both the branch and the identical squashed tree on main. No sudo or live setup was run. Before going live, Micah must rotate the service-account token, disable 1Password desktop CLI integration for zane, and run setup from his own terminal.
