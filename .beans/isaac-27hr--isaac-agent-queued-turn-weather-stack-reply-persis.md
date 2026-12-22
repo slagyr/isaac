@@ -5,7 +5,7 @@ status: in-progress
 type: bug
 priority: normal
 created_at: 2026-12-21T15:25:59Z
-updated_at: 2026-12-22T17:56:31Z
+updated_at: 2026-12-22T17:58:37Z
 ---
 
 Status: draft; no commit, push or deployment. Base isaac-agent `fa1e9095d122c3f0169a83ada36d39ffa0c93cf5`. One unapplied combined source+spec diff: `agent-stack.diff`. Apply on fresh origin/main, review, run gate, land the agent release before changing cron's dependency pin.
@@ -184,3 +184,10 @@ feature-blob: isaac-agent features/turn/parked_cancel.feature 1e5d9dfc6f141e6634
 - Applied the planned source/spec/handbook patch to agent main at `5ca2e91`. Added both steps against the real worker/sweep. The four baselined features changed only by removing their 26 `@wip` tags; the existing provider-wall login feature is untouched.
 - RED on unpatched source: resume 29/1, CLI 45/1, parked admission 3/3, weather resume 8/5; the worker, reply retention, orphan sweep and parked wake specs could not load because their new entry points were absent. The first patched `bb ci` went green (2521 unit examples; 1115 feature examples, one pre-existing pending). The focused acceptance run including provider-wall login passed 29 examples.
 - Review found two additional cases in scope, reproduced before fixing: a boot continuation could run after a request already moved to `:held`, and boot could act on a stale retry time after weather re-parked the turn. Added regressions for both. The final focused parked-admission and parked-wake specs passed; the gate passed on the implementation branch. Coalescing during a park remains out of scope.
+
+
+## Checkpoint (2026-12-22)
+
+**Done:** All implementation and acceptance steps pushed to `isaac-agent` branch `bean/isaac-27hr` at `0b80afa`, including the 0.1.111 manifest bump. The gate and focused regressions are green. Final rebased `bb ci` has passed all 2523 unit examples; its feature phase is still running, not red.
+
+**Next / resume:** Read the exit status in `work-1/27hr-landing-ci.exit` and the summary in `work-1/27hr-landing-ci.log`. On green, squash from the clean `work-1/isaac-agent-kleb` main worktree, run `bb bean-gate verify isaac-27hr --dir isaac-agent=../isaac-agent-kleb`, and push the release. If the stale retry regression turns red, resume at `src/isaac/agent/bridge/resume.clj:175` in `work-1/isaac-agent-27hr`.
