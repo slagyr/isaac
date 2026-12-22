@@ -1,13 +1,11 @@
 ---
 # isaac-nuww
 title: 'isaac-vault: module install/setup (OS user, launchd, token handoff)'
-status: in-progress
+status: completed
 type: feature
 priority: normal
-tags:
-    - needs-review
 created_at: 2026-12-18T23:12:16Z
-updated_at: 2026-12-22T17:28:54Z
+updated_at: 2026-12-22T17:29:12Z
 parent: isaac-9dqz
 blocked_by:
     - isaac-ajhc
