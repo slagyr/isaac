@@ -98,3 +98,82 @@ Status: scenarios are committed `@wip` and baselined below. **Hold dispatch: ope
 feature-baseline: isaac-agent 1788c0a2a471348a7f1ef120f8de440cb46a721a
 feature-blob: isaac-agent features/turn/stored_replies.feature 896bc0d9cfb389d78f7e202c9c49efcf5370bac1
 feature-blob: isaac-agent features/turn/parked_records.feature 06af18f10fc63a2a3ed2017d7f9510f9c617c875
+
+## Login wake and cancel (2026-12-22, Zane)
+
+Open items 1 and 2 above are settled by the decisions here; item 3 (coalescing lost during a park) stays open and out of scope. **The hold on dispatch is lifted:** the "Hold dispatch" status above no longer applies, and no existing scenario needs an edit.
+
+**Decisions (Micah, 2026-12-22)**
+
+1. A fresh login wakes a turn parked on that provider. The woken turn runs first, then the messages waiting behind it. If the turn has since moved to another provider, a login on the old one doesn't wake it. A parked turn is never processed twice.
+2. Cancelling a parked turn closes its record as `:cancelled`, and it is never woken or resumed. This is in this bean.
+
+**`provider_wall_login.feature:26` passes unedited**, so it was not touched. The second message finds the login, runs the parked turn first, then reaches the provider itself. The parked turn uses up the scenario's one scripted reply, and the message gets Grover's default echo, so the scenario proves a reply but not the order. `parked_login.feature:67` proves the order.
+
+**Patch.** `~/agents/zane-lab/experiments/weather-series-stack/agent-stack.rebased.diff` is updated in place: src, specs and the handbook chapter, no step definitions and no features. It applies to isaac-agent `5ca2e91`.
+
+**Design**
+
+- **The one claim is the session's in-flight reservation**, `store/mark-in-flight!`: an in-memory swap plus an exclusively created `sessions/.running/<id>.edn`, so it also holds across processes. On main the weather sweep and boot resume didn't take it. Now every path does: weather sweep, login wake, boot resume, queue tick, direct input. Each reads the marker again while holding it, so the loser of a race finds nothing to run.
+- `store/claim-unparked!` reserves first and checks the marker second. The earlier patch checked first, so a turn parking in between could have its marker overwritten.
+- **Noticing a login.** The marker's `:suspended-on` gains `:credential`, a SHA-256 of the provider's `auth.json` entry (never the token), and `:routed`, the provider the session resolved to. A login is a stored credential that differs from that digest; a logout is not one. This survives a restart, unlike the in-memory wall.
+- **Moved** means the session's provider, resolved now, differs from `:routed`. Such a turn keeps its `retry-at` and resumes on the new provider.
+- **Who wakes it.** The 10-second weather sweep, or the next message to that session. The second path matters for a CLI process, which runs no sweep. A message that finds others already waiting joins the queue behind them.
+- **Cancel.** `cancel!` clears the marker, then closes the record. `isaac sessions cancel` closes the record itself and leaves the stamped marker for the sweep or the next boot to drop. If a cancel lands just as a turn parks, `process-record!` closes the record.
+- **Shutdown is not a cancel.** `suspend!` now calls the new `interrupt!`. With `cancel!`, a restart during a weather resume would have closed the parked turn as cancelled.
+
+**Known limits**
+
+- A routine token refresh also changes the stored credential, so it wakes the turn too. If the wall still stands, the turn parks again. isaac-p6j0 already treats a refresh this way.
+- With a model fallback chain, the turn parks on the last provider tried. Only a login there wakes it early; a login on the crew's first provider waits for `retry-at`.
+- Turns parked before this release have no digest and wait for `retry-at`.
+- If the process dies while a parked turn is running, the next boot resumes it, as today. "Never twice" covers live races, not a crash mid-turn.
+
+**Scenarios** (10 new; the 16 baselined earlier are unchanged)
+
+`features/turn/parked_login.feature`
+
+| line | covers | on main |
+|------|--------|---------|
+| 41 | a login wakes the parked turn before `retry-at`; waiting input runs after it | fails |
+| 67 | a message sent after the login runs the parked turn first, with no sweep | fails |
+| 84 | that message doesn't overtake one already waiting | fails |
+| 105 | guard: tokens rewritten unchanged wake nothing | passes |
+| 121 | a turn moved to another provider isn't woken by the old one's login, only by its `retry-at` | fails |
+| 145 | while the woken turn is running, a second sweep, a boot resume and a queue tick don't run it again | fails |
+
+`features/turn/parked_cancel.feature`
+
+| line | covers | on main |
+|------|--------|---------|
+| 26 | cancel closes the record as `:cancelled`, with no reply | fails |
+| 38 | `isaac sessions cancel` does the same | fails |
+| 52 | no login, retry time or boot brings it back | fails |
+| 72 | guard: input waiting behind it runs next | passes |
+
+**New step** (1, besides the stored-replies step above): `When the resume sweep starts at "<iso>"`. It starts the sweep without awaiting it, so a resumed turn can be held on the model while other paths try to run it. The existing sweep step blocks until the turn ends. The worker writes it in `spec/isaac/agent/session/session_steps.clj`: run `resume-sweep-runs-at` in a future and store it as `:turn-future`, so `the turn ends on session` awaits it.
+
+**Spec-only**, in `spec/isaac/agent/drive/parked_wake_spec.clj` (15 examples): 50 rounds of racing sweeps and login wakes, the digest, logout, parks a login can't clear, a session model switch, a cancel landing mid-park or mid-resume, and shutdown during a resume.
+
+**Results** (scratch, with both new steps written and `@wip` removed)
+
+- Full `bb ci` on the final tree: exit 0. Specs 2521/0; features 1115/0, 1 pending (the rubberband compaction scenario, not from this bean). All 26 scenarios of this bean and all of main's ran in it.
+- The 9 scenarios written first ran five times over with no flakes. The tenth, `parked_login:84`, was added later and has passed twice.
+- Mutations each fail at least one scenario: no claim, no moved check, no login check, login always true, either cancel path leaving the record open, no wake from a new message.
+- isaac-cron with its rebased patch, against this tree: its 10 scenarios plus the scratch one, 11/0. Its full suite was not run.
+- Not tested: a real provider login, or two real processes racing for the claim. The races run in one process.
+
+**isaac-jyih** needs no change. Its 10 scenarios pass against this tree. A scratch scenario with the held record `:finished` / `:cancelled` also passed: the next tick logs `:cron/held-settled` with outcome `:cancelled`, delivers nothing for the old run, doesn't mark the job failed, and fires. jyih has no scenario for that.
+
+## Acceptance: login wake and cancel (2026-12-22)
+
+- `bb features features/turn/parked_login.feature features/turn/parked_cancel.feature` is green with `@wip` removed from the 10 scenarios above and nothing else in those files changed.
+- `bb features features/llm/provider_wall_login.feature` is green with that file unedited.
+- `bb spec spec/isaac/agent/drive/parked_wake_spec.clj` is green.
+- The handbook chapter says that a login wakes a parked turn and that a cancel closes its record (text is in the patch).
+
+feature-baseline: isaac-agent 5ca2e918ca7437935a0328826e14396b14307d50
+feature-blob: isaac-agent features/turn/stored_replies.feature 896bc0d9cfb389d78f7e202c9c49efcf5370bac1
+feature-blob: isaac-agent features/turn/parked_records.feature 06af18f10fc63a2a3ed2017d7f9510f9c617c875
+feature-blob: isaac-agent features/turn/parked_login.feature b404c84bd45ced5ac74dedb8d2f64eac856b743b
+feature-blob: isaac-agent features/turn/parked_cancel.feature 1e5d9dfc6f141e66348d63456f9f532c201e3879
