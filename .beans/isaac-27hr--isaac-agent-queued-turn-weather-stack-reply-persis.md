@@ -5,7 +5,7 @@ status: in-progress
 type: bug
 priority: normal
 created_at: 2026-12-21T15:25:59Z
-updated_at: 2026-12-22T17:58:37Z
+updated_at: 2026-12-22T18:01:21Z
 ---
 
 Status: draft; no commit, push or deployment. Base isaac-agent `fa1e9095d122c3f0169a83ada36d39ffa0c93cf5`. One unapplied combined source+spec diff: `agent-stack.diff`. Apply on fresh origin/main, review, run gate, land the agent release before changing cron's dependency pin.
@@ -191,3 +191,11 @@ feature-blob: isaac-agent features/turn/parked_cancel.feature 1e5d9dfc6f141e6634
 **Done:** All implementation and acceptance steps pushed to `isaac-agent` branch `bean/isaac-27hr` at `0b80afa`, including the 0.1.111 manifest bump. The gate and focused regressions are green. Final rebased `bb ci` has passed all 2523 unit examples; its feature phase is still running, not red.
 
 **Next / resume:** Read the exit status in `work-1/27hr-landing-ci.exit` and the summary in `work-1/27hr-landing-ci.log`. On green, squash from the clean `work-1/isaac-agent-kleb` main worktree, run `bb bean-gate verify isaac-27hr --dir isaac-agent=../isaac-agent-kleb`, and push the release. If the stale retry regression turns red, resume at `src/isaac/agent/bridge/resume.clj:175` in `work-1/isaac-agent-27hr`.
+
+
+## Landed on main (2026-12-22)
+
+main-sha: isaac-agent 13093541037ffe578618cab422e15428af7e82b4
+
+- Released as `v0.1.111`; the tag and `isaac-agent` main both resolve to this SHA. This is the release pin for `isaac-jyih`; no cron pin or running service was changed here.
+- Final rebased `bb ci` exited 0: 2523 unit examples and 1115 feature examples, 0 failures, one pre-existing pending feature. The squash tree matched the tested branch and passed the bean gate before push. All 26 baselined scenarios are active.
