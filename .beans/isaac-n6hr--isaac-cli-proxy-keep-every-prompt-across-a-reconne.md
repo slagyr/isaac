@@ -1,11 +1,11 @@
 ---
 # isaac-n6hr
 title: 'isaac-cli-proxy: keep every prompt across a reconnect, 250 ms retries, errors on give-up'
-status: in-progress
+status: todo
 type: bug
 priority: normal
 created_at: 2026-12-21T15:24:48Z
-updated_at: 2026-12-22T16:28:58Z
+updated_at: 2026-12-22T16:45:55Z
 blocked_by:
     - isaac-xi49
 ---
@@ -183,3 +183,17 @@ isaac-n6hr bean-gate: FAIL (2) — isaac-cli-proxy @ HEAD 6e7f43e (branch bean/i
 Temporarily restoring `features/remote.feature` from `origin/main` and running `bb features features/remote.feature:207` reproduced the conflict: the old assertion requires `reconnecting (attempt 7)`, which the requested rate limit suppresses. Restoring `features/integration.feature` would restore the two wildcard test binds, contrary to the approved polish. Both prescribed changes remain on the branch; no code landed and the registry pin is unchanged.
 
 Planner action: land the two scenario edits on `isaac-cli-proxy` main as planner changes before redispatch (mark the updated remote scenario `@wip` and include it in the renewed baseline if needed to keep main green). Resume by reconciling the branch with those planner changes, running `bb ci` and `bb bean-gate verify isaac-n6hr`, then squash and update `isaac/modules.edn` to the landed proxy SHA.
+
+## Planner resolution: gate conflict (2026-12-22)
+
+The earlier planner note was wrong: the gate does not let a worker edit unbaselined scenarios. Both edits are now on isaac-cli-proxy main, and the bean is rebaselined below (newest lines in force).
+
+- `features/integration.feature`: both hosts are 127.0.0.1 on main. Nothing left to do there.
+- `features/remote.feature` "keeps reconnecting through a 30 s outage": updated text on main, `@wip`. Remove only the tag.
+- Reconcile `bean/isaac-n6hr` (6e7f43e) with main, taking main's scenario text. Then run `bb ci` and `bb bean-gate verify isaac-n6hr`, land, and bump the pin in `modules.edn`.
+- Status went in-progress → draft → todo only so baseline could run.
+
+feature-baseline: isaac-cli-proxy 31bd4cca6880e959ee4f94de4abe26d7fbff14e7
+feature-blob: isaac-cli-proxy features/reconnect.feature fc3b22da3a07d70cf9ae62f6678a988bec3aac98
+feature-blob: isaac-cli-proxy features/grace_retry.feature f7ff6a53c815b288537dd913abec69026a7117ec
+feature-blob: isaac-cli-proxy features/remote.feature e559ca2fcd96be9d8a05a6202d4e728af2b02439 208
