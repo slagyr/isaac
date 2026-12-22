@@ -7,7 +7,7 @@ priority: normal
 tags:
     - needs-review
 created_at: 2026-12-18T23:12:16Z
-updated_at: 2026-12-21T17:32:22Z
+updated_at: 2026-12-22T17:28:11Z
 parent: isaac-9dqz
 blocked_by:
     - isaac-ajhc
@@ -70,3 +70,8 @@ PR #2 approved ("Okay, I approve"), taken with the picks put to him. Resume: reb
 - Required before going live: rotate the current token and turn off 1Password desktop CLI integration for `zane`.
 - One passkey at enrollment; a second backup key is a follow-up bean.
 - Tailscale Serve on its own HTTPS port.
+
+
+## Landing resumed (2026-12-22)
+
+Scrapper resumed from Micah’s recorded approval to rebase and rerun CI and the bean gate. Deployment remains Micah’s responsibility; this turn will not run sudo or touch live services or credentials.
