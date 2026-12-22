@@ -5,7 +5,7 @@ status: in-progress
 type: bug
 priority: normal
 created_at: 2026-12-21T15:24:48Z
-updated_at: 2026-12-22T16:24:34Z
+updated_at: 2026-12-22T16:28:58Z
 blocked_by:
     - isaac-xi49
 ---
@@ -162,3 +162,24 @@ feature-blob: isaac-cli-proxy features/grace_retry.feature f7ff6a53c815b288537dd
 ## Planner note (2026-12-22)
 
 Baselined on isaac-cli-proxy 8c96d4e: `features/reconnect.feature` (14) and `features/grace_retry.feature` (8, includes the 4 polish scenarios), all `@wip`. NOT frozen, ride with the worker from proxy-polish.diff because they edit existing running scenarios: `features/remote.feature` ("keeps reconnecting through a 30 s outage": attempt 1 + "reconnected after 7 attempts") and the `features/integration.feature` host change to 127.0.0.1, plus the handbook. isaac-xi49 has landed; dispatched 2026-12-22.
+
+## Implementation checkpoint and gate conflict (2026-12-22)
+
+Proxy `0.4.0`, the approved reconnect stack and polish, and the handbook update are pushed on `isaac-cli-proxy:bean/isaac-n6hr` at `6e7f43e`. Specs-only red run on the baseline: 22 failures in 25 examples. Branch `bb ci` passed: both lints, 58 specs, 57 fast scenarios, and all 11 slow-suite subprocesses. Only `@wip` tags were removed from the two frozen features (22 scenarios); no baseline or acceptance lines were changed. The lab's live-model and mutation results were not rerun here.
+
+The gate rejects both unfrozen edits explicitly assigned to the worker in the planner note:
+
+```
+isaac-n6hr bean-gate: FAIL (2) — isaac-cli-proxy @ HEAD 6e7f43e (branch bean/isaac-n6hr)
+  FAIL isaac-cli-proxy features/integration.feature: worker diff 8c96d4e..6e7f43e edits a feature file the bean did not baseline
+      -       | http.host       | 0.0.0.0   |
+      +       | http.host       | 127.0.0.1 |
+  FAIL isaac-cli-proxy features/remote.feature: worker diff 8c96d4e..6e7f43e edits a feature file the bean did not baseline
+      -     And the stderr contains "reconnecting (attempt 7)"
+      +     And the stderr contains "reconnecting (attempt 1)"
+      +     And the stderr contains "reconnected after 7 attempts"
+```
+
+Temporarily restoring `features/remote.feature` from `origin/main` and running `bb features features/remote.feature:207` reproduced the conflict: the old assertion requires `reconnecting (attempt 7)`, which the requested rate limit suppresses. Restoring `features/integration.feature` would restore the two wildcard test binds, contrary to the approved polish. Both prescribed changes remain on the branch; no code landed and the registry pin is unchanged.
+
+Planner action: land the two scenario edits on `isaac-cli-proxy` main as planner changes before redispatch (mark the updated remote scenario `@wip` and include it in the renewed baseline if needed to keep main green). Resume by reconciling the branch with those planner changes, running `bb ci` and `bb bean-gate verify isaac-n6hr`, then squash and update `isaac/modules.edn` to the landed proxy SHA.
