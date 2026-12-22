@@ -61,3 +61,12 @@ Java 21 \`bb ci\` passed: 63 specs and 29 scenarios (11 setup), zero failures, G
 ## Held (awaiting human, 2026-12-21)
 
 Escalated to human by **scrapper**@bean-isaac-nuww. Blocking: the parent requires Micah’s explicit security review of token handling and the OS-user boundary before merge. [PR #2](https://github.com/slagyr/isaac-vault/pull/2) is open with Micah requested as reviewer. Review the deployment permissions and the live macOS/Tailscale checks described in the README; only Micah runs the real sudo setup. Resume only on explicit approval; then rebase, rerun CI and the bean gate, and land. The bean remains in-progress with needs-review.
+
+## Review outcome 2026-12-22 (Micah)
+PR #2 approved ("Okay, I approve"), taken with the picks put to him. Resume: rebase, rerun CI and the bean gate, land.
+- Setup runs from Micah's own terminal with sudo, never through Isaac (replaces the 12-18 Isaac CLI install decision).
+- Service users `_isaacvault` and `_isaacwitness`, each with its own launchd job; one host.
+- Micah builds and installs pinned root-owned jars and wrapper; script it in a follow-up bean.
+- Required before going live: rotate the current token and turn off 1Password desktop CLI integration for `zane`.
+- One passkey at enrollment; a second backup key is a follow-up bean.
+- Tailscale Serve on its own HTTPS port.
