@@ -17,7 +17,7 @@
                                       :git/sha "c3c27ac76e69d1eafa659976621e574468fa3f1b"}
                               :desc  "Remote CLI proxy — `isaac remote <url>/cli <cmd...>` ships argv and pipes stdio over WebSocket."}
  :isaac.cli-server           {:coord {:git/url "https://github.com/slagyr/isaac-cli-server.git"
-                                      :git/sha "129e4dc0b813314a14f4bdb09f43c09889a85657"}
+                                      :git/sha "9dcdd472e57b8aea9af78f2bd18eb42b3754469e"}
                               :desc  "Remote CLI server — /cli WebSocket endpoint that runs commands server-side with streamed I/O."}
  :isaac.http                 {:coord {:git/url "https://github.com/slagyr/isaac-http.git"
                                         :git/sha "25aabdfaee5d2c2c48cc23e480219de90d8b5843"}
