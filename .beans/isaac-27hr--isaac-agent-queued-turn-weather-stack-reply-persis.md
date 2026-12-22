@@ -1,11 +1,11 @@
 ---
 # isaac-27hr
 title: 'isaac-agent: queued-turn weather stack (reply persistence, orphan sweep 30 min, 8-day reply TTL, parked admission)'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 created_at: 2026-12-21T15:25:59Z
-updated_at: 2026-12-22T18:01:21Z
+updated_at: 2026-12-22T18:01:38Z
 ---
 
 Status: draft; no commit, push or deployment. Base isaac-agent `fa1e9095d122c3f0169a83ada36d39ffa0c93cf5`. One unapplied combined source+spec diff: `agent-stack.diff`. Apply on fresh origin/main, review, run gate, land the agent release before changing cron's dependency pin.
