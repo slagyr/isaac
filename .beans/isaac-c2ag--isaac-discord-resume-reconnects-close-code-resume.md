@@ -1,11 +1,11 @@
 ---
 # isaac-c2ag
 title: 'isaac-discord: resume reconnects (close code, resume_gateway_url, identify wait, backoff, close log level)'
-status: todo
+status: in-progress
 type: bug
 priority: normal
 created_at: 2026-12-21T16:28:51Z
-updated_at: 2026-12-21T16:28:51Z
+updated_at: 2026-12-22T14:54:34Z
 ---
 
 - Repo: isaac-discord (live `e820a97`), one file: `src/isaac/comm/discord/gateway.clj`
